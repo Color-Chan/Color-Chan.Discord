@@ -18,16 +18,16 @@ public class ComponentBuildService : IComponentBuildService
 {
     private static readonly TypeInfo ModuleTypeInfo = typeof(IComponentInteractionModule).GetTypeInfo();
     private readonly ILogger<ComponentBuildService> _logger;
-    private readonly ISlashCommandRequirementBuildService _requirementBuildService;
+    private readonly IInteractionRequirementBuildService _requirementBuildService;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="ComponentBuildService" />.
     /// </summary>
     /// <param name="logger">The <see cref="ILogger" /> for <see cref="ComponentBuildService" />.</param>
     /// <param name="requirementBuildService">
-    ///     The <see cref="ISlashCommandRequirementBuildService" /> that will get and build the component requirements.
+    ///     The <see cref="IInteractionRequirementBuildService" /> that will get and build the component requirements.
     /// </param>
-    public ComponentBuildService(ILogger<ComponentBuildService> logger, ISlashCommandRequirementBuildService requirementBuildService)
+    public ComponentBuildService(ILogger<ComponentBuildService> logger, IInteractionRequirementBuildService requirementBuildService)
     {
         _logger = logger;
         _requirementBuildService = requirementBuildService;

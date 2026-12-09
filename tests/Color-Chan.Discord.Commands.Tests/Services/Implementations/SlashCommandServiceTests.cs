@@ -32,7 +32,7 @@ public class SlashCommandServiceTests
 {
     private static readonly Assembly ValidAssembly = typeof(ValidMockCommandModule1).Assembly;
     private readonly Mock<ILogger<SlashCommandBuildService>> _buildServiceLoggerMock = new();
-    private readonly Mock<ILogger<SlashCommandRequirementBuildService>> _requirementBuildServiceLoggerMock = new();
+    private readonly Mock<ILogger<InteractionRequirementBuildService>> _requirementBuildServiceLoggerMock = new();
     private readonly Mock<ILogger<SlashCommandService>> _commandServiceLoggerMock = new();
     private readonly Mock<ILogger<InteractionRequirementService>> _requirementServiceLoggerMock = new();
     private readonly Mock<ILogger<SlashCommandOptionBuildService>> _optionBuilderServiceLoggerMock = new();
@@ -47,8 +47,8 @@ public class SlashCommandServiceTests
     public async Task Should_search_interaction_command(string commandName, string methodName)
     {
         // Arrange
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
-        var requirementServiceMock = new Mock<ISlashCommandRequirementService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
+        var requirementServiceMock = new Mock<IInteractionRequirementService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
@@ -68,8 +68,8 @@ public class SlashCommandServiceTests
     public async Task Should_search_interaction_command_with_options(string commandGroupName, string subCommandGroupName, string commandName)
     {
         // Arrange
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
-        var requirementServiceMock = new Mock<ISlashCommandRequirementService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
+        var requirementServiceMock = new Mock<IInteractionRequirementService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
@@ -90,11 +90,11 @@ public class SlashCommandServiceTests
     public async Task Should_execute_and_fail_interaction_command(string commandName, string errorReason)
     {
         // Arrange
-        var requirementServiceMock = new Mock<ISlashCommandRequirementService>();
+        var requirementServiceMock = new Mock<IInteractionRequirementService>();
         requirementServiceMock
             .Setup(x => x.ExecuteRequirementsAsync(It.IsAny<IEnumerable<InteractionRequirementAttribute>>(), It.IsAny<ISlashCommandContext>(), It.IsAny<IServiceProvider>()))
             .ReturnsAsync(Result.FromSuccess);
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
@@ -122,11 +122,11 @@ public class SlashCommandServiceTests
     public async Task Should_execute_interaction_command_with_dependency(string commandName)
     {
         // Arrange
-        var requirementServiceMock = new Mock<ISlashCommandRequirementService>();
+        var requirementServiceMock = new Mock<IInteractionRequirementService>();
         requirementServiceMock
             .Setup(x => x.ExecuteRequirementsAsync(It.IsAny<IEnumerable<InteractionRequirementAttribute>>(), It.IsAny<ISlashCommandContext>(), It.IsAny<IServiceProvider>()))
             .ReturnsAsync(Result.FromSuccess);
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
@@ -156,7 +156,7 @@ public class SlashCommandServiceTests
     public async Task Should_execute_interaction_command_with_requirement(string commandName)
     {
         // Arrange
-        var requirementBuilder = new SlashCommandRequirementBuildService(_requirementBuildServiceLoggerMock.Object);
+        var requirementBuilder = new InteractionRequirementBuildService(_requirementBuildServiceLoggerMock.Object);
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilder, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
@@ -184,7 +184,7 @@ public class SlashCommandServiceTests
     public async Task Should_search_interaction_command_with_requirement(string commandName, string methodName, int requirementAmount)
     {
         // Arrange
-        var requirementBuilder = new SlashCommandRequirementBuildService(_requirementBuildServiceLoggerMock.Object);
+        var requirementBuilder = new InteractionRequirementBuildService(_requirementBuildServiceLoggerMock.Object);
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilder, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
@@ -206,11 +206,11 @@ public class SlashCommandServiceTests
     public async Task Should_execute_interaction_command(string commandGroupName, string subCommandGroupName, string commandName)
     {
         // Arrange
-        var requirementServiceMock = new Mock<ISlashCommandRequirementService>();
+        var requirementServiceMock = new Mock<IInteractionRequirementService>();
         requirementServiceMock
             .Setup(x => x.ExecuteRequirementsAsync(It.IsAny<IEnumerable<InteractionRequirementAttribute>>(), It.IsAny<ISlashCommandContext>(), It.IsAny<IServiceProvider>()))
             .ReturnsAsync(Result.FromSuccess);
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
@@ -253,11 +253,11 @@ public class SlashCommandServiceTests
     public async Task Should_execute_interaction_command_with_role_option(string commandGroupName, string commandName)
     {
         // Arrange
-        var requirementServiceMock = new Mock<ISlashCommandRequirementService>();
+        var requirementServiceMock = new Mock<IInteractionRequirementService>();
         requirementServiceMock
             .Setup(x => x.ExecuteRequirementsAsync(It.IsAny<IEnumerable<InteractionRequirementAttribute>>(), It.IsAny<ISlashCommandContext>(), It.IsAny<IServiceProvider>()))
             .ReturnsAsync(Result.FromSuccess);
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);

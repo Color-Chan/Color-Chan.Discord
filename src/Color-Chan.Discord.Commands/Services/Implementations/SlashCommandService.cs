@@ -22,7 +22,7 @@ public class SlashCommandService : ISlashCommandService
 {
     private readonly ISlashCommandAutoSyncService _commandAutoSyncService;
     private readonly ILogger<SlashCommandService> _logger;
-    private readonly ISlashCommandRequirementService _requirementService;
+    private readonly IInteractionRequirementService _requirementService;
     private readonly ISlashCommandBuildService _slashCommandBuildService;
     private readonly ConcurrentDictionary<string, ISlashCommandInfo> _slashCommands = new();
 
@@ -35,7 +35,7 @@ public class SlashCommandService : ISlashCommandService
     ///     commands.
     /// </param>
     /// <param name="requirementService">
-    ///     The <see cref="ISlashCommandRequirementService" /> that will used to execute the
+    ///     The <see cref="IInteractionRequirementService" /> that will used to execute the
     ///     requirements.
     /// </param>
     /// <param name="commandAutoSyncService">
@@ -45,7 +45,7 @@ public class SlashCommandService : ISlashCommandService
     public SlashCommandService(
         ILogger<SlashCommandService> logger,
         ISlashCommandBuildService slashCommandBuildService,
-        ISlashCommandRequirementService requirementService,
+        IInteractionRequirementService requirementService,
         ISlashCommandAutoSyncService commandAutoSyncService)
     {
         _logger = logger;

@@ -23,13 +23,13 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     private readonly ISlashCommandGuildBuildService _guildBuildService;
     private readonly ILogger<SlashCommandBuildService> _logger;
     private readonly ISlashCommandOptionBuildService _optionBuildService;
-    private readonly ISlashCommandRequirementBuildService _requirementBuildService;
+    private readonly IInteractionRequirementBuildService _requirementBuildService;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="SlashCommandBuildService" />.
     /// </summary>
     /// <param name="requirementBuildService">
-    ///     The <see cref="ISlashCommandRequirementBuildService" /> that will get and build
+    ///     The <see cref="IInteractionRequirementBuildService" /> that will get and build
     ///     the command requirements.
     /// </param>
     /// <param name="guildBuildService">
@@ -42,7 +42,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     ///     <see cref="ISlashCommandOptionInfo" />s.
     /// </param>
     public SlashCommandBuildService(
-        ISlashCommandRequirementBuildService requirementBuildService,
+        IInteractionRequirementBuildService requirementBuildService,
         ISlashCommandGuildBuildService guildBuildService,
         ILogger<SlashCommandBuildService> logger,
         ISlashCommandOptionBuildService optionBuildService)

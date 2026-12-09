@@ -7,15 +7,15 @@ using Microsoft.Extensions.Logging;
 namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
 
 /// <inheritdoc />
-public class SlashCommandRequirementBuildService : ISlashCommandRequirementBuildService
+public class InteractionRequirementBuildService : IInteractionRequirementBuildService
 {
-    private readonly ILogger<SlashCommandRequirementBuildService> _logger;
+    private readonly ILogger<InteractionRequirementBuildService> _logger;
 
     /// <summary>
-    ///     Initializes a new instance of <see cref="SlashCommandRequirementBuildService" />.
+    ///     Initializes a new instance of <see cref="InteractionRequirementBuildService" />.
     /// </summary>
-    /// <param name="logger">The <see cref="ILogger" /> for <see cref="SlashCommandRequirementBuildService" />.</param>
-    public SlashCommandRequirementBuildService(ILogger<SlashCommandRequirementBuildService> logger)
+    /// <param name="logger">The <see cref="ILogger" /> for <see cref="InteractionRequirementBuildService" />.</param>
+    public InteractionRequirementBuildService(ILogger<InteractionRequirementBuildService> logger)
     {
         _logger = logger;
     }

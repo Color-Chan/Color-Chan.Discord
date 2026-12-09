@@ -20,7 +20,7 @@ public class ComponentService : IComponentService
     private readonly IComponentBuildService _componentBuildService;
     private readonly ConcurrentDictionary<string, IComponentInfo> _components = new();
     private readonly ILogger<ComponentService> _logger;
-    private readonly ISlashCommandRequirementService _requirementService;
+    private readonly IInteractionRequirementService _requirementService;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="ComponentService" />.
@@ -28,10 +28,10 @@ public class ComponentService : IComponentService
     /// <param name="logger">The <see cref="ILogger" /> for <see cref="ComponentService" />.</param>
     /// <param name="componentBuildService">The build service that will build the <see cref="IComponentInfo" />s.</param>
     /// <param name="requirementService">
-    ///     The <see cref="ISlashCommandRequirementService" /> that will used to execute the
+    ///     The <see cref="IInteractionRequirementService" /> that will used to execute the
     ///     requirements.
     /// </param>
-    public ComponentService(ILogger<ComponentService> logger, IComponentBuildService componentBuildService, ISlashCommandRequirementService requirementService)
+    public ComponentService(ILogger<ComponentService> logger, IComponentBuildService componentBuildService, IInteractionRequirementService requirementService)
     {
         _logger = logger;
         _componentBuildService = componentBuildService;

@@ -24,7 +24,7 @@ public class SlashCommandBuildServiceTests
     {
         // Arrange
         var loggerMock = new Mock<ILogger<SlashCommandBuildService>>();
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, loggerMock.Object, optionBuilderMock.Object);
@@ -41,7 +41,7 @@ public class SlashCommandBuildServiceTests
     {
         // Arrange
         var loggerMock = new Mock<ILogger<SlashCommandBuildService>>();
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, loggerMock.Object, optionBuilderMock.Object);
@@ -58,7 +58,7 @@ public class SlashCommandBuildServiceTests
     {
         // Arrange
         var loggerMock = new Mock<ILogger<SlashCommandBuildService>>();
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, loggerMock.Object, optionBuilderMock.Object);
@@ -75,7 +75,7 @@ public class SlashCommandBuildServiceTests
     {
         // Arrange
         var loggerMock = new Mock<ILogger<SlashCommandBuildService>>();
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, loggerMock.Object, optionBuilderMock.Object);
@@ -94,7 +94,7 @@ public class SlashCommandBuildServiceTests
     {
         // Arrange
         var loggerMock = new Mock<ILogger<SlashCommandBuildService>>();
-        var requirementBuilderMock = new Mock<ISlashCommandRequirementBuildService>();
+        var requirementBuilderMock = new Mock<IInteractionRequirementBuildService>();
         var guildBuilderMock = new Mock<ISlashCommandGuildBuildService>();
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, loggerMock.Object, optionBuilderMock.Object);

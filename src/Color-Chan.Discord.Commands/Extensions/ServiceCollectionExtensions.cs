@@ -43,8 +43,8 @@ public static class ServiceCollectionExtensions
         Action<ComponentInteractionConfiguration>? componentInteractionConfig = null
     )
     {
-        services.TryAddTransient<ISlashCommandRequirementBuildService, SlashCommandRequirementBuildService>();
-        services.TryAddTransient<ISlashCommandRequirementService, InteractionRequirementService>();
+        services.TryAddTransient<IInteractionRequirementBuildService, InteractionRequirementBuildService>();
+        services.TryAddTransient<IInteractionRequirementService, InteractionRequirementService>();
         services.TryAddTransient<ISlashCommandOptionBuildService, SlashCommandOptionBuildService>();
         services.TryAddTransient<ISlashCommandGuildBuildService, SlashCommandGuildBuildService>();
         services.TryAddTransient<ISlashCommandAutoSyncService, SlashCommandAutoSyncService>();
@@ -54,21 +54,9 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<IComponentService, ComponentService>();
         services.TryAddSingleton<ISlashCommandService, SlashCommandService>();
 
-        slashCommandConfigs ??= configuration =>
-        {
-            configuration.EnableAutoSync = true;
-            configuration.EnableAutoGetChannel = false;
-            configuration.EnableAutoGetGuild = false;
-        };
-        services.Configure(slashCommandConfigs);
-
-        componentInteractionConfig ??= configuration =>
-        {
-            configuration.SendDefaultErrorMessage = false;
-            configuration.EnableAutoGetChannel = false;
-            configuration.EnableAutoGetGuild = false;
-        };
-        services.Configure(componentInteractionConfig);
+        // The defaults live on the configuration classes themselves.
+        services.Configure(slashCommandConfigs ?? (_ => { }));
+        services.Configure(componentInteractionConfig ?? (_ => { }));
 
         services.AddColorChanCache(defaultCacheConfig, redisCacheOptions);
 
