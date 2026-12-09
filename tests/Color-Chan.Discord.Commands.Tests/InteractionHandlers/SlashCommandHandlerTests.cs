@@ -207,6 +207,44 @@ public class DiscordSlashCommandHandlerTests
     }
 
     [Test]
+    public async Task Should_send_default_error_message_when_command_returns_no_response()
+    {
+        // Arrange
+        _options.Value.SendDefaultErrorMessage = true;
+        SetUpCommandWithoutResponse();
+        var handler = CreateHandler(new ServiceCollection().BuildServiceProvider());
+
+        // Act
+        var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
+
+        // Assert
+        result.Response.Should().NotBeNull();
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_command_returns_no_response()
+    {
+        // Arrange
+        SetUpCommandWithoutResponse();
+        var handler = CreateHandler(new ServiceCollection().BuildServiceProvider());
+
+        // Act & Assert
+        Assert.ThrowsAsync<InteractionResultException>(() => handler.HandleInteractionAsync(CreateCommandInteraction()));
+    }
+
+    private void SetUpCommandWithoutResponse()
+    {
+        _commandServiceMock.Setup(x => x.ExecuteSlashCommandAsync(
+                    It.IsAny<SlashCommandTarget>(),
+                    It.IsAny<ISlashCommandContext>(),
+                    It.IsAny<IReadOnlyList<IDiscordInteractionOption>>(),
+                    It.IsAny<IServiceProvider>()
+                )
+            )
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(null!));
+    }
+
+    [Test]
     public async Task Should_execute_top_level_command_with_resolved_and_pipelines()
     {
         // Arrange

@@ -64,12 +64,23 @@ public class MessageComponentRequestHandler(
 
     /// <summary>
     ///     A component may return no response: the interaction is then acknowledged without changing the message.
+    ///     A component deferred with <see cref="InteractionDeferMode.ChannelMessage" /> already shows a loading message
+    ///     that needs a response, so returning no response is handled as a failure.
     /// </summary>
     /// <inheritdoc />
-    protected override InternalInteractionResponse OnEmptyResponse(bool acknowledged, IDiscordInteraction interaction)
+    protected override InternalInteractionResponse OnEmptyResponse(bool acknowledged, InteractionDeferSettings defer, IDiscordInteraction interaction)
     {
-        // Already acknowledged: there is nothing left to send.
-        if (acknowledged) return new InternalInteractionResponse(true, null);
+        if (acknowledged)
+        {
+            // The loading message of a channel message defer can only be resolved by a response.
+            if (defer.Mode == InteractionDeferMode.ChannelMessage)
+            {
+                return OnFailure(new ErrorResult($"Component interaction {interaction.Id} was deferred with a channel message, but returned no response."), true, interaction);
+            }
+
+            // Deferred with an update: there is nothing left to send.
+            return new InternalInteractionResponse(true, null);
+        }
 
         Logger.LogDebug("Interaction {Id} : Returning empty interaction response to discord", interaction.Id);
         return new InternalInteractionResponse(false, new DiscordInteractionResponse { Type = DiscordInteractionCallbackType.DeferredUpdateMessage });

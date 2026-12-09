@@ -191,6 +191,43 @@ public class MessageComponentRequestHandlerTests
         );
     }
 
+    [Test]
+    public async Task Should_send_default_error_message_when_channel_message_defer_returns_no_response()
+    {
+        // Arrange
+        SetUpChannelMessageDeferWithoutResponse();
+        var handler = CreateHandler(new ComponentInteractionConfiguration { SendDefaultErrorMessage = true });
+
+        // Act
+        var response = await handler.HandleInteractionAsync(CreateInteraction("button"));
+
+        // Assert
+        response.Acknowledged.Should().BeTrue();
+        response.Response.Should().NotBeNull();
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_channel_message_defer_returns_no_response()
+    {
+        // Arrange
+        SetUpChannelMessageDeferWithoutResponse();
+        var handler = CreateHandler();
+
+        // Act & Assert
+        Assert.ThrowsAsync<InteractionResultException>(() => handler.HandleInteractionAsync(CreateInteraction("button")));
+    }
+
+    private void SetUpChannelMessageDeferWithoutResponse()
+    {
+        _componentInfoMock.Setup(x => x.Defer).Returns(new InteractionDeferSettings(InteractionDeferMode.ChannelMessage));
+        _restApplicationMock
+            .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
+            .ReturnsAsync(Result.FromSuccess());
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(null!));
+    }
+
     private MessageComponentRequestHandler CreateHandler(ComponentInteractionConfiguration? configuration = null)
     {
         var serviceProvider = new ServiceCollection().BuildServiceProvider();

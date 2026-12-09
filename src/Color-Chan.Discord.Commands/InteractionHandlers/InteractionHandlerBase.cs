@@ -77,7 +77,7 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
             result = Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e));
         }
 
-        var response = CreateResponse(result, acknowledged, interaction);
+        var response = CreateResponse(result, acknowledged, defer, interaction);
         response.Defer = defer;
         return response;
     }
@@ -116,15 +116,16 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
 
     /// <summary>
     ///     Called when the interaction returned successfully without a response.
-    ///     By default this throws, since most interaction types require a response.
+    ///     By default this is handled as a failure, since most interaction types require a response.
     /// </summary>
     /// <param name="acknowledged">Whether the interaction was acknowledged.</param>
+    /// <param name="defer">How the interaction was deferred.</param>
     /// <param name="interaction">The interaction.</param>
     /// <returns>The response to send.</returns>
-    /// <exception cref="NullReferenceException">Thrown by default.</exception>
-    protected virtual InternalInteractionResponse OnEmptyResponse(bool acknowledged, IDiscordInteraction interaction)
+    /// <exception cref="InteractionResultException">Thrown when the default error message is disabled.</exception>
+    protected virtual InternalInteractionResponse OnEmptyResponse(bool acknowledged, InteractionDeferSettings defer, IDiscordInteraction interaction)
     {
-        throw new NullReferenceException($"The interaction response can not be null for {interaction.RequestType} interactions.");
+        return OnFailure(new ErrorResult($"{interaction.RequestType} interaction {interaction.Id} returned no response."), acknowledged, interaction);
     }
 
     /// <summary>
@@ -148,7 +149,7 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
         throw new InteractionResultException($"Interaction request {interaction.Id} returned unsuccessfully, {errorResult?.ErrorMessage}");
     }
 
-    private InternalInteractionResponse CreateResponse(Result<IDiscordInteractionResponse> result, bool acknowledged, IDiscordInteraction interaction)
+    private InternalInteractionResponse CreateResponse(Result<IDiscordInteractionResponse> result, bool acknowledged, InteractionDeferSettings defer, IDiscordInteraction interaction)
     {
         if (!result.IsSuccessful)
         {
@@ -158,7 +159,7 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
 
         Logger.LogInformation("Interaction: {Id} : {Type} interaction returned successfully", interaction.Id, interaction.RequestType);
         return result.Entity is null
-            ? OnEmptyResponse(acknowledged, interaction)
+            ? OnEmptyResponse(acknowledged, defer, interaction)
             : new InternalInteractionResponse(acknowledged, result.Entity);
     }
 }
