@@ -96,6 +96,33 @@ public class InteractionMethodExecutorTests
         result.ErrorResult!.ErrorMessage.Should().Contain(nameof(TestModule.WrongReturnType));
     }
 
+    [Test]
+    public async Task Should_inject_new_dependencies_for_every_execution()
+    {
+        var serviceProvider = new ServiceCollection().AddTransient<Dependency>().BuildServiceProvider();
+        var method = typeof(DependencyModule).GetMethod(nameof(DependencyModule.GetDependencyIdAsync))!;
+
+        var first = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, serviceProvider);
+        var second = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, serviceProvider);
+
+        first.IsSuccessful.Should().BeTrue();
+        second.IsSuccessful.Should().BeTrue();
+        first.Entity!.Data!.Content.Should().NotBe(second.Entity!.Data!.Content);
+    }
+
+    public class Dependency
+    {
+        public Guid Id { get; } = Guid.NewGuid();
+    }
+
+    public class DependencyModule(Dependency dependency) : SlashCommandModule
+    {
+        public Task<Result<IDiscordInteractionResponse>> GetDependencyIdAsync()
+        {
+            return Task.FromResult(FromSuccess(dependency.Id.ToString()));
+        }
+    }
+
     public class TestModule : SlashCommandModule
     {
         public Task<Result<IDiscordInteractionResponse>> EchoAsync(string text)

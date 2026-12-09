@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
@@ -20,7 +20,7 @@ public class DiscordInteractionParser : IDiscordInteractionParser
     {
         _serializerOptions = serializerOptions.Value;
     }
-    
+
     /// <inheritdoc />
     public async Task<DiscordInteractionData> ParseInteractionAsync(Stream body)
     {
@@ -36,5 +36,11 @@ public class DiscordInteractionParser : IDiscordInteractionParser
     public string SerializeInteraction(DiscordInteractionResponseData data)
     {
         return JsonSerializer.Serialize(data, data.GetType(), _serializerOptions);
+    }
+
+    /// <inheritdoc />
+    public byte[] SerializeInteractionToUtf8(DiscordInteractionResponseData data)
+    {
+        return JsonSerializer.SerializeToUtf8Bytes(data, data.GetType(), _serializerOptions);
     }
 }

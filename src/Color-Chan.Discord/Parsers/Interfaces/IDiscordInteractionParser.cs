@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
@@ -32,4 +32,13 @@ public interface IDiscordInteractionParser
     ///     A json <see cref="string"/> representing the <see cref="DiscordInteractionResponseData"/>.
     /// </returns>
     string SerializeInteraction(DiscordInteractionResponseData data);
+
+    /// <summary>
+    ///     Serializes a <see cref="DiscordInteractionResponseData"/> to UTF-8 encoded json.
+    /// </summary>
+    /// <param name="data">The <see cref="DiscordInteractionResponseData"/> to serialize.</param>
+    /// <returns>
+    ///     The UTF-8 encoded json representing the <see cref="DiscordInteractionResponseData"/>.
+    /// </returns>
+    byte[] SerializeInteractionToUtf8(DiscordInteractionResponseData data);
 }

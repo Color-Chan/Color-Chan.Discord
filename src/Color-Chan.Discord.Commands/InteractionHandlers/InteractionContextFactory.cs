@@ -31,8 +31,13 @@ public class InteractionContextFactory : IInteractionContextFactory
     {
         ArgumentNullException.ThrowIfNull(interaction.Data);
 
-        var guild = await GetGuildAsync(interaction, configuration).ConfigureAwait(false);
-        var channel = await GetChannelAsync(interaction, configuration).ConfigureAwait(false);
+        // Load the guild and the channel at the same time, they are independent REST calls.
+        var guildTask = GetGuildAsync(interaction, configuration);
+        var channelTask = GetChannelAsync(interaction, configuration);
+        await Task.WhenAll(guildTask, channelTask).ConfigureAwait(false);
+
+        var guild = await guildTask.ConfigureAwait(false);
+        var channel = await channelTask.ConfigureAwait(false);
 
         return new InteractionContext
         {

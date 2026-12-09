@@ -1,6 +1,8 @@
 ﻿using System.IO;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Extensions;
 using Color_Chan.Discord.Parsers;
 using FluentAssertions;
@@ -42,5 +44,24 @@ public class DiscordInteractionParserTests
         result.Data.Should().NotBeNull();
         result.Data!.CustomId.Should().Be("favourite_colours");
         result.Data.Values.Should().BeEquivalentTo("red", "blue");
+    }
+
+    [Test]
+    public void Should_serialize_response_to_same_utf8_json_as_string()
+    {
+        // Arrange
+        var jsonOptions = Options.Create(new JsonSerializerOptions().RegisterJsonOptions());
+        var parser = new DiscordInteractionParser(jsonOptions);
+        var response = new DiscordInteractionResponseData
+        {
+            Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
+            Data = new DiscordInteractionCallbackData { Content = "héllo wörld 👋" }
+        };
+
+        // Act
+        var utf8 = parser.SerializeInteractionToUtf8(response);
+
+        // Assert
+        utf8.Should().Equal(Encoding.UTF8.GetBytes(parser.SerializeInteraction(response)));
     }
 }

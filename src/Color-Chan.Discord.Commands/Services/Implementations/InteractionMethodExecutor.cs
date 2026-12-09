@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -16,6 +17,9 @@ namespace Color_Chan.Discord.Commands.Services.Implementations;
 /// <inheritdoc />
 public class InteractionMethodExecutor : IInteractionMethodExecutor
 {
+    // Resolving a module's constructor uses reflection, so it is done once per module type.
+    private static readonly ConcurrentDictionary<Type, ObjectFactory> ModuleFactories = new();
+
     private readonly ILogger<InteractionMethodExecutor> _logger;
     private readonly IInteractionRequirementService _requirementService;
 
@@ -79,7 +83,8 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
 
     private static IInteractionModule CreateModule(IServiceProvider serviceProvider, MemberInfo method)
     {
-        if (ActivatorUtilities.CreateInstance(serviceProvider, method.DeclaringType!) is not IInteractionModule instance)
+        var factory = ModuleFactories.GetOrAdd(method.DeclaringType!, type => ActivatorUtilities.CreateFactory(type, Type.EmptyTypes));
+        if (factory(serviceProvider, null) is not IInteractionModule instance)
             throw new ModuleCastNullReferenceException($"Failed to cast {method.DeclaringType?.Name} to {nameof(IInteractionModule)}");
 
         return instance;
