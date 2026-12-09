@@ -19,17 +19,16 @@ namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
 /// <inheritdoc />
 public class SlashCommandBuildService : ISlashCommandBuildService
 {
-    private static readonly TypeInfo ModuleTypeInfo = typeof(ISlashCommandModule).GetTypeInfo();
     private readonly ISlashCommandGuildBuildService _guildBuildService;
     private readonly ILogger<SlashCommandBuildService> _logger;
     private readonly ISlashCommandOptionBuildService _optionBuildService;
-    private readonly ISlashCommandRequirementBuildService _requirementBuildService;
+    private readonly IInteractionRequirementBuildService _requirementBuildService;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="SlashCommandBuildService" />.
     /// </summary>
     /// <param name="requirementBuildService">
-    ///     The <see cref="ISlashCommandRequirementBuildService" /> that will get and build
+    ///     The <see cref="IInteractionRequirementBuildService" /> that will get and build
     ///     the command requirements.
     /// </param>
     /// <param name="guildBuildService">
@@ -42,10 +41,11 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     ///     <see cref="ISlashCommandOptionInfo" />s.
     /// </param>
     public SlashCommandBuildService(
-        ISlashCommandRequirementBuildService requirementBuildService,
+        IInteractionRequirementBuildService requirementBuildService,
         ISlashCommandGuildBuildService guildBuildService,
         ILogger<SlashCommandBuildService> logger,
-        ISlashCommandOptionBuildService optionBuildService)
+        ISlashCommandOptionBuildService optionBuildService
+    )
     {
         _requirementBuildService = requirementBuildService;
         _guildBuildService = guildBuildService;
@@ -106,7 +106,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             if (!typeInfo.IsPublic && !typeInfo.IsNestedPublic)
                 continue;
 
-            if (IsValidModuleDefinition(typeInfo))
+            if (InteractionModuleReflection.IsValidModule<ISlashCommandModule>(typeInfo))
                 result.Add(typeInfo);
         }
 
@@ -121,13 +121,15 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         foreach (var commandInfo in commandInfos)
         {
             var options = _optionBuildService.BuildSlashCommandsOptions(commandInfo.CommandOptions);
-            applicationCommandParams.Add(new DiscordCreateApplicationCommand
-            {
-                Name = commandInfo.CommandName,
-                Description = commandInfo.Description,
-                Options = options,
-                DefaultPermission = commandInfo.DefaultPermission
-            });
+            applicationCommandParams.Add(
+                new DiscordCreateApplicationCommand
+                {
+                    Name = commandInfo.CommandName,
+                    Description = commandInfo.Description,
+                    Options = options,
+                    DefaultPermission = commandInfo.DefaultPermission
+                }
+            );
         }
 
 
@@ -149,7 +151,14 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         var commandAttribute = validMethod.GetCustomAttribute<SlashCommandAttribute>();
         if (commandAttribute is not null)
         {
-            var commandInfo = new SlashCommandInfo(commandAttribute.Name, commandAttribute.Description, commandAttribute.DefaultPermission, validMethod, parentModule, commandAttribute.Acknowledge)
+            var commandInfo = new SlashCommandInfo(
+                commandAttribute.Name,
+                commandAttribute.Description,
+                commandAttribute.DefaultPermission,
+                validMethod,
+                parentModule,
+                InteractionDeferSettingsFactory.ForSlashCommand(commandAttribute, validMethod)
+            )
             {
                 Guilds = _guildBuildService.GetCommandGuilds(validMethod),
                 CommandOptions = _optionBuildService.GetCommandOptions(validMethod).ToList(),
@@ -190,13 +199,15 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             // Build the sub command.
             var commandRequirements = _requirementBuildService.GetCommandRequirements(rawValidCommand);
             var options = _optionBuildService.GetCommandOptions(rawValidCommand);
-            var subCommand = new SlashCommandOptionInfo(subCommandAttribute.Name,
+            var subCommand = new SlashCommandOptionInfo(
+                subCommandAttribute.Name,
                 subCommandAttribute.Description,
-                subCommandAttribute.Acknowledge,
+                InteractionDeferSettingsFactory.ForSlashCommand(subCommandAttribute, rawValidCommand),
                 rawValidCommand,
                 parentModule,
                 commandRequirements,
-                options.ToList());
+                options.ToList()
+            );
 
             // Check if the command doesn't belong to a sub command group.
             if (subCommandGroupAttribute is null)
@@ -244,7 +255,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
 
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            .Where(IsValidCommandDefinition);
+            .Where(InteractionModuleReflection.IsValidInteractionMethod<SlashCommandAttribute>);
     }
 
     /// <summary>
@@ -260,34 +271,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
 
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            .Where(IsValidCommandDefinition);
-    }
-
-    /// <summary>
-    ///     Checks whether or not a command module is valid.
-    /// </summary>
-    /// <param name="typeInfo">The command module that will be checked if its valid.</param>
-    /// <returns>
-    ///     Whether or not a command module is valid.
-    /// </returns>
-    private static bool IsValidModuleDefinition(TypeInfo typeInfo)
-    {
-        return ModuleTypeInfo.IsAssignableFrom(typeInfo) && !typeInfo.IsAbstract && !typeInfo.ContainsGenericParameters;
-    }
-
-    /// <summary>
-    ///     Checks whether or not a command method is valid.
-    /// </summary>
-    /// <param name="methodInfo">The method that will be checked if it valid.</param>
-    /// <returns>
-    ///     Whether or not a command method is valid.
-    /// </returns>
-    private static bool IsValidCommandDefinition(MethodInfo methodInfo)
-    {
-        return methodInfo.IsDefined(typeof(SlashCommandAttribute))
-               && methodInfo.ReturnType == typeof(Task<Result<IDiscordInteractionResponse>>)
-               && !methodInfo.IsStatic
-               && !methodInfo.IsGenericMethod;
+            .Where(InteractionModuleReflection.IsValidInteractionMethod<SlashCommandAttribute>);
     }
 
     /// <summary>
@@ -299,7 +283,6 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     /// </returns>
     private static bool IsValidCommandGroupModuleDefinition(Type parentModule)
     {
-        return parentModule.IsDefined(typeof(SlashCommandGroupAttribute))
-               && !parentModule.IsGenericType;
+        return parentModule.IsDefined(typeof(SlashCommandGroupAttribute)) && !parentModule.IsGenericType;
     }
 }

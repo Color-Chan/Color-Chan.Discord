@@ -33,20 +33,13 @@ public class DiscordInteractionAuthService : IDiscordInteractionAuthService
     /// <inheritdoc />
     public async Task<bool> VerifySignatureAsync(string signature, string timestamp, Stream bodyStream)
     {
-        // Read the bytes from the body stream.
-        var memStream = new MemoryStream();
-        await bodyStream.CopyToAsync(memStream).ConfigureAwait(false);
-        var bodyBytes = memStream.ToArray();
+        // The signed message is the timestamp followed by the raw body: build it in a single buffer.
+        var timeStampBytes = Encoding.UTF8.GetBytes(timestamp);
+        using var message = new MemoryStream();
+        message.Write(timeStampBytes);
+        await bodyStream.CopyToAsync(message).ConfigureAwait(false);
 
-        // Get convert the headers into byte arrays.
-        var timeStampBytes = Encoding.Default.GetBytes(timestamp);
         var byteSig = Convert.FromHexString(signature.AsSpan());
-
-        // Add the rawBodyBytes behind the timeStampBytes.
-        var timeStampLength = timeStampBytes.Length;
-        Array.Resize(ref timeStampBytes, timeStampLength + bodyBytes.Length);
-        Array.Copy(bodyBytes, 0, timeStampBytes, timeStampLength, bodyBytes.Length);
-
-        return PublicKeyAuth.VerifyDetached(byteSig, timeStampBytes, _publicKeyBytes);
+        return PublicKeyAuth.VerifyDetached(byteSig, message.ToArray(), _publicKeyBytes);
     }
 }

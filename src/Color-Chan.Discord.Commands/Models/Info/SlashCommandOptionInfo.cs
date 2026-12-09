@@ -70,10 +70,7 @@ public class SlashCommandOptionInfo : ISlashCommandOptionInfo
     /// </summary>
     /// <param name="name">The name of the sub command.</param>
     /// <param name="description">The description of the sub command.</param>
-    /// <param name="acknowledge">
-    ///     Whether or not the command should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
-    /// </param>
+    /// <param name="defer">How the sub command is deferred before it is executed.</param>
     /// <param name="command">The <see cref="MethodInfo" /> containing the method of the command.</param>
     /// <param name="module">The command module containing the <see cref="CommandMethod" />.</param>
     /// <param name="requirements">
@@ -91,8 +88,16 @@ public class SlashCommandOptionInfo : ISlashCommandOptionInfo
     /// <exception cref="ArgumentNullException">
     ///     Thrown when <paramref name="name" />, <paramref name="description" /> is null.
     /// </exception>
-    public SlashCommandOptionInfo(string name, string description, bool acknowledge, MethodInfo command, TypeInfo module, IEnumerable<InteractionRequirementAttribute>? requirements = null,
-                                  List<ISlashCommandOptionInfo>? commandOptions = null, IEnumerable<SlashCommandGuildAttribute>? guilds = null)
+    public SlashCommandOptionInfo(
+        string name,
+        string description,
+        InteractionDeferSettings defer,
+        MethodInfo command,
+        TypeInfo module,
+        IEnumerable<InteractionRequirementAttribute>? requirements = null,
+        List<ISlashCommandOptionInfo>? commandOptions = null,
+        IEnumerable<SlashCommandGuildAttribute>? guilds = null
+    )
     {
         Name = name ?? throw new ArgumentNullException(nameof(name));
         Description = description ?? throw new ArgumentNullException(nameof(description));
@@ -102,7 +107,7 @@ public class SlashCommandOptionInfo : ISlashCommandOptionInfo
         Requirements = requirements;
         CommandOptions = commandOptions;
         Guilds = guilds;
-        Acknowledge = acknowledge;
+        Defer = defer;
     }
 
     /// <inheritdoc />
@@ -139,7 +144,7 @@ public class SlashCommandOptionInfo : ISlashCommandOptionInfo
     public TypeInfo? ParentModule { get; set; }
 
     /// <inheritdoc />
-    public bool Acknowledge { get; }
+    public InteractionDeferSettings Defer { get; }
 
     /// <inheritdoc />
     public IEnumerable<SlashCommandGuildAttribute>? Guilds { get; set; }

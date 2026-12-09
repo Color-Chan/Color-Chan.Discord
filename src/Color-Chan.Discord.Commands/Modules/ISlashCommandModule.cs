@@ -1,17 +1,8 @@
-﻿using System;
-using Color_Chan.Discord.Commands.Models.Contexts;
-
-namespace Color_Chan.Discord.Commands.Modules;
+﻿namespace Color_Chan.Discord.Commands.Modules;
 
 /// <summary>
-///     The base that should be used for all slash command modules.
+///     Marks a module that contains slash commands, so it can be found during command discovery.
 /// </summary>
-public interface ISlashCommandModule
+public interface ISlashCommandModule : IInteractionModule
 {
-    /// <summary>
-    ///     Set the current <see cref="ISlashCommandContext" /> for a command.
-    /// </summary>
-    /// <param name="context">The new <see cref="ISlashCommandContext" />.</param>
-    /// <exception cref="ArgumentNullException">When the given context was null.</exception>
-    void SetContext(ISlashCommandContext context);
 }

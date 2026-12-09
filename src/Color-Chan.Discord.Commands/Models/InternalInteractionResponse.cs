@@ -1,4 +1,4 @@
-using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+﻿using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Rest.Models.Interaction;
 
@@ -9,7 +9,14 @@ namespace Color_Chan.Discord.Commands.Models;
 /// </summary>
 public class InternalInteractionResponse
 {
-    internal InternalInteractionResponse(bool acknowledged, IDiscordInteractionResponse response)
+    /// <summary>
+    ///     Initializes a new instance of <see cref="InternalInteractionResponse" />.
+    /// </summary>
+    /// <param name="acknowledged">Whether the interaction has already been acknowledged.</param>
+    /// <param name="response">
+    ///     The response to send, or null when the interaction was acknowledged and nothing else has to be sent.
+    /// </param>
+    internal InternalInteractionResponse(bool acknowledged, IDiscordInteractionResponse? response)
     {
         Acknowledged = acknowledged;
         Response = response;
@@ -26,6 +33,11 @@ public class InternalInteractionResponse
     public IDiscordInteractionResponse? Response { get; set; }
 
     /// <summary>
+    ///     How the interaction was deferred before it was executed.
+    /// </summary>
+    public InteractionDeferSettings Defer { get; internal set; }
+
+    /// <summary>
     ///     Get a ping response.
     /// </summary>
     /// <returns>
@@ -33,10 +45,13 @@ public class InternalInteractionResponse
     /// </returns>
     public static InternalInteractionResponse PingResponse()
     {
-        return new InternalInteractionResponse(false, new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.Pong,
-            Data = null
-        });
+        return new InternalInteractionResponse(
+            false,
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.Pong,
+                Data = null
+            }
+        );
     }
 }

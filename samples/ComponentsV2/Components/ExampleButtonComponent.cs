@@ -1,7 +1,8 @@
-using System.Drawing;
+﻿using System.Drawing;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.MessageBuilders;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Modules;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Message;
@@ -20,7 +21,7 @@ public class ExampleButtonComponent : ComponentInteractionModule
     /// <summary>
     ///     Edits a message with a component with the id of <see cref="ButtonId" />.
     /// </summary>
-    [Component(ButtonId, DiscordComponentType.Button, false, true)]
+    [Component(ButtonId, DiscordComponentType.Button, Defer = InteractionDeferMode.UpdateMessage)]
     public Task<Result<IDiscordInteractionResponse>> ExampleButtonButtonAsync()
     {
         var containerBuilder = new ContainerComponentBuilder()

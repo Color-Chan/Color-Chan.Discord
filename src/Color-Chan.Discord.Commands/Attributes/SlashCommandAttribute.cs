@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text.RegularExpressions;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 
@@ -69,10 +70,6 @@ public class SlashCommandAttribute : Attribute
     ///     Whether the command is enabled by default when the app is added to a guild. Default:
     ///     true.
     /// </param>
-    /// <param name="acknowledge">
-    ///     Whether or not the command should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
-    /// </param>
     /// <exception cref="ArgumentException">
     ///     Thrown when <paramref name="name" /> or <paramref name="description" /> doesn't
     ///     match the command name requirements.
@@ -81,7 +78,7 @@ public class SlashCommandAttribute : Attribute
     ///     Thrown when <paramref name="name" /> or <paramref name="description" /> is
     ///     null.
     /// </exception>
-    public SlashCommandAttribute(string name, string description, bool defaultPermission = true, bool acknowledge = false)
+    public SlashCommandAttribute(string name, string description, bool defaultPermission = true)
     {
         if (name.Length is < 1 or > 32) throw new ArgumentException("Command names must be between 1 and 32 characters.");
 
@@ -94,7 +91,6 @@ public class SlashCommandAttribute : Attribute
         Name = name ?? throw new ArgumentNullException(nameof(name), "Command name can not be null");
         Description = description ?? throw new ArgumentNullException(nameof(description), "Command description can not be null");
         DefaultPermission = defaultPermission;
-        Acknowledge = acknowledge;
     }
 
     /// <summary>
@@ -113,8 +109,20 @@ public class SlashCommandAttribute : Attribute
     public bool DefaultPermission { get; }
 
     /// <summary>
-    ///     Whether or not the command should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
+    ///     How the command is deferred before it is executed. Default: <see cref="InteractionDeferMode.None" />.
     /// </summary>
-    public bool Acknowledge { get; }
+    /// <remarks>
+    ///     <see cref="InteractionDeferMode.UpdateMessage" /> is only valid for components, the command is rejected when
+    ///     the commands are loaded.
+    /// </remarks>
+    public InteractionDeferMode Defer { get; init; }
+
+    /// <summary>
+    ///     Whether the deferred response is only visible to the user who used the command. Default: false.
+    /// </summary>
+    /// <remarks>
+    ///     Only valid with <see cref="InteractionDeferMode.ChannelMessage" />. Discord decides whether a message is
+    ///     ephemeral when the interaction is deferred, the flags of the response returned later can not change it.
+    /// </remarks>
+    public bool Ephemeral { get; init; }
 }

@@ -38,10 +38,9 @@ public interface ISlashCommandInfo
     public TypeInfo ParentModule { get; set; }
 
     /// <summary>
-    ///     Whether or not the command should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
+    ///     How the command is deferred before it is executed.
     /// </summary>
-    public bool Acknowledge { get; }
+    public InteractionDeferSettings Defer { get; }
 
     /// <summary>
     ///     A <see cref="IEnumerable{T}" /> of <see cref="SlashCommandGuildAttribute" /> containing the IDs of the guilds that

@@ -1,11 +1,13 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
+using Color_Chan.Discord.Commands.Exceptions;
 using Color_Chan.Discord.Commands.Extensions;
 using Color_Chan.Discord.Commands.InteractionHandlers;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services;
@@ -40,24 +42,13 @@ public class DiscordSlashCommandHandlerTests
         _commandServiceMock = new Mock<ISlashCommandService>();
         _orderTestMessage = string.Empty;
 
-        _commandServiceMock.Setup(x => x.SearchSlashCommand(It.IsAny<string>())).Returns(new SlashCommandInfo("", "", true, null!, null!));
-        _commandServiceMock.Setup(x => x.SearchSlashCommand(It.IsAny<string>(), It.IsAny<string>())).Returns(new SlashCommandOptionInfo("", "", true, null!, null!));
-        _commandServiceMock.Setup(x => x.SearchSlashCommand(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).Returns(new SlashCommandOptionInfo("", "", true, null!, null!));
+        _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>()))
+            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, new InteractionDeferSettings(InteractionDeferMode.None)));
 
         _commandServiceMock.Setup(x => x.ExecuteSlashCommandAsync(
-                    It.IsAny<ISlashCommandInfo>(),
+                    It.IsAny<SlashCommandTarget>(),
                     It.IsAny<ISlashCommandContext>(),
-                    It.IsAny<List<IDiscordInteractionOption>>(),
-                    It.IsAny<IServiceProvider>()
-                )
-            )
-            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()))
-            .Callback(FakeSlashCommandCall);
-
-        _commandServiceMock.Setup(x => x.ExecuteSlashCommandAsync(
-                    It.IsAny<SlashCommandOptionInfo>(),
-                    It.IsAny<ISlashCommandContext>(),
-                    It.IsAny<List<IDiscordInteractionOption>>(),
+                    It.IsAny<IReadOnlyList<IDiscordInteractionOption>>(),
                     It.IsAny<IServiceProvider>()
                 )
             )
@@ -68,6 +59,18 @@ public class DiscordSlashCommandHandlerTests
         {
             _orderTestMessage += "command";
         }
+    }
+
+    private ApplicationCommandRequestHandler CreateHandler(IServiceProvider serviceProvider)
+    {
+        var services = new InteractionHandlerServices(
+            new InteractionContextFactory(_restGuildMock.Object, _restChannelMock.Object),
+            new InteractionAcknowledger(_restApplicationMock.Object, new Mock<ILogger<InteractionAcknowledger>>().Object),
+            new InteractionPipelineRunner(serviceProvider.GetServices<IInteractionPipeline>()),
+            serviceProvider
+        );
+
+        return new ApplicationCommandRequestHandler(_handlerLoggerMock.Object, _options, _commandServiceMock.Object, services);
     }
 
     private Mock<ILogger<ApplicationCommandRequestHandler>> _handlerLoggerMock = null!;
@@ -82,16 +85,8 @@ public class DiscordSlashCommandHandlerTests
     public void Should_throw_when_no_data()
     {
         // Arrange
-        var serviceProviderMock = new Mock<IServiceProvider>();
-        var handler = new ApplicationCommandRequestHandler(
-            _handlerLoggerMock.Object,
-            _options,
-            _restGuildMock.Object,
-            _restChannelMock.Object,
-            _restApplicationMock.Object,
-            _commandServiceMock.Object,
-            serviceProviderMock.Object
-        );
+        var serviceProvider = new ServiceCollection().BuildServiceProvider();
+        var handler = CreateHandler(serviceProvider);
         var interaction = new DiscordInteraction(new DiscordInteractionData());
 
         // Act & Assert
@@ -103,15 +98,7 @@ public class DiscordSlashCommandHandlerTests
     {
         // Arrange
         var serviceProvider = new ServiceCollection().BuildServiceProvider();
-        var handler = new ApplicationCommandRequestHandler(
-            _handlerLoggerMock.Object,
-            _options,
-            _restGuildMock.Object,
-            _restChannelMock.Object,
-            _restApplicationMock.Object,
-            _commandServiceMock.Object,
-            serviceProvider
-        );
+        var handler = CreateHandler(serviceProvider);
         var interaction = new DiscordInteraction(
             new DiscordInteractionData
             {
@@ -139,21 +126,132 @@ public class DiscordSlashCommandHandlerTests
     }
 
     [Test]
+    public async Task Should_send_default_error_message_when_command_is_not_found()
+    {
+        // Arrange
+        _options.Value.SendDefaultErrorMessage = true;
+        _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>())).Returns((SlashCommandTarget?)null);
+        var handler = CreateHandler(new ServiceCollection().BuildServiceProvider());
+
+        // Act
+        var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
+
+        // Assert
+        result.Acknowledged.Should().BeFalse();
+        result.Response.Should().NotBeNull();
+        _orderTestMessage.Should().BeEmpty();
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_command_is_not_found()
+    {
+        // Arrange
+        _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>())).Returns((SlashCommandTarget?)null);
+        var handler = CreateHandler(new ServiceCollection().BuildServiceProvider());
+
+        // Act & Assert
+        Assert.ThrowsAsync<InteractionResultException>(() => handler.HandleInteractionAsync(CreateCommandInteraction()));
+    }
+
+    [Test]
+    public async Task Should_send_default_error_message_when_pipeline_throws_after_defer()
+    {
+        // Arrange
+        _options.Value.SendDefaultErrorMessage = true;
+        _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>()))
+            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, new InteractionDeferSettings(InteractionDeferMode.ChannelMessage)));
+        _restApplicationMock
+            .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
+            .ReturnsAsync(Result.FromSuccess());
+        var serviceProvider = new ServiceCollection().AddSingleton<IInteractionPipeline, ThrowingPipeline>().BuildServiceProvider();
+        var handler = CreateHandler(serviceProvider);
+
+        // Act
+        var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
+
+        // Assert
+        result.Acknowledged.Should().BeTrue();
+        result.Response.Should().NotBeNull();
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_pipeline_throws()
+    {
+        // Arrange
+        var serviceProvider = new ServiceCollection().AddSingleton<IInteractionPipeline, ThrowingPipeline>().BuildServiceProvider();
+        var handler = CreateHandler(serviceProvider);
+
+        // Act & Assert
+        Assert.ThrowsAsync<InteractionResultException>(() => handler.HandleInteractionAsync(CreateCommandInteraction()));
+    }
+
+    private static DiscordInteraction CreateCommandInteraction()
+    {
+        return new DiscordInteraction(
+            new DiscordInteractionData
+            {
+                Data = new DiscordInteractionRequestData
+                {
+                    Id = ulong.MaxValue,
+                    Name = "command"
+                },
+                User = new DiscordUserData
+                {
+                    Id = 1
+                },
+                ApplicationId = 2,
+                ChannelId = 3,
+                Token = "token"
+            }
+        );
+    }
+
+    [Test]
+    public async Task Should_send_default_error_message_when_command_returns_no_response()
+    {
+        // Arrange
+        _options.Value.SendDefaultErrorMessage = true;
+        SetUpCommandWithoutResponse();
+        var handler = CreateHandler(new ServiceCollection().BuildServiceProvider());
+
+        // Act
+        var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
+
+        // Assert
+        result.Response.Should().NotBeNull();
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_command_returns_no_response()
+    {
+        // Arrange
+        SetUpCommandWithoutResponse();
+        var handler = CreateHandler(new ServiceCollection().BuildServiceProvider());
+
+        // Act & Assert
+        Assert.ThrowsAsync<InteractionResultException>(() => handler.HandleInteractionAsync(CreateCommandInteraction()));
+    }
+
+    private void SetUpCommandWithoutResponse()
+    {
+        _commandServiceMock.Setup(x => x.ExecuteSlashCommandAsync(
+                    It.IsAny<SlashCommandTarget>(),
+                    It.IsAny<ISlashCommandContext>(),
+                    It.IsAny<IReadOnlyList<IDiscordInteractionOption>>(),
+                    It.IsAny<IServiceProvider>()
+                )
+            )
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(null!));
+    }
+
+    [Test]
     public async Task Should_execute_top_level_command_with_resolved_and_pipelines()
     {
         // Arrange
         var serviceProvider = new ServiceCollection()
             .AddInteractionPipeline<ResolvedPipeline>()
             .BuildServiceProvider();
-        var handler = new ApplicationCommandRequestHandler(
-            _handlerLoggerMock.Object,
-            _options,
-            _restGuildMock.Object,
-            _restChannelMock.Object,
-            _restApplicationMock.Object,
-            _commandServiceMock.Object,
-            serviceProvider
-        );
+        var handler = CreateHandler(serviceProvider);
         var interaction = new DiscordInteraction(
             new DiscordInteractionData
             {
@@ -210,15 +308,7 @@ public class DiscordSlashCommandHandlerTests
             .AddInteractionPipeline<InnerPipeline>()
             .AddInteractionPipeline<OuterPipeline>()
             .BuildServiceProvider();
-        var handler = new ApplicationCommandRequestHandler(
-            _handlerLoggerMock.Object,
-            _options,
-            _restGuildMock.Object,
-            _restChannelMock.Object,
-            _restApplicationMock.Object,
-            _commandServiceMock.Object,
-            serviceProvider
-        );
+        var handler = CreateHandler(serviceProvider);
         var interaction = new DiscordInteraction(
             new DiscordInteractionData
             {
@@ -253,15 +343,7 @@ public class DiscordSlashCommandHandlerTests
             .AddInteractionPipeline<InnerPipeline>()
             .AddInteractionPipeline<OuterPipeline>()
             .BuildServiceProvider();
-        var handler = new ApplicationCommandRequestHandler(
-            _handlerLoggerMock.Object,
-            _options,
-            _restGuildMock.Object,
-            _restChannelMock.Object,
-            _restApplicationMock.Object,
-            _commandServiceMock.Object,
-            serviceProvider
-        );
+        var handler = CreateHandler(serviceProvider);
         var interaction = new DiscordInteraction(
             new DiscordInteractionData
             {
@@ -304,15 +386,7 @@ public class DiscordSlashCommandHandlerTests
             .AddInteractionPipeline<InnerPipeline>()
             .AddInteractionPipeline<OuterPipeline>()
             .BuildServiceProvider();
-        var handler = new ApplicationCommandRequestHandler(
-            _handlerLoggerMock.Object,
-            _options,
-            _restGuildMock.Object,
-            _restChannelMock.Object,
-            _restApplicationMock.Object,
-            _commandServiceMock.Object,
-            serviceProvider
-        );
+        var handler = CreateHandler(serviceProvider);
         var interaction = new DiscordInteraction(
             new DiscordInteractionData
             {
@@ -366,6 +440,14 @@ public class DiscordSlashCommandHandlerTests
             var result = await next();
             _orderTestMessage += "_outer";
             return result;
+        }
+    }
+
+    private class ThrowingPipeline : IInteractionPipeline
+    {
+        public Task<Result<IDiscordInteractionResponse>> HandleAsync(IInteractionContext context, InteractionHandlerDelegate next)
+        {
+            throw new InvalidOperationException("pipeline crashed");
         }
     }
 

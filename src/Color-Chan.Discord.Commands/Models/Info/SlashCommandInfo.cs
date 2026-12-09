@@ -15,18 +15,15 @@ public class SlashCommandInfo : ISlashCommandInfo
     /// <param name="defaultPermission">Whether the command is enabled by default when the app is added to a guild.</param>
     /// <param name="command">The <see cref="MethodInfo" /> containing the method of the command.</param>
     /// <param name="module">The command module containing the <see cref="CommandMethod" />.</param>
-    /// <param name="acknowledge">
-    ///     Whether or not the command should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
-    /// </param>
-    public SlashCommandInfo(string name, string description, bool defaultPermission, MethodInfo command, TypeInfo module, bool acknowledge = false)
+    /// <param name="defer">How the command is deferred before it is executed.</param>
+    public SlashCommandInfo(string name, string description, bool defaultPermission, MethodInfo command, TypeInfo module, InteractionDeferSettings defer = default)
     {
         CommandName = name;
         Description = description;
         DefaultPermission = defaultPermission;
         CommandMethod = command;
         ParentModule = module;
-        Acknowledge = acknowledge;
+        Defer = defer;
     }
 
     /// <summary>
@@ -60,7 +57,7 @@ public class SlashCommandInfo : ISlashCommandInfo
     public TypeInfo ParentModule { get; set; }
 
     /// <inheritdoc />
-    public bool Acknowledge { get; }
+    public InteractionDeferSettings Defer { get; }
 
     /// <inheritdoc />
     public IEnumerable<SlashCommandGuildAttribute>? Guilds { get; set; }
