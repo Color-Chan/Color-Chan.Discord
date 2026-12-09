@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
@@ -41,8 +41,7 @@ public class MessageComponentRequestHandler(
     protected override IComponentInfo ResolveTarget(IComponentContext context)
     {
         var customId = ParseCustomId(context);
-        return componentService.SearchComponent(customId)
-               ?? throw new NullReferenceException($"Failed to find the requested interaction component {context.Data.CustomId}");
+        return componentService.SearchComponent(customId) ?? throw new NullReferenceException($"Failed to find the requested interaction component {context.Data.CustomId}");
     }
 
     /// <inheritdoc />

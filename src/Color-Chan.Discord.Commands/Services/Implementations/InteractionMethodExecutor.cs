@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -36,7 +36,8 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         object?[]? args,
         IInteractionContext context,
         IEnumerable<InteractionRequirementAttribute>? requirements,
-        IServiceProvider serviceProvider)
+        IServiceProvider serviceProvider
+    )
     {
         var instance = CreateModule(serviceProvider, method);
         context.MethodName = method.Name;

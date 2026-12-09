@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Commands.Exceptions;
@@ -52,12 +52,11 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
         var target = ResolveTarget(context);
 
         var deferCallbackType = GetDeferCallbackType(target);
-        var acknowledged = deferCallbackType is not null
-                           && await _services.Acknowledger.AcknowledgeAsync(interaction, deferCallbackType.Value).ConfigureAwait(false);
+        var acknowledged = deferCallbackType is not null && await _services.Acknowledger.AcknowledgeAsync(interaction, deferCallbackType.Value).ConfigureAwait(false);
 
         var result = await _services.PipelineRunner
-                                    .RunAsync(context, () => ExecuteAsync(target, context, _services.ServiceProvider))
-                                    .ConfigureAwait(false);
+            .RunAsync(context, () => ExecuteAsync(target, context, _services.ServiceProvider))
+            .ConfigureAwait(false);
 
         return CreateResponse(result, acknowledged, interaction);
     }

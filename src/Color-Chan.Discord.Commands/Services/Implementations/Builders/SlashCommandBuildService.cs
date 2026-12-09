@@ -44,7 +44,8 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         IInteractionRequirementBuildService requirementBuildService,
         ISlashCommandGuildBuildService guildBuildService,
         ILogger<SlashCommandBuildService> logger,
-        ISlashCommandOptionBuildService optionBuildService)
+        ISlashCommandOptionBuildService optionBuildService
+    )
     {
         _requirementBuildService = requirementBuildService;
         _guildBuildService = guildBuildService;
@@ -120,13 +121,15 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         foreach (var commandInfo in commandInfos)
         {
             var options = _optionBuildService.BuildSlashCommandsOptions(commandInfo.CommandOptions);
-            applicationCommandParams.Add(new DiscordCreateApplicationCommand
-            {
-                Name = commandInfo.CommandName,
-                Description = commandInfo.Description,
-                Options = options,
-                DefaultPermission = commandInfo.DefaultPermission
-            });
+            applicationCommandParams.Add(
+                new DiscordCreateApplicationCommand
+                {
+                    Name = commandInfo.CommandName,
+                    Description = commandInfo.Description,
+                    Options = options,
+                    DefaultPermission = commandInfo.DefaultPermission
+                }
+            );
         }
 
 
@@ -189,13 +192,15 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             // Build the sub command.
             var commandRequirements = _requirementBuildService.GetCommandRequirements(rawValidCommand);
             var options = _optionBuildService.GetCommandOptions(rawValidCommand);
-            var subCommand = new SlashCommandOptionInfo(subCommandAttribute.Name,
+            var subCommand = new SlashCommandOptionInfo(
+                subCommandAttribute.Name,
                 subCommandAttribute.Description,
                 subCommandAttribute.Acknowledge,
                 rawValidCommand,
                 parentModule,
                 commandRequirements,
-                options.ToList());
+                options.ToList()
+            );
 
             // Check if the command doesn't belong to a sub command group.
             if (subCommandGroupAttribute is null)
@@ -271,7 +276,6 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     /// </returns>
     private static bool IsValidCommandGroupModuleDefinition(Type parentModule)
     {
-        return parentModule.IsDefined(typeof(SlashCommandGroupAttribute))
-               && !parentModule.IsGenericType;
+        return parentModule.IsDefined(typeof(SlashCommandGroupAttribute)) && !parentModule.IsGenericType;
     }
 }

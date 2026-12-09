@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Color_Chan.Discord.Commands.InteractionHandlers;
 
@@ -19,7 +19,8 @@ public class InteractionHandlerServices
         IInteractionContextFactory contextFactory,
         IInteractionAcknowledger acknowledger,
         IInteractionPipelineRunner pipelineRunner,
-        IServiceProvider serviceProvider)
+        IServiceProvider serviceProvider
+    )
     {
         ContextFactory = contextFactory;
         Acknowledger = acknowledger;

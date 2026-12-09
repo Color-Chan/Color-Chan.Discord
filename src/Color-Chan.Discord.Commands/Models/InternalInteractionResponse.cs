@@ -1,4 +1,4 @@
-using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+﻿using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Rest.Models.Interaction;
 
@@ -40,10 +40,13 @@ public class InternalInteractionResponse
     /// </returns>
     public static InternalInteractionResponse PingResponse()
     {
-        return new InternalInteractionResponse(false, new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.Pong,
-            Data = null
-        });
+        return new InternalInteractionResponse(
+            false,
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.Pong,
+                Data = null
+            }
+        );
     }
 }

@@ -35,7 +35,7 @@ public class SlashCommandBuildServiceTests
         // Assert
         types.Count().Should().Be(8);
     }
-    
+
     [Test]
     public void Should_get_interaction_commands_with_multiple_assemblies()
     {

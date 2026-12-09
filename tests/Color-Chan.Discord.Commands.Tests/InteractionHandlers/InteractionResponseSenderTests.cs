@@ -33,12 +33,14 @@ public class InteractionResponseSenderTests
     private Mock<IDiscordRestApplication> _restApplicationMock = null!;
     private InteractionResponseSender _sender = null!;
 
-    private static readonly DiscordInteraction Interaction = new(new DiscordInteractionData
-    {
-        Id = 1,
-        Token = "token",
-        User = new DiscordUserData { Id = 1 }
-    });
+    private static readonly DiscordInteraction Interaction = new(
+        new DiscordInteractionData
+        {
+            Id = 1,
+            Token = "token",
+            User = new DiscordUserData { Id = 1 }
+        }
+    );
 
     [Test]
     public async Task Should_return_response_body_when_not_acknowledged()
@@ -55,18 +57,28 @@ public class InteractionResponseSenderTests
     [Test]
     public async Task Should_edit_original_response_when_acknowledged()
     {
-        var response = new InternalInteractionResponse(true, new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
-            Data = new DiscordInteractionCallback { Content = "done" }
-        });
+        var response = new InternalInteractionResponse(
+            true,
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
+                Data = new DiscordInteractionCallback { Content = "done" }
+            }
+        );
 
         var result = await _sender.SendAsync(Interaction, response);
 
         result.IsSuccessful.Should().BeTrue();
         result.Entity.Should().BeNull();
-        _restApplicationMock.Verify(x => x.EditOriginalInteractionResponseAsync(42, "token",
-            It.Is<DiscordEditWebhookMessage>(message => message.Content == "done"), It.IsAny<CancellationToken>()), Times.Once);
+        _restApplicationMock.Verify(
+            x => x.EditOriginalInteractionResponseAsync(
+                42,
+                "token",
+                It.Is<DiscordEditWebhookMessage>(message => message.Content == "done"),
+                It.IsAny<CancellationToken>()
+            ),
+            Times.Once
+        );
     }
 
     [TestCase(DiscordInteractionCallbackType.Modal)]

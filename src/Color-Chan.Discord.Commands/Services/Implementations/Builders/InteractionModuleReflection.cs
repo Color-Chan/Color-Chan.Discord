@@ -34,9 +34,6 @@ internal static class InteractionModuleReflection
     /// <returns>Whether <paramref name="methodInfo" /> is a valid interaction method.</returns>
     public static bool IsValidInteractionMethod<TAttribute>(MethodInfo methodInfo) where TAttribute : Attribute
     {
-        return methodInfo.IsDefined(typeof(TAttribute))
-               && methodInfo.ReturnType == typeof(Task<Result<IDiscordInteractionResponse>>)
-               && !methodInfo.IsStatic
-               && !methodInfo.IsGenericMethod;
+        return methodInfo.IsDefined(typeof(TAttribute)) && methodInfo.ReturnType == typeof(Task<Result<IDiscordInteractionResponse>>) && !methodInfo.IsStatic && !methodInfo.IsGenericMethod;
     }
 }

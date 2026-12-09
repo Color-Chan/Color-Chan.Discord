@@ -54,7 +54,12 @@ public class SlashCommandServiceTests
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object),
+            autoSyncMock.Object
+        );
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly);
@@ -75,7 +80,12 @@ public class SlashCommandServiceTests
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object),
+            autoSyncMock.Object
+        );
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly);
@@ -100,7 +110,12 @@ public class SlashCommandServiceTests
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object),
+            autoSyncMock.Object
+        );
         var mockContext = new SlashCommandContext
         {
             SlashCommandName = new[] { commandName }
@@ -132,14 +147,19 @@ public class SlashCommandServiceTests
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object),
+            autoSyncMock.Object
+        );
         var mockContext = new SlashCommandContext
         {
             SlashCommandName = new[] { commandName }
         };
         var serviceProvider = new ServiceCollection()
-                              .AddLogging()
-                              .BuildServiceProvider();
+            .AddLogging()
+            .BuildServiceProvider();
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly).ConfigureAwait(false);
@@ -163,7 +183,12 @@ public class SlashCommandServiceTests
         var buildService = new SlashCommandBuildService(requirementBuilder, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var requirementService = new InteractionRequirementService(_requirementServiceLoggerMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementService), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementService),
+            autoSyncMock.Object
+        );
         var mockContext = new SlashCommandContext
         {
             SlashCommandName = new[] { commandName }
@@ -191,7 +216,12 @@ public class SlashCommandServiceTests
         var buildService = new SlashCommandBuildService(requirementBuilder, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var requirementService = new InteractionRequirementService(_requirementServiceLoggerMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementService), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementService),
+            autoSyncMock.Object
+        );
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly);
@@ -216,7 +246,12 @@ public class SlashCommandServiceTests
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object),
+            autoSyncMock.Object
+        );
         var mockContext = new Mock<ISlashCommandContext>();
 
         var jsonInput = @"{""stringValue"": ""test json role value"",""intValue"": 12345678}";
@@ -225,18 +260,22 @@ public class SlashCommandServiceTests
 
         var options = new List<IDiscordInteractionOption>
         {
-            new DiscordInteractionOption(new DiscordInteractionOptionData
-            {
-                Name = "RoleName",
-                Type = DiscordApplicationCommandOptionType.String,
-                JsonValue = doc.RootElement.GetProperty("stringValue")
-            }),
-            new DiscordInteractionOption(new DiscordInteractionOptionData
-            {
-                Name = "Number",
-                Type = DiscordApplicationCommandOptionType.Integer,
-                JsonValue = doc.RootElement.GetProperty("intValue")
-            })
+            new DiscordInteractionOption(
+                new DiscordInteractionOptionData
+                {
+                    Name = "RoleName",
+                    Type = DiscordApplicationCommandOptionType.String,
+                    JsonValue = doc.RootElement.GetProperty("stringValue")
+                }
+            ),
+            new DiscordInteractionOption(
+                new DiscordInteractionOptionData
+                {
+                    Name = "Number",
+                    Type = DiscordApplicationCommandOptionType.Integer,
+                    JsonValue = doc.RootElement.GetProperty("intValue")
+                }
+            )
         };
 
         // Act
@@ -263,35 +302,42 @@ public class SlashCommandServiceTests
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
+        var commandService = new SlashCommandService(
+            _commandServiceLoggerMock.Object,
+            buildService,
+            new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object),
+            autoSyncMock.Object
+        );
         var context = new SlashCommandContext
         {
-            Data = new DiscordInteractionRequest(new DiscordInteractionRequestData
-            {
-                Resolved = new DiscordInteractionResolvedData
+            Data = new DiscordInteractionRequest(
+                new DiscordInteractionRequestData
                 {
-                    Roles = new Dictionary<ulong, DiscordGuildRoleData>
+                    Resolved = new DiscordInteractionResolvedData
                     {
+                        Roles = new Dictionary<ulong, DiscordGuildRoleData>
                         {
-                            865723094761078804,
-                            new DiscordGuildRoleData
                             {
-                                Id = 865723094761078804,
-                                Colors = new DiscordGuildRoleColorsData
+                                865723094761078804,
+                                new DiscordGuildRoleData
                                 {
-                                    Primary = Color.Red,
-                                },
-                                Managed = false,
-                                Mentionable = true,
-                                Name = "red",
-                                Permissions = DiscordPermission.None,
-                                Position = 0,
-                                IsHoisted = false
+                                    Id = 865723094761078804,
+                                    Colors = new DiscordGuildRoleColorsData
+                                    {
+                                        Primary = Color.Red,
+                                    },
+                                    Managed = false,
+                                    Mentionable = true,
+                                    Name = "red",
+                                    Permissions = DiscordPermission.None,
+                                    Position = 0,
+                                    IsHoisted = false
+                                }
                             }
                         }
                     }
                 }
-            })
+            )
         };
 
         const string jsonInput = @"{""roleId"": ""865723094761078804""}";
@@ -300,12 +346,14 @@ public class SlashCommandServiceTests
 
         var options = new List<IDiscordInteractionOption>
         {
-            new DiscordInteractionOption(new DiscordInteractionOptionData
-            {
-                Name = "role",
-                Type = DiscordApplicationCommandOptionType.Role,
-                JsonValue = doc.RootElement.GetProperty("roleId")
-            })
+            new DiscordInteractionOption(
+                new DiscordInteractionOptionData
+                {
+                    Name = "role",
+                    Type = DiscordApplicationCommandOptionType.Role,
+                    JsonValue = doc.RootElement.GetProperty("roleId")
+                }
+            )
         };
 
         // Act

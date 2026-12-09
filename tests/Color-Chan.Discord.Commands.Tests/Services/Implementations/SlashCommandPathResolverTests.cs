@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Color_Chan.Discord.Commands.Services.Implementations;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
@@ -26,15 +26,17 @@ public class SlashCommandPathResolverTests
     [Test]
     public void Should_resolve_top_level_command_with_options()
     {
-        var data = new DiscordInteractionRequest(new DiscordInteractionRequestData
-        {
-            Name = "echo",
-            Options = new List<DiscordInteractionOptionData>
+        var data = new DiscordInteractionRequest(
+            new DiscordInteractionRequestData
             {
-                new() { Name = "text", Type = DiscordApplicationCommandOptionType.String },
-                new() { Name = "times", Type = DiscordApplicationCommandOptionType.Integer }
+                Name = "echo",
+                Options = new List<DiscordInteractionOptionData>
+                {
+                    new() { Name = "text", Type = DiscordApplicationCommandOptionType.String },
+                    new() { Name = "times", Type = DiscordApplicationCommandOptionType.Integer }
+                }
             }
-        });
+        );
 
         var path = SlashCommandPathResolver.Resolve(data);
 
@@ -45,22 +47,24 @@ public class SlashCommandPathResolverTests
     [Test]
     public void Should_resolve_sub_command()
     {
-        var data = new DiscordInteractionRequest(new DiscordInteractionRequestData
-        {
-            Name = "role",
-            Options = new List<DiscordInteractionOptionData>
+        var data = new DiscordInteractionRequest(
+            new DiscordInteractionRequestData
             {
-                new()
+                Name = "role",
+                Options = new List<DiscordInteractionOptionData>
                 {
-                    Name = "add",
-                    Type = DiscordApplicationCommandOptionType.SubCommand,
-                    SubOptions = new List<DiscordInteractionOptionData>
+                    new()
                     {
-                        new() { Name = "name", Type = DiscordApplicationCommandOptionType.String }
+                        Name = "add",
+                        Type = DiscordApplicationCommandOptionType.SubCommand,
+                        SubOptions = new List<DiscordInteractionOptionData>
+                        {
+                            new() { Name = "name", Type = DiscordApplicationCommandOptionType.String }
+                        }
                     }
                 }
             }
-        });
+        );
 
         var path = SlashCommandPathResolver.Resolve(data);
 
@@ -71,30 +75,32 @@ public class SlashCommandPathResolverTests
     [Test]
     public void Should_resolve_sub_command_in_group()
     {
-        var data = new DiscordInteractionRequest(new DiscordInteractionRequestData
-        {
-            Name = "settings",
-            Options = new List<DiscordInteractionOptionData>
+        var data = new DiscordInteractionRequest(
+            new DiscordInteractionRequestData
             {
-                new()
+                Name = "settings",
+                Options = new List<DiscordInteractionOptionData>
                 {
-                    Name = "colour",
-                    Type = DiscordApplicationCommandOptionType.SubCommandGroup,
-                    SubOptions = new List<DiscordInteractionOptionData>
+                    new()
                     {
-                        new()
+                        Name = "colour",
+                        Type = DiscordApplicationCommandOptionType.SubCommandGroup,
+                        SubOptions = new List<DiscordInteractionOptionData>
                         {
-                            Name = "set",
-                            Type = DiscordApplicationCommandOptionType.SubCommand,
-                            SubOptions = new List<DiscordInteractionOptionData>
+                            new()
                             {
-                                new() { Name = "value", Type = DiscordApplicationCommandOptionType.String }
+                                Name = "set",
+                                Type = DiscordApplicationCommandOptionType.SubCommand,
+                                SubOptions = new List<DiscordInteractionOptionData>
+                                {
+                                    new() { Name = "value", Type = DiscordApplicationCommandOptionType.String }
+                                }
                             }
                         }
                     }
                 }
             }
-        });
+        );
 
         var path = SlashCommandPathResolver.Resolve(data);
 

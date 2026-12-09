@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Commands.InteractionHandlers;
@@ -78,8 +78,14 @@ public class MessageComponentRequestHandlerTests
 
         response.Acknowledged.Should().BeTrue();
         response.Response.Should().BeNull();
-        _restApplicationMock.Verify(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(),
-            It.Is<DiscordInteractionResponseData>(data => data.Type == DiscordInteractionCallbackType.DeferredUpdateMessage)), Times.Once);
+        _restApplicationMock.Verify(
+            x => x.CreateInteractionResponseAsync(
+                It.IsAny<ulong>(),
+                It.IsAny<string>(),
+                It.Is<DiscordInteractionResponseData>(data => data.Type == DiscordInteractionCallbackType.DeferredUpdateMessage)
+            ),
+            Times.Once
+        );
     }
 
     private MessageComponentRequestHandler CreateHandler()
@@ -102,18 +108,20 @@ public class MessageComponentRequestHandlerTests
 
     private static DiscordInteraction CreateInteraction(string customId)
     {
-        return new DiscordInteraction(new DiscordInteractionData
-        {
-            RequestType = DiscordInteractionRequestType.MessageComponent,
-            Data = new DiscordInteractionRequestData
+        return new DiscordInteraction(
+            new DiscordInteractionData
             {
-                CustomId = customId,
-                ComponentType = DiscordComponentType.Button
-            },
-            User = new DiscordUserData { Id = 1 },
-            ApplicationId = 2,
-            ChannelId = 3,
-            Token = "token"
-        });
+                RequestType = DiscordInteractionRequestType.MessageComponent,
+                Data = new DiscordInteractionRequestData
+                {
+                    CustomId = customId,
+                    ComponentType = DiscordComponentType.Button
+                },
+                User = new DiscordUserData { Id = 1 },
+                ApplicationId = 2,
+                ChannelId = 3,
+                Token = "token"
+            }
+        );
     }
 }

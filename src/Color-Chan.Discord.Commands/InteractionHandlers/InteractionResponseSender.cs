@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Core;

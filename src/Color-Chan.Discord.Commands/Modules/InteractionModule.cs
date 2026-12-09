@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Color_Chan.Discord.Commands.Models.Contexts;
 
 namespace Color_Chan.Discord.Commands.Modules;
@@ -19,7 +19,6 @@ public abstract class InteractionModule<TContext> : InteractionModuleBase, IInte
     public void SetContext(IInteractionContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        Context = context as TContext
-                  ?? throw new ArgumentException($"Expected a context of type {typeof(TContext).Name}, got {context.GetType().Name}.", nameof(context));
+        Context = context as TContext ?? throw new ArgumentException($"Expected a context of type {typeof(TContext).Name}, got {context.GetType().Name}.", nameof(context));
     }
 }

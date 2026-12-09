@@ -1,4 +1,4 @@
-using Color_Chan.Discord.Commands.Models.Contexts;
+﻿using Color_Chan.Discord.Commands.Models.Contexts;
 
 namespace Color_Chan.Discord.Commands.Modules;
 

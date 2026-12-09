@@ -40,7 +40,8 @@ public class SlashCommandService : ISlashCommandService
         ILogger<SlashCommandService> logger,
         ISlashCommandBuildService slashCommandBuildService,
         IInteractionMethodExecutor methodExecutor,
-        ISlashCommandAutoSyncService commandAutoSyncService)
+        ISlashCommandAutoSyncService commandAutoSyncService
+    )
     {
         _logger = logger;
         _slashCommandBuildService = slashCommandBuildService;
@@ -102,14 +103,16 @@ public class SlashCommandService : ISlashCommandService
         SlashCommandTarget target,
         ISlashCommandContext context,
         IReadOnlyList<IDiscordInteractionOption>? suppliedOptions = null,
-        IServiceProvider? serviceProvider = null)
+        IServiceProvider? serviceProvider = null
+    )
     {
         _logger.LogInformation("Interaction: {Id} : Executing slash command {Name}", context.InteractionId, context.SlashCommandName);
 
         // Bind the supplied options to the command parameters by name, in declaration order.
-        var args = target.Options?
-                         .Select(option => suppliedOptions?.FirstOrDefault(x => x.Name == option.Name)?.Value)
-                         .ToArray() ?? [];
+        var commandOptions = target.Options ?? [];
+        var args = commandOptions
+            .Select(option => suppliedOptions?.FirstOrDefault(x => x.Name == option.Name)?.Value)
+            .ToArray();
 
         return _methodExecutor.ExecuteAsync(target.Method, args, context, target.Requirements, serviceProvider ?? DefaultServiceProvider.Instance);
     }

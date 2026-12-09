@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -32,5 +32,6 @@ public interface IInteractionMethodExecutor
         object?[]? args,
         IInteractionContext context,
         IEnumerable<InteractionRequirementAttribute>? requirements,
-        IServiceProvider serviceProvider);
+        IServiceProvider serviceProvider
+    );
 }

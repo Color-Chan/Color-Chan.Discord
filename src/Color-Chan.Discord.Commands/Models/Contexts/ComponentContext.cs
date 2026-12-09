@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Color_Chan.Discord.Commands.Models.Contexts;
 
@@ -10,7 +10,6 @@ public class ComponentContext : InteractionContext, IComponentContext
     /// </summary>
     public ComponentContext()
     {
-        
     }
 
     /// <summary>
@@ -20,7 +19,7 @@ public class ComponentContext : InteractionContext, IComponentContext
     public ComponentContext(IInteractionContext context) : base(context)
     {
     }
-    
+
     /// <inheritdoc />
     public List<string> Args { get; set; } = new();
 }

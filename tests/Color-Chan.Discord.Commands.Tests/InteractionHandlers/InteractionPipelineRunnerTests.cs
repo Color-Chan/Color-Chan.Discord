@@ -1,3 +1,4 @@
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.InteractionHandlers;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -18,11 +19,14 @@ public class InteractionPipelineRunnerTests
         var runner = new InteractionPipelineRunner([]);
         var handlerCalled = false;
 
-        var result = await runner.RunAsync(new InteractionContext(), () =>
-        {
-            handlerCalled = true;
-            return Task.FromResult(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
-        });
+        var result = await runner.RunAsync(
+            new InteractionContext(),
+            () =>
+            {
+                handlerCalled = true;
+                return Task.FromResult(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
+            }
+        );
 
         handlerCalled.Should().BeTrue();
         result.IsSuccessful.Should().BeTrue();
@@ -31,19 +35,22 @@ public class InteractionPipelineRunnerTests
     [Test]
     public async Task Should_run_last_registered_pipeline_outermost()
     {
-        var log = new System.Collections.Generic.List<string>();
+        var log = new List<string>();
         var runner = new InteractionPipelineRunner([new LoggingPipeline("first", log), new LoggingPipeline("second", log)]);
 
-        await runner.RunAsync(new InteractionContext(), () =>
-        {
-            log.Add("handler");
-            return Task.FromResult(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
-        });
+        await runner.RunAsync(
+            new InteractionContext(),
+            () =>
+            {
+                log.Add("handler");
+                return Task.FromResult(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
+            }
+        );
 
         log.Should().Equal("second:before", "first:before", "handler", "first:after", "second:after");
     }
 
-    private class LoggingPipeline(string name, System.Collections.Generic.List<string> log) : IInteractionPipeline
+    private class LoggingPipeline(string name, List<string> log) : IInteractionPipeline
     {
         public async Task<Result<IDiscordInteractionResponse>> HandleAsync(IInteractionContext context, InteractionHandlerDelegate next)
         {

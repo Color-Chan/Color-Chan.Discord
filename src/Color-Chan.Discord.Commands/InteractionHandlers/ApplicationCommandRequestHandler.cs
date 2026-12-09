@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
@@ -42,8 +42,7 @@ public class ApplicationCommandRequestHandler(
         var path = SlashCommandPathResolver.Resolve(context.Data);
         context.SlashCommandName = path.Names;
 
-        var command = slashCommandService.FindCommand(path.Names)
-                      ?? throw new NullReferenceException($"Failed to find the requested interaction command {string.Join(" ", path.Names)}");
+        var command = slashCommandService.FindCommand(path.Names) ?? throw new NullReferenceException($"Failed to find the requested interaction command {string.Join(" ", path.Names)}");
 
         return new Invocation(command, path.Options);
     }

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -25,7 +25,7 @@ public class InteractionPipelineRunner : IInteractionPipelineRunner
     public Task<Result<IDiscordInteractionResponse>> RunAsync(IInteractionContext context, InteractionHandlerDelegate handler)
     {
         return _pipelines
-               .Aggregate(handler, (next, pipeline) => () => pipeline.HandleAsync(context, next))
-               .Invoke();
+            .Aggregate(handler, (next, pipeline) => () => pipeline.HandleAsync(context, next))
+            .Invoke();
     }
 }
