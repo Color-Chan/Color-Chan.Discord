@@ -13,23 +13,11 @@ public class SlashCommandContext : InteractionContext, ISlashCommandContext
     }
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="SlashCommandContext"/> class with the specified interaction context and slash command name.
+    ///     Initializes a new instance of the <see cref="SlashCommandContext"/> class by copying an interaction context.
     /// </summary>
-    public SlashCommandContext(IInteractionContext context)
+    /// <param name="context">The interaction context to copy.</param>
+    public SlashCommandContext(IInteractionContext context) : base(context)
     {
-        User = context.User;
-        Message = context.Message;
-        Member = context.Member;
-        GuildId = context.GuildId;
-        ChannelId = context.ChannelId;
-        ApplicationId = context.ApplicationId;
-        Data = context.Data;
-        InteractionId = context.InteractionId;
-        Token = context.Token;
-        Channel = context.Channel;
-        Guild = context.Guild;
-        Permissions = context.Permissions;
-        Entitlements = context.Entitlements;
     }
 
     /// <inheritdoc />
