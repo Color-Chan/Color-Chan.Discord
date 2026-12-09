@@ -50,6 +50,14 @@ public static class ServiceCollectionExtensions
         services.TryAddTransient<ISlashCommandAutoSyncService, SlashCommandAutoSyncService>();
         services.TryAddTransient<ISlashCommandBuildService, SlashCommandBuildService>();
 
+        services.TryAddTransient<IInteractionMethodExecutor, InteractionMethodExecutor>();
+
+        // Shared interaction handler services.
+        services.TryAddTransient<IInteractionContextFactory, InteractionContextFactory>();
+        services.TryAddTransient<IInteractionAcknowledger, InteractionAcknowledger>();
+        services.TryAddTransient<IInteractionPipelineRunner, InteractionPipelineRunner>();
+        services.TryAddTransient<InteractionHandlerServices>();
+
         services.TryAddTransient<IComponentBuildService, ComponentBuildService>();
         services.TryAddSingleton<IComponentService, ComponentService>();
         services.TryAddSingleton<ISlashCommandService, SlashCommandService>();

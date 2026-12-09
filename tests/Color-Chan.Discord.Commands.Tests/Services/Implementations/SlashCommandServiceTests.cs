@@ -34,6 +34,7 @@ public class SlashCommandServiceTests
     private readonly Mock<ILogger<SlashCommandBuildService>> _buildServiceLoggerMock = new();
     private readonly Mock<ILogger<InteractionRequirementBuildService>> _requirementBuildServiceLoggerMock = new();
     private readonly Mock<ILogger<SlashCommandService>> _commandServiceLoggerMock = new();
+    private readonly Mock<ILogger<InteractionMethodExecutor>> _executorLoggerMock = new();
     private readonly Mock<ILogger<InteractionRequirementService>> _requirementServiceLoggerMock = new();
     private readonly Mock<ILogger<SlashCommandOptionBuildService>> _optionBuilderServiceLoggerMock = new();
 
@@ -53,15 +54,15 @@ public class SlashCommandServiceTests
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementServiceMock.Object, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly);
-        var command = commandService.SearchSlashCommand(commandName);
+        var command = commandService.FindCommand([commandName]);
 
         // Assert
         command.Should().NotBeNull();
-        command.CommandMethod!.Name.Should().Be(methodName);
+        command!.Method.Name.Should().Be(methodName);
     }
 
     [TestCase("add", "role", "Command18")]
@@ -74,15 +75,15 @@ public class SlashCommandServiceTests
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementServiceMock.Object, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly);
-        var command = commandService.SearchSlashCommand(commandGroupName, subCommandGroupName, commandName);
+        var command = commandService.FindCommand([commandGroupName, subCommandGroupName, commandName]);
 
         // Assert
         command.Should().NotBeNull();
-        command.CommandOptions!.Count.Should().Be(2);
+        command!.Options!.Count.Should().Be(2);
     }
 
     [TestCase("CommandWithError1", "Command error 1")]
@@ -99,7 +100,7 @@ public class SlashCommandServiceTests
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementServiceMock.Object, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
         var mockContext = new SlashCommandContext
         {
             SlashCommandName = new[] { commandName }
@@ -107,7 +108,7 @@ public class SlashCommandServiceTests
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly).ConfigureAwait(false);
-        var result = await commandService.ExecuteSlashCommandAsync(mockContext);
+        var result = await commandService.ExecuteSlashCommandAsync(commandService.FindCommand([commandName])!, mockContext);
 
         // Assert
         result.IsSuccessful.Should().BeFalse();
@@ -131,7 +132,7 @@ public class SlashCommandServiceTests
         var optionBuilderMock = new Mock<ISlashCommandOptionBuildService>();
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementServiceMock.Object, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
         var mockContext = new SlashCommandContext
         {
             SlashCommandName = new[] { commandName }
@@ -142,7 +143,7 @@ public class SlashCommandServiceTests
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly).ConfigureAwait(false);
-        var result = await commandService.ExecuteSlashCommandAsync(mockContext, null, serviceProvider);
+        var result = await commandService.ExecuteSlashCommandAsync(commandService.FindCommand([commandName])!, mockContext, null, serviceProvider);
 
         // Assert
         result.IsSuccessful.Should().BeTrue();
@@ -162,7 +163,7 @@ public class SlashCommandServiceTests
         var buildService = new SlashCommandBuildService(requirementBuilder, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var requirementService = new InteractionRequirementService(_requirementServiceLoggerMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementService, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementService), autoSyncMock.Object);
         var mockContext = new SlashCommandContext
         {
             SlashCommandName = new[] { commandName }
@@ -170,7 +171,7 @@ public class SlashCommandServiceTests
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly).ConfigureAwait(false);
-        var result = await commandService.ExecuteSlashCommandAsync(mockContext);
+        var result = await commandService.ExecuteSlashCommandAsync(commandService.FindCommand([commandName])!, mockContext);
 
         // Assert
         result.IsSuccessful.Should().BeTrue();
@@ -190,16 +191,16 @@ public class SlashCommandServiceTests
         var buildService = new SlashCommandBuildService(requirementBuilder, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilderMock.Object);
         var requirementService = new InteractionRequirementService(_requirementServiceLoggerMock.Object);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementService, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementService), autoSyncMock.Object);
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly);
-        var command = commandService.SearchSlashCommand(commandName);
+        var command = commandService.FindCommand([commandName]);
 
         // Assert
         command.Should().NotBeNull();
-        command.CommandMethod!.Name.Should().Be(methodName);
-        command.Requirements?.Count().Should().Be(requirementAmount);
+        command!.Method.Name.Should().Be(methodName);
+        command!.Requirements?.Count().Should().Be(requirementAmount);
     }
 
     [TestCase("add", "role", "Command18")]
@@ -215,7 +216,7 @@ public class SlashCommandServiceTests
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementServiceMock.Object, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
         var mockContext = new Mock<ISlashCommandContext>();
 
         var jsonInput = @"{""stringValue"": ""test json role value"",""intValue"": 12345678}";
@@ -240,8 +241,8 @@ public class SlashCommandServiceTests
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly).ConfigureAwait(false);
-        var command = commandService.SearchSlashCommand(commandGroupName, subCommandGroupName, commandName);
-        var result = await commandService.ExecuteSlashCommandAsync(command!.CommandMethod!, command.CommandOptions, command.Requirements, mockContext.Object, options);
+        var command = commandService.FindCommand([commandGroupName, subCommandGroupName, commandName]);
+        var result = await commandService.ExecuteSlashCommandAsync(command!, mockContext.Object, options);
 
         // Assert
         result.IsSuccessful.Should().BeTrue();
@@ -262,7 +263,7 @@ public class SlashCommandServiceTests
         var optionBuilder = new SlashCommandOptionBuildService(_optionBuilderServiceLoggerMock.Object);
         var buildService = new SlashCommandBuildService(requirementBuilderMock.Object, guildBuilderMock.Object, _buildServiceLoggerMock.Object, optionBuilder);
         var autoSyncMock = new Mock<ISlashCommandAutoSyncService>();
-        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, requirementServiceMock.Object, autoSyncMock.Object);
+        var commandService = new SlashCommandService(_commandServiceLoggerMock.Object, buildService, new InteractionMethodExecutor(_executorLoggerMock.Object, requirementServiceMock.Object), autoSyncMock.Object);
         var context = new SlashCommandContext
         {
             Data = new DiscordInteractionRequest(new DiscordInteractionRequestData
@@ -309,8 +310,8 @@ public class SlashCommandServiceTests
 
         // Act
         await commandService.AddInteractionCommandsAsync(ValidAssembly).ConfigureAwait(false);
-        var command = commandService.SearchSlashCommand(commandGroupName, commandName);
-        var result = await commandService.ExecuteSlashCommandAsync(command!.CommandMethod!, command.CommandOptions, command.Requirements, context, options);
+        var command = commandService.FindCommand([commandGroupName, commandName]);
+        var result = await commandService.ExecuteSlashCommandAsync(command!, context, options);
 
         // Assert
         result.IsSuccessful.Should().BeTrue();

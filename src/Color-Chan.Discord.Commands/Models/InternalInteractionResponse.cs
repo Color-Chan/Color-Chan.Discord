@@ -9,7 +9,14 @@ namespace Color_Chan.Discord.Commands.Models;
 /// </summary>
 public class InternalInteractionResponse
 {
-    internal InternalInteractionResponse(bool acknowledged, IDiscordInteractionResponse response)
+    /// <summary>
+    ///     Initializes a new instance of <see cref="InternalInteractionResponse" />.
+    /// </summary>
+    /// <param name="acknowledged">Whether the interaction has already been acknowledged.</param>
+    /// <param name="response">
+    ///     The response to send, or null when the interaction was acknowledged and nothing else has to be sent.
+    /// </param>
+    internal InternalInteractionResponse(bool acknowledged, IDiscordInteractionResponse? response)
     {
         Acknowledged = acknowledged;
         Response = response;

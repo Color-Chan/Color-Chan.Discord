@@ -24,16 +24,6 @@ public interface IComponentService
     /// <summary>
     ///     Executes a component interaction.
     /// </summary>
-    /// <param name="context">The context of the interaction.</param>
-    /// <param name="serviceProvider">The services needed for the interaction.</param>
-    /// <returns>
-    ///     The <see cref="Result" /> containing the result of the component interaction execution.
-    /// </returns>
-    Task<Result<IDiscordInteractionResponse>> ExecuteComponentInteractionAsync(IComponentContext context, IServiceProvider serviceProvider);
-
-    /// <summary>
-    ///     Executes a component interaction.
-    /// </summary>
     /// <param name="componentInfo">The <see cref="IComponentInfo" /> that will be executed.</param>
     /// <param name="context">The context of the interaction.</param>
     /// <param name="serviceProvider">The services needed for the interaction.</param>

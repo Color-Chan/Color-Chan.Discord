@@ -4,15 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Exceptions;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
-using Color_Chan.Discord.Commands.Modules;
 using Color_Chan.Discord.Commands.Services.Builders;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Color_Chan.Discord.Commands.Services.Implementations;
@@ -21,8 +18,8 @@ namespace Color_Chan.Discord.Commands.Services.Implementations;
 public class SlashCommandService : ISlashCommandService
 {
     private readonly ISlashCommandAutoSyncService _commandAutoSyncService;
+    private readonly IInteractionMethodExecutor _methodExecutor;
     private readonly ILogger<SlashCommandService> _logger;
-    private readonly IInteractionRequirementService _requirementService;
     private readonly ISlashCommandBuildService _slashCommandBuildService;
     private readonly ConcurrentDictionary<string, ISlashCommandInfo> _slashCommands = new();
 
@@ -34,10 +31,7 @@ public class SlashCommandService : ISlashCommandService
     ///     The <see cref="ISlashCommandBuildService" /> that will get and build the
     ///     commands.
     /// </param>
-    /// <param name="requirementService">
-    ///     The <see cref="IInteractionRequirementService" /> that will used to execute the
-    ///     requirements.
-    /// </param>
+    /// <param name="methodExecutor">The <see cref="IInteractionMethodExecutor" /> that executes the command methods.</param>
     /// <param name="commandAutoSyncService">
     ///     The <see cref="ISlashCommandAutoSyncService" /> that handles all the syncing of
     ///     the slash commands.
@@ -45,12 +39,12 @@ public class SlashCommandService : ISlashCommandService
     public SlashCommandService(
         ILogger<SlashCommandService> logger,
         ISlashCommandBuildService slashCommandBuildService,
-        IInteractionRequirementService requirementService,
+        IInteractionMethodExecutor methodExecutor,
         ISlashCommandAutoSyncService commandAutoSyncService)
     {
         _logger = logger;
         _slashCommandBuildService = slashCommandBuildService;
-        _requirementService = requirementService;
+        _methodExecutor = methodExecutor;
         _commandAutoSyncService = commandAutoSyncService;
     }
 
@@ -78,185 +72,45 @@ public class SlashCommandService : ISlashCommandService
     }
 
     /// <inheritdoc />
-    public async Task<Result<IDiscordInteractionResponse>> ExecuteSlashCommandAsync(
-        MethodInfo commandMethod,
-        IEnumerable<ISlashCommandOptionInfo>? options,
-        IEnumerable<InteractionRequirementAttribute>? requirements,
+    public SlashCommandTarget? FindCommand(IReadOnlyList<string> names)
+    {
+        if (names.Count is < 1 or > 3 || !_slashCommands.TryGetValue(names[0], out var command)) return null;
+
+        if (names.Count == 1)
+        {
+            return command.CommandMethod is null
+                ? null
+                : new SlashCommandTarget(command.CommandMethod, command.CommandOptions, command.Requirements, command.Acknowledge);
+        }
+
+        // Walk down the sub command group and/or sub command.
+        ISlashCommandOptionInfo? option = null;
+        var children = command.CommandOptions;
+        foreach (var name in names.Skip(1))
+        {
+            option = children?.FirstOrDefault(x => x.Name == name);
+            children = option?.CommandOptions;
+        }
+
+        return option?.CommandMethod is null
+            ? null
+            : new SlashCommandTarget(option.CommandMethod, option.CommandOptions, option.Requirements, option.Acknowledge);
+    }
+
+    /// <inheritdoc />
+    public Task<Result<IDiscordInteractionResponse>> ExecuteSlashCommandAsync(
+        SlashCommandTarget target,
         ISlashCommandContext context,
-        List<IDiscordInteractionOption>? suppliedOptions = null,
+        IReadOnlyList<IDiscordInteractionOption>? suppliedOptions = null,
         IServiceProvider? serviceProvider = null)
     {
-        serviceProvider ??= DefaultServiceProvider.Instance;
-
-        var instance = GetSlashCommandModuleInstance(serviceProvider, commandMethod);
-
-        context.MethodName = commandMethod.Name;
-        instance.SetContext(context);
-
         _logger.LogInformation("Interaction: {Id} : Executing slash command {Name}", context.InteractionId, context.SlashCommandName);
 
-        // Try to run the requirements for the slash command.
-        try
-        {
-            var requirementsResult = await _requirementService.ExecuteRequirementsAsync(requirements, context, serviceProvider).ConfigureAwait(false);
-            if (!requirementsResult.IsSuccessful)
-            {
-                return Result<IDiscordInteractionResponse>.FromError(default, requirementsResult.ErrorResult);
-            }
-        }
-        catch (Exception e)
-        {
-            _logger.LogError(e, "Interaction: {Id} : Exception thrown while running command {CommandName} requirements", context.InteractionId, commandMethod.Name);
-            return Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e.InnerException!));
-        }
+        // Bind the supplied options to the command parameters by name, in declaration order.
+        var args = target.Options?
+                         .Select(option => suppliedOptions?.FirstOrDefault(x => x.Name == option.Name)?.Value)
+                         .ToArray() ?? [];
 
-        // Get the arguments from the given options.
-        var args = new List<object?>();
-        if (options is not null)
-        {
-            foreach (var commandOption in options)
-            {
-                var userOption = suppliedOptions?.FirstOrDefault(x => x.Name == commandOption.Name);
-
-                // Add the argument value if one was supplied or add null.
-                args.Add(userOption?.Value);
-            }
-        }
-
-        // Try to execute the command.
-        try
-        {
-            if (commandMethod.Invoke(instance, args.ToArray()) is not Task<Result<IDiscordInteractionResponse>> task)
-            {
-                var errorMessage = $"Failed to cast {commandMethod.Name} to Task<Result<IDiscordInteractionResponse>>";
-                _logger.LogWarning("Interaction: {Id} : {ErrorMessage}", context.InteractionId, errorMessage);
-                return Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult(errorMessage));
-            }
-
-            return await task.ConfigureAwait(false);
-        }
-        catch (Exception e)
-        {
-            _logger.LogError(e, "Interaction: {Id} : Exception thrown while running command {CommandName}", context.InteractionId, commandMethod.Name);
-            return Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e.InnerException ?? e));
-        }
-    }
-
-    /// <inheritdoc />
-    public async Task<Result<IDiscordInteractionResponse>> ExecuteSlashCommandAsync(
-        ISlashCommandInfo commandInfo,
-        ISlashCommandContext context,
-        List<IDiscordInteractionOption>? suppliedOptions = null,
-        IServiceProvider? serviceProvider = null)
-    {
-        if (commandInfo.CommandMethod is not null)
-        {
-            return await ExecuteSlashCommandAsync(commandInfo.CommandMethod, commandInfo.CommandOptions, commandInfo.Requirements, context, suppliedOptions, serviceProvider).ConfigureAwait(false);
-        }
-
-        _logger.LogWarning("Interaction: {Id} : Failed to executed {Name} since it was a command group or a sub command group", context.InteractionId, commandInfo.CommandName);
-        return Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult("Can not execute command group or sub command group"));
-    }
-
-    /// <inheritdoc />
-    public async Task<Result<IDiscordInteractionResponse>> ExecuteSlashCommandAsync(
-        ISlashCommandOptionInfo commandOptionInfo,
-        ISlashCommandContext context,
-        List<IDiscordInteractionOption>? suppliedOptions = null,
-        IServiceProvider? serviceProvider = null)
-    {
-        if (commandOptionInfo.CommandMethod is not null)
-        {
-            return await ExecuteSlashCommandAsync(commandOptionInfo.CommandMethod,
-                commandOptionInfo.CommandOptions,
-                commandOptionInfo.Requirements,
-                context,
-                suppliedOptions,
-                serviceProvider).ConfigureAwait(false);
-        }
-
-        _logger.LogWarning("Interaction: {Id} : Failed to executed {Name} since it was a command group or a sub command group", context.InteractionId, commandOptionInfo.Name);
-        return Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult("Can not execute command group or sub command group"));
-    }
-
-    /// <inheritdoc />
-    public async Task<Result<IDiscordInteractionResponse>> ExecuteSlashCommandAsync(
-        ISlashCommandContext context,
-        IEnumerable<IDiscordInteractionOption>? options = null,
-        IServiceProvider? serviceProvider = null)
-    {
-        var arr = context.SlashCommandName.ToArray();
-        var count = arr.Length;
-
-        switch (count)
-        {
-            case 1:
-            {
-                var command = SearchSlashCommand(arr[0]);
-                if (command is null) return NoCommandFoundResponse();
-                return await ExecuteSlashCommandAsync(command, context, options?.ToList(), serviceProvider).ConfigureAwait(false);
-            }
-            case 2:
-            {
-                var subCommand = SearchSlashCommand(arr[0], arr[1]);
-                if (subCommand is null) return NoCommandFoundResponse();
-                return await ExecuteSlashCommandAsync(subCommand, context, options?.ToList(), serviceProvider).ConfigureAwait(false);
-            }
-            case 3:
-            {
-                var subCommand = SearchSlashCommand(arr[0], arr[1], arr[2]);
-                if (subCommand is null) return NoCommandFoundResponse();
-                return await ExecuteSlashCommandAsync(subCommand, context, options?.ToList(), serviceProvider).ConfigureAwait(false);
-            }
-        }
-
-        Result<IDiscordInteractionResponse> NoCommandFoundResponse()
-        {
-            var readableCommandName = string.Join(" ", context.SlashCommandName);
-            _logger.LogWarning("Interaction: {Id} : Command {Name} is not registered", context.InteractionId, context.SlashCommandName);
-            return Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult($"Failed to find command {readableCommandName}"));
-        }
-
-        throw new ArgumentOutOfRangeException(nameof(context.SlashCommandName), "A command name needs to be between 1 one 3 words");
-    }
-
-    /// <inheritdoc />
-    public ISlashCommandInfo? SearchSlashCommand(string name)
-    {
-        return _slashCommands.TryGetValue(name, out var commandInfo) ? commandInfo : null;
-    }
-
-    /// <inheritdoc />
-    public ISlashCommandOptionInfo? SearchSlashCommand(string groupName, string subCommandName)
-    {
-        var commandGroupInfo = _slashCommands.TryGetValue(groupName, out var tempCommandInfo) ? tempCommandInfo : null;
-        var subCommand = commandGroupInfo?.CommandOptions?.FirstOrDefault(x => x.Name == subCommandName);
-        return subCommand;
-    }
-
-    /// <inheritdoc />
-    public ISlashCommandOptionInfo? SearchSlashCommand(string groupName, string subCommandGroupName, string subCommandName)
-    {
-        var commandGroupInfo = _slashCommands.TryGetValue(groupName, out var tempCommandInfo) ? tempCommandInfo : null;
-        var subCommandGroupInfo = commandGroupInfo?.CommandOptions?.FirstOrDefault(x => x.Name == subCommandGroupName);
-        var subCommand = subCommandGroupInfo?.CommandOptions?.FirstOrDefault(x => x.Name == subCommandName);
-        return subCommand;
-    }
-
-    /// <summary>
-    ///     Get a new instance of a <see cref="ISlashCommandModule" /> with its required dependencies.
-    /// </summary>
-    /// <param name="serviceProvider">The <see cref="IServiceProvider" /> containing the required dependencies.</param>
-    /// <param name="command">The command method that will be executed.</param>
-    /// <returns>
-    ///     A new instance of the <see cref="ISlashCommandModule" />.
-    /// </returns>
-    /// <exception cref="ModuleCastNullReferenceException"></exception>
-    private ISlashCommandModule GetSlashCommandModuleInstance(IServiceProvider serviceProvider, MemberInfo command)
-    {
-        if (ActivatorUtilities.CreateInstance(serviceProvider, command.DeclaringType!) is not ISlashCommandModule instance)
-            throw new ModuleCastNullReferenceException("Failed to cast command module to IInteractionCommandModuleBase");
-
-        return instance;
+        return _methodExecutor.ExecuteAsync(target.Method, args, context, target.Requirements, serviceProvider ?? DefaultServiceProvider.Instance);
     }
 }

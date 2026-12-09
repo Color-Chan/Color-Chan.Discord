@@ -4,12 +4,12 @@ using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
+using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
-using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
-using Microsoft.Extensions.DependencyInjection;
+using Color_Chan.Discord.Rest.Models.Interaction;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -21,62 +21,61 @@ namespace Color_Chan.Discord.Commands.InteractionHandlers;
 public class MessageComponentRequestHandler(
     ILogger<MessageComponentRequestHandler> logger,
     IOptions<ComponentInteractionConfiguration> config,
-    IDiscordRestGuild restGuild,
-    IDiscordRestChannel restChannel,
-    IDiscordRestApplication restApplication,
     IComponentService componentService,
-    IServiceProvider serviceProvider
-) : BaseInteractionHandler(
-        config.Value.SendDefaultErrorMessage,
-        config.Value.EnableAutoGetGuild,
-        config.Value.EnableAutoGetChannel,
-        restGuild,
-        restChannel,
-        restApplication,
-        logger
-    ),
-    IInteractionHandler
+    InteractionHandlerServices services
+) : InteractionHandlerBase<IComponentContext, IComponentInfo>(services, config.Value, logger)
 {
     /// <inheritdoc />
-    public bool CanHandle(IDiscordInteraction interaction)
+    public override bool CanHandle(IDiscordInteraction interaction)
     {
         return interaction.RequestType == DiscordInteractionRequestType.MessageComponent;
     }
 
     /// <inheritdoc />
-    public async Task<InternalInteractionResponse> HandleInteractionAsync(IDiscordInteraction interaction)
+    protected override IComponentContext CreateContext(IInteractionContext context)
     {
-        var context = new ComponentContext(await GetInteractionContextAsync(interaction).ConfigureAwait(false));
-        var customId = GetCustomId(interaction, context);
-
-        var componentInfo = componentService.SearchComponent(customId);
-        if (componentInfo is null)
-        {
-            throw new NullReferenceException($"Failed to find the requested interaction component {interaction.Data?.CustomId}");
-        }
-
-        var acknowledged = false;
-        if (componentInfo.Acknowledge || componentInfo.EditOriginalMessage)
-        {
-            var callbackType = componentInfo.EditOriginalMessage ? DiscordInteractionCallbackType.DeferredUpdateMessage : DiscordInteractionCallbackType.DeferredChannelMessageWithSource;
-            acknowledged = await AcknowledgedIfRequiredAsync(interaction, callbackType).ConfigureAwait(false);
-        }
-
-        async Task<Result<IDiscordInteractionResponse>> Handler()
-        {
-            return await componentService.ExecuteComponentInteractionAsync(componentInfo, context, serviceProvider).ConfigureAwait(false);
-        }
-
-        // Execute the pipelines and the component interaction.
-        var result = await serviceProvider
-            .GetServices<IInteractionPipeline>()
-            .Aggregate((InteractionHandlerDelegate)Handler, (next, pipeline) => () => pipeline.HandleAsync(context, next))()
-            .ConfigureAwait(false);
-
-        return GetInternalInteractionResponse(result, acknowledged, interaction.Id);
+        return new ComponentContext(context);
     }
 
-    private string GetCustomId(IDiscordInteraction interaction, IComponentContext context)
+    /// <inheritdoc />
+    protected override IComponentInfo ResolveTarget(IComponentContext context)
+    {
+        var customId = ParseCustomId(context);
+        return componentService.SearchComponent(customId)
+               ?? throw new NullReferenceException($"Failed to find the requested interaction component {context.Data.CustomId}");
+    }
+
+    /// <inheritdoc />
+    protected override DiscordInteractionCallbackType? GetDeferCallbackType(IComponentInfo target)
+    {
+        if (target.EditOriginalMessage) return DiscordInteractionCallbackType.DeferredUpdateMessage;
+        return target.Acknowledge ? DiscordInteractionCallbackType.DeferredChannelMessageWithSource : null;
+    }
+
+    /// <inheritdoc />
+    protected override Task<Result<IDiscordInteractionResponse>> ExecuteAsync(IComponentInfo target, IComponentContext context, IServiceProvider serviceProvider)
+    {
+        return componentService.ExecuteComponentInteractionAsync(target, context, serviceProvider);
+    }
+
+    /// <summary>
+    ///     A component may return no response: the interaction is then acknowledged without changing the message.
+    /// </summary>
+    /// <inheritdoc />
+    protected override InternalInteractionResponse OnEmptyResponse(bool acknowledged, IDiscordInteraction interaction)
+    {
+        // Already acknowledged: there is nothing left to send.
+        if (acknowledged) return new InternalInteractionResponse(true, null);
+
+        Logger.LogDebug("Interaction {Id} : Returning empty interaction response to discord", interaction.Id);
+        return new InternalInteractionResponse(false, new DiscordInteractionResponse { Type = DiscordInteractionCallbackType.DeferredUpdateMessage });
+    }
+
+    /// <summary>
+    ///     Splits the arguments off the custom id and adds them to <see cref="IComponentContext.Args" />.
+    /// </summary>
+    /// <returns>The custom id without its arguments.</returns>
+    private string ParseCustomId(IComponentContext context)
     {
         var customId = context.Data.CustomId!;
         if (!customId.Contains(config.Value.CustomIdDataSeparator))
@@ -84,13 +83,10 @@ public class MessageComponentRequestHandler(
             return customId;
         }
 
-        logger.LogDebug("Interaction: {Id} : Parsing custom id arguments", interaction.Id);
-        var customIdData = context.Data.CustomId!.Split(config.Value.CustomIdDataSeparator).ToList();
-        customId = customIdData.First();
+        Logger.LogDebug("Interaction: {Id} : Parsing custom id arguments", context.InteractionId);
+        var customIdData = customId.Split(config.Value.CustomIdDataSeparator);
+        context.Args.AddRange(customIdData.Skip(1));
 
-        customIdData.RemoveAt(0);
-        context.Args.AddRange(customIdData);
-
-        return customId;
+        return customIdData[0];
     }
 }

@@ -1,0 +1,119 @@
+using System;
+using System.Threading.Tasks;
+using Color_Chan.Discord.Commands.Configurations;
+using Color_Chan.Discord.Commands.InteractionHandlers;
+using Color_Chan.Discord.Commands.Models.Contexts;
+using Color_Chan.Discord.Commands.Models.Info;
+using Color_Chan.Discord.Commands.Services;
+using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+using Color_Chan.Discord.Core.Common.API.Rest;
+using Color_Chan.Discord.Core.Common.Models.Interaction;
+using Color_Chan.Discord.Core.Results;
+using Color_Chan.Discord.Rest.Models.Interaction;
+using FluentAssertions;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Moq;
+using NUnit.Framework;
+
+namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
+
+[TestFixture]
+public class MessageComponentRequestHandlerTests
+{
+    [SetUp]
+    public void SetUp()
+    {
+        _componentInfoMock = new Mock<IComponentInfo>();
+        _componentServiceMock = new Mock<IComponentService>();
+        _componentServiceMock.Setup(x => x.SearchComponent("button")).Returns(_componentInfoMock.Object);
+        _restApplicationMock = new Mock<IDiscordRestApplication>();
+    }
+
+    private Mock<IComponentInfo> _componentInfoMock = null!;
+    private Mock<IComponentService> _componentServiceMock = null!;
+    private Mock<IDiscordRestApplication> _restApplicationMock = null!;
+
+    [Test]
+    public async Task Should_parse_custom_id_arguments()
+    {
+        IComponentContext? executedContext = null;
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .Callback<IComponentInfo, IComponentContext, IServiceProvider>((_, context, _) => executedContext = context)
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
+
+        await CreateHandler().HandleInteractionAsync(CreateInteraction("button;first;second"));
+
+        executedContext!.Args.Should().Equal("first", "second");
+    }
+
+    [Test]
+    public async Task Should_return_deferred_update_when_component_returns_no_response()
+    {
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(null!));
+
+        var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
+
+        response.Acknowledged.Should().BeFalse();
+        response.Response!.Type.Should().Be(DiscordInteractionCallbackType.DeferredUpdateMessage);
+    }
+
+    [Test]
+    public async Task Should_return_nothing_when_acknowledged_component_returns_no_response()
+    {
+        _componentInfoMock.Setup(x => x.EditOriginalMessage).Returns(true);
+        _restApplicationMock
+            .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
+            .ReturnsAsync(Result.FromSuccess());
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(null!));
+
+        var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
+
+        response.Acknowledged.Should().BeTrue();
+        response.Response.Should().BeNull();
+        _restApplicationMock.Verify(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(),
+            It.Is<DiscordInteractionResponseData>(data => data.Type == DiscordInteractionCallbackType.DeferredUpdateMessage)), Times.Once);
+    }
+
+    private MessageComponentRequestHandler CreateHandler()
+    {
+        var serviceProvider = new ServiceCollection().BuildServiceProvider();
+        var services = new InteractionHandlerServices(
+            new InteractionContextFactory(new Mock<IDiscordRestGuild>().Object, new Mock<IDiscordRestChannel>().Object),
+            new InteractionAcknowledger(_restApplicationMock.Object, new Mock<ILogger<InteractionAcknowledger>>().Object),
+            new InteractionPipelineRunner([]),
+            serviceProvider
+        );
+
+        return new MessageComponentRequestHandler(
+            new Mock<ILogger<MessageComponentRequestHandler>>().Object,
+            new OptionsWrapper<ComponentInteractionConfiguration>(new ComponentInteractionConfiguration()),
+            _componentServiceMock.Object,
+            services
+        );
+    }
+
+    private static DiscordInteraction CreateInteraction(string customId)
+    {
+        return new DiscordInteraction(new DiscordInteractionData
+        {
+            RequestType = DiscordInteractionRequestType.MessageComponent,
+            Data = new DiscordInteractionRequestData
+            {
+                CustomId = customId,
+                ComponentType = DiscordComponentType.Button
+            },
+            User = new DiscordUserData { Id = 1 },
+            ApplicationId = 2,
+            ChannelId = 3,
+            Token = "token"
+        });
+    }
+}
