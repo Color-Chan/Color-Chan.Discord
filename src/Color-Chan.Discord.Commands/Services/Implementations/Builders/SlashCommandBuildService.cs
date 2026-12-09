@@ -19,7 +19,6 @@ namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
 /// <inheritdoc />
 public class SlashCommandBuildService : ISlashCommandBuildService
 {
-    private static readonly TypeInfo ModuleTypeInfo = typeof(ISlashCommandModule).GetTypeInfo();
     private readonly ISlashCommandGuildBuildService _guildBuildService;
     private readonly ILogger<SlashCommandBuildService> _logger;
     private readonly ISlashCommandOptionBuildService _optionBuildService;
@@ -106,7 +105,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             if (!typeInfo.IsPublic && !typeInfo.IsNestedPublic)
                 continue;
 
-            if (IsValidModuleDefinition(typeInfo))
+            if (InteractionModuleReflection.IsValidModule<ISlashCommandModule>(typeInfo))
                 result.Add(typeInfo);
         }
 
@@ -244,7 +243,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
 
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            .Where(IsValidCommandDefinition);
+            .Where(InteractionModuleReflection.IsValidInteractionMethod<SlashCommandAttribute>);
     }
 
     /// <summary>
@@ -260,34 +259,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
 
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            .Where(IsValidCommandDefinition);
-    }
-
-    /// <summary>
-    ///     Checks whether or not a command module is valid.
-    /// </summary>
-    /// <param name="typeInfo">The command module that will be checked if its valid.</param>
-    /// <returns>
-    ///     Whether or not a command module is valid.
-    /// </returns>
-    private static bool IsValidModuleDefinition(TypeInfo typeInfo)
-    {
-        return ModuleTypeInfo.IsAssignableFrom(typeInfo) && !typeInfo.IsAbstract && !typeInfo.ContainsGenericParameters;
-    }
-
-    /// <summary>
-    ///     Checks whether or not a command method is valid.
-    /// </summary>
-    /// <param name="methodInfo">The method that will be checked if it valid.</param>
-    /// <returns>
-    ///     Whether or not a command method is valid.
-    /// </returns>
-    private static bool IsValidCommandDefinition(MethodInfo methodInfo)
-    {
-        return methodInfo.IsDefined(typeof(SlashCommandAttribute))
-               && methodInfo.ReturnType == typeof(Task<Result<IDiscordInteractionResponse>>)
-               && !methodInfo.IsStatic
-               && !methodInfo.IsGenericMethod;
+            .Where(InteractionModuleReflection.IsValidInteractionMethod<SlashCommandAttribute>);
     }
 
     /// <summary>
