@@ -57,6 +57,8 @@ public static class ServiceCollectionExtensions
         services.TryAddTransient<IInteractionAcknowledger, InteractionAcknowledger>();
         services.TryAddTransient<IInteractionPipelineRunner, InteractionPipelineRunner>();
         services.TryAddTransient<InteractionHandlerServices>();
+        services.TryAddTransient<IInteractionDispatcher, InteractionDispatcher>();
+        services.TryAddTransient<IInteractionResponseSender, InteractionResponseSender>();
 
         services.TryAddTransient<IComponentBuildService, ComponentBuildService>();
         services.TryAddSingleton<IComponentService, ComponentService>();
