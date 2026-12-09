@@ -115,6 +115,41 @@ public class InteractionMethodExecutorTests
         public Guid Id { get; } = Guid.NewGuid();
     }
 
+    [Test]
+    public async Task Should_create_module_with_multiple_constructors()
+    {
+        // Arrange
+        var serviceProvider = new ServiceCollection().AddTransient<Dependency>().BuildServiceProvider();
+        var method = typeof(MultipleConstructorsModule).GetMethod(nameof(MultipleConstructorsModule.GetConstructorAsync))!;
+
+        // Act
+        var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, serviceProvider);
+
+        // Assert
+        result.IsSuccessful.Should().BeTrue();
+        result.Entity!.Data!.Content.Should().Be("dependency");
+    }
+
+    public class MultipleConstructorsModule : SlashCommandModule
+    {
+        private readonly string _constructor;
+
+        public MultipleConstructorsModule()
+        {
+            _constructor = "parameterless";
+        }
+
+        public MultipleConstructorsModule(Dependency dependency)
+        {
+            _constructor = dependency is null ? "parameterless" : "dependency";
+        }
+
+        public Task<Result<IDiscordInteractionResponse>> GetConstructorAsync()
+        {
+            return Task.FromResult(FromSuccess(_constructor));
+        }
+    }
+
     public class DependencyModule(Dependency dependency) : SlashCommandModule
     {
         public Task<Result<IDiscordInteractionResponse>> GetDependencyIdAsync()

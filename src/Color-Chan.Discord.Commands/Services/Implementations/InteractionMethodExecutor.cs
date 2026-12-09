@@ -83,10 +83,31 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
 
     private static IInteractionModule CreateModule(IServiceProvider serviceProvider, MemberInfo method)
     {
-        var factory = ModuleFactories.GetOrAdd(method.DeclaringType!, type => ActivatorUtilities.CreateFactory(type, Type.EmptyTypes));
+        var factory = ModuleFactories.GetOrAdd(method.DeclaringType!, CreateModuleFactory);
         if (factory(serviceProvider, null) is not IInteractionModule instance)
             throw new ModuleCastNullReferenceException($"Failed to cast {method.DeclaringType?.Name} to {nameof(IInteractionModule)}");
 
         return instance;
+    }
+
+    /// <summary>
+    ///     Creates the factory that creates a module of <paramref name="moduleType" />.
+    /// </summary>
+    /// <param name="moduleType">The type of the module.</param>
+    /// <returns>The <see cref="ObjectFactory" /> that creates the module.</returns>
+    /// <remarks>
+    ///     A precompiled factory can only be used when the module has a single public constructor. With more
+    ///     constructors <see cref="ActivatorUtilities.CreateFactory" /> throws, while
+    ///     <see cref="ActivatorUtilities.CreateInstance(IServiceProvider, Type, object[])" /> picks the constructor
+    ///     with the most parameters it can resolve.
+    /// </remarks>
+    private static ObjectFactory CreateModuleFactory(Type moduleType)
+    {
+        if (moduleType.GetConstructors().Length == 1)
+        {
+            return ActivatorUtilities.CreateFactory(moduleType, Type.EmptyTypes);
+        }
+
+        return (serviceProvider, _) => ActivatorUtilities.CreateInstance(serviceProvider, moduleType);
     }
 }
