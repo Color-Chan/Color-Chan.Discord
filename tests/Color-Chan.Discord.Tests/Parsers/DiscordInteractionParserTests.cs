@@ -26,4 +26,21 @@ public class DiscordInteractionParserTests
         // Assert
         result.Should().NotBeNull();
     }
+
+    [Test]
+    public async Task Should_Parse_String_Select_Values()
+    {
+        // Arrange
+        var jsonOptions = Options.Create(new JsonSerializerOptions().RegisterJsonOptions());
+        var parser = new DiscordInteractionParser(jsonOptions);
+        await using var filestream = new FileStream("Parsers/TestData/stringSelectRequest.json", FileMode.Open);
+
+        // Act
+        var result = await parser.ParseInteractionAsync(filestream);
+
+        // Assert
+        result.Data.Should().NotBeNull();
+        result.Data!.CustomId.Should().Be("favourite_colours");
+        result.Data.Values.Should().BeEquivalentTo("red", "blue");
+    }
 }
