@@ -53,8 +53,7 @@ public class ComponentBuildService : IComponentBuildService
                         componentAttribute.Type,
                         validMethod,
                         parentModule,
-                        componentAttribute.Acknowledge,
-                        componentAttribute.EditOriginalMessage
+                        componentAttribute.Defer
                     )
                     {
                         Requirements = _requirementBuildService.GetCommandRequirements(validMethod)

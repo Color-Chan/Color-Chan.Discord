@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Commands.Extensions;
 using Color_Chan.Discord.Commands.InteractionHandlers;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services;
@@ -41,7 +42,7 @@ public class DiscordSlashCommandHandlerTests
         _orderTestMessage = string.Empty;
 
         _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>()))
-            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, false));
+            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, InteractionDeferMode.None));
 
         _commandServiceMock.Setup(x => x.ExecuteSlashCommandAsync(
                     It.IsAny<SlashCommandTarget>(),

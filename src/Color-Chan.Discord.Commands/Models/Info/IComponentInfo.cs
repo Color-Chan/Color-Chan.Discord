@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -37,13 +37,7 @@ public interface IComponentInfo
     public IEnumerable<InteractionRequirementAttribute>? Requirements { get; set; }
 
     /// <summary>
-    ///     Whether or not the component interaction should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
+    ///     How the component interaction is deferred before the method is executed.
     /// </summary>
-    public bool Acknowledge { get; }
-
-    /// <summary>
-    ///     Whether or not the original message of the component should be edited with the returned response.
-    /// </summary>
-    public bool EditOriginalMessage { get; }
+    public InteractionDeferMode Defer { get; }
 }

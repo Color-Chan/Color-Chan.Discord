@@ -151,7 +151,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         var commandAttribute = validMethod.GetCustomAttribute<SlashCommandAttribute>();
         if (commandAttribute is not null)
         {
-            var commandInfo = new SlashCommandInfo(commandAttribute.Name, commandAttribute.Description, commandAttribute.DefaultPermission, validMethod, parentModule, commandAttribute.Acknowledge)
+            var commandInfo = new SlashCommandInfo(commandAttribute.Name, commandAttribute.Description, commandAttribute.DefaultPermission, validMethod, parentModule, commandAttribute.Defer)
             {
                 Guilds = _guildBuildService.GetCommandGuilds(validMethod),
                 CommandOptions = _optionBuildService.GetCommandOptions(validMethod).ToList(),
@@ -195,7 +195,7 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             var subCommand = new SlashCommandOptionInfo(
                 subCommandAttribute.Name,
                 subCommandAttribute.Description,
-                subCommandAttribute.Acknowledge,
+                subCommandAttribute.Defer,
                 rawValidCommand,
                 parentModule,
                 commandRequirements,

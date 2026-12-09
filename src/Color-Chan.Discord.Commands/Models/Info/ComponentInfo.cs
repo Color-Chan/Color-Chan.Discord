@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -9,28 +9,20 @@ namespace Color_Chan.Discord.Commands.Models.Info;
 public class ComponentInfo : IComponentInfo
 {
     /// <summary>
-    ///     Initializes a new instance of <see cref="SlashCommandInfo" />.
+    ///     Initializes a new instance of <see cref="ComponentInfo" />.
     /// </summary>
     /// <param name="customId">The custom id of the component.</param>
     /// <param name="type">The type of the component.</param>
     /// <param name="componentMethod">The method of the component.</param>
     /// <param name="parentModule">The parent module of the component.</param>
-    /// <param name="acknowledge">
-    ///     Whether or not the component interaction should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
-    /// </param>
-    /// <param name="editOriginalMessage">
-    ///     Whether or not the original message of the component should be edited with the
-    ///     returned response.
-    /// </param>
-    public ComponentInfo(string customId, DiscordComponentType type, MethodInfo componentMethod, TypeInfo parentModule, bool acknowledge, bool editOriginalMessage)
+    /// <param name="defer">How the component interaction is deferred before the method is executed.</param>
+    public ComponentInfo(string customId, DiscordComponentType type, MethodInfo componentMethod, TypeInfo parentModule, InteractionDeferMode defer)
     {
         CustomId = customId;
         Type = type;
         ComponentMethod = componentMethod;
         ParentModule = parentModule;
-        Acknowledge = acknowledge;
-        EditOriginalMessage = editOriginalMessage;
+        Defer = defer;
     }
 
     /// <inheritdoc />
@@ -49,8 +41,5 @@ public class ComponentInfo : IComponentInfo
     public IEnumerable<InteractionRequirementAttribute>? Requirements { get; set; }
 
     /// <inheritdoc />
-    public bool Acknowledge { get; }
-
-    /// <inheritdoc />
-    public bool EditOriginalMessage { get; }
+    public InteractionDeferMode Defer { get; }
 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
+using Color_Chan.Discord.Commands.Extensions;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services;
@@ -50,7 +51,7 @@ public class ApplicationCommandRequestHandler(
     /// <inheritdoc />
     protected override DiscordInteractionCallbackType? GetDeferCallbackType(Invocation target)
     {
-        return target.Command.Acknowledge ? DiscordInteractionCallbackType.DeferredChannelMessageWithSource : null;
+        return target.Command.Defer.ToDeferCallbackType();
     }
 
     /// <inheritdoc />

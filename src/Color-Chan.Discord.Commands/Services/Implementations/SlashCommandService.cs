@@ -81,7 +81,7 @@ public class SlashCommandService : ISlashCommandService
         {
             return command.CommandMethod is null
                 ? null
-                : new SlashCommandTarget(command.CommandMethod, command.CommandOptions, command.Requirements, command.Acknowledge);
+                : new SlashCommandTarget(command.CommandMethod, command.CommandOptions, command.Requirements, command.Defer);
         }
 
         // Walk down the sub command group and/or sub command.
@@ -95,7 +95,7 @@ public class SlashCommandService : ISlashCommandService
 
         return option?.CommandMethod is null
             ? null
-            : new SlashCommandTarget(option.CommandMethod, option.CommandOptions, option.Requirements, option.Acknowledge);
+            : new SlashCommandTarget(option.CommandMethod, option.CommandOptions, option.Requirements, option.Defer);
     }
 
     /// <inheritdoc />

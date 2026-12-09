@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Commands.InteractionHandlers;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services;
@@ -64,9 +65,53 @@ public class MessageComponentRequestHandlerTests
     }
 
     [Test]
+    public async Task Should_defer_with_channel_message_when_defer_mode_is_channel_message()
+    {
+        // Arrange
+        _componentInfoMock.Setup(x => x.Defer).Returns(InteractionDeferMode.ChannelMessage);
+        _restApplicationMock
+            .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
+            .ReturnsAsync(Result.FromSuccess());
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
+
+        // Act
+        var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
+
+        // Assert
+        response.Acknowledged.Should().BeTrue();
+        _restApplicationMock.Verify(
+            x => x.CreateInteractionResponseAsync(
+                It.IsAny<ulong>(),
+                It.IsAny<string>(),
+                It.Is<DiscordInteractionResponseData>(data => data.Type == DiscordInteractionCallbackType.DeferredChannelMessageWithSource)
+            ),
+            Times.Once
+        );
+    }
+
+    [Test]
+    public async Task Should_not_defer_when_defer_mode_is_none()
+    {
+        // Arrange
+        _componentInfoMock.Setup(x => x.Defer).Returns(InteractionDeferMode.None);
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse()));
+
+        // Act
+        var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
+
+        // Assert
+        response.Acknowledged.Should().BeFalse();
+        _restApplicationMock.Verify(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()), Times.Never);
+    }
+
+    [Test]
     public async Task Should_return_nothing_when_acknowledged_component_returns_no_response()
     {
-        _componentInfoMock.Setup(x => x.EditOriginalMessage).Returns(true);
+        _componentInfoMock.Setup(x => x.Defer).Returns(InteractionDeferMode.UpdateMessage);
         _restApplicationMock
             .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
             .ReturnsAsync(Result.FromSuccess());
