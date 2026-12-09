@@ -33,6 +33,11 @@ public class InternalInteractionResponse
     public IDiscordInteractionResponse? Response { get; set; }
 
     /// <summary>
+    ///     How the interaction was deferred before it was executed.
+    /// </summary>
+    public InteractionDeferSettings Defer { get; internal set; }
+
+    /// <summary>
     ///     Get a ping response.
     /// </summary>
     /// <returns>

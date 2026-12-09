@@ -40,7 +40,7 @@ public interface ISlashCommandInfo
     /// <summary>
     ///     How the command is deferred before it is executed.
     /// </summary>
-    public InteractionDeferMode Defer { get; }
+    public InteractionDeferSettings Defer { get; }
 
     /// <summary>
     ///     A <see cref="IEnumerable{T}" /> of <see cref="SlashCommandGuildAttribute" /> containing the IDs of the guilds that

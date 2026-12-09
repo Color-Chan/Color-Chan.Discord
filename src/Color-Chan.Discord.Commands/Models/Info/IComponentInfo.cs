@@ -39,5 +39,5 @@ public interface IComponentInfo
     /// <summary>
     ///     How the component interaction is deferred before the method is executed.
     /// </summary>
-    public InteractionDeferMode Defer { get; }
+    public InteractionDeferSettings Defer { get; }
 }

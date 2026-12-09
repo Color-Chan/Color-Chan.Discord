@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
-using Color_Chan.Discord.Commands.Extensions;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services;
@@ -53,9 +53,9 @@ public class ApplicationCommandRequestHandler(
     }
 
     /// <inheritdoc />
-    protected override DiscordInteractionCallbackType? GetDeferCallbackType(Invocation target)
+    protected override InteractionDeferSettings GetDeferSettings(Invocation target)
     {
-        return target.Command.Defer.ToDeferCallbackType();
+        return target.Command.Defer;
     }
 
     /// <inheritdoc />

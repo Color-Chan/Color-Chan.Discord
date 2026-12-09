@@ -91,7 +91,7 @@ public class SlashCommandOptionInfo : ISlashCommandOptionInfo
     public SlashCommandOptionInfo(
         string name,
         string description,
-        InteractionDeferMode defer,
+        InteractionDeferSettings defer,
         MethodInfo command,
         TypeInfo module,
         IEnumerable<InteractionRequirementAttribute>? requirements = null,
@@ -144,7 +144,7 @@ public class SlashCommandOptionInfo : ISlashCommandOptionInfo
     public TypeInfo? ParentModule { get; set; }
 
     /// <inheritdoc />
-    public InteractionDeferMode Defer { get; }
+    public InteractionDeferSettings Defer { get; }
 
     /// <inheritdoc />
     public IEnumerable<SlashCommandGuildAttribute>? Guilds { get; set; }

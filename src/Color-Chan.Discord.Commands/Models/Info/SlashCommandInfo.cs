@@ -16,7 +16,7 @@ public class SlashCommandInfo : ISlashCommandInfo
     /// <param name="command">The <see cref="MethodInfo" /> containing the method of the command.</param>
     /// <param name="module">The command module containing the <see cref="CommandMethod" />.</param>
     /// <param name="defer">How the command is deferred before it is executed.</param>
-    public SlashCommandInfo(string name, string description, bool defaultPermission, MethodInfo command, TypeInfo module, InteractionDeferMode defer = InteractionDeferMode.None)
+    public SlashCommandInfo(string name, string description, bool defaultPermission, MethodInfo command, TypeInfo module, InteractionDeferSettings defer = default)
     {
         CommandName = name;
         Description = description;
@@ -57,7 +57,7 @@ public class SlashCommandInfo : ISlashCommandInfo
     public TypeInfo ParentModule { get; set; }
 
     /// <inheritdoc />
-    public InteractionDeferMode Defer { get; }
+    public InteractionDeferSettings Defer { get; }
 
     /// <inheritdoc />
     public IEnumerable<SlashCommandGuildAttribute>? Guilds { get; set; }

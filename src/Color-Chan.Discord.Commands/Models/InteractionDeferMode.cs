@@ -17,6 +17,10 @@ public enum InteractionDeferMode
     ///     The interaction is deferred with a loading state ("thinking..."), the response of the method is sent later
     ///     as a new message.
     /// </summary>
+    /// <remarks>
+    ///     Set <c>Ephemeral</c> on the attribute to make the message only visible to the user. Whether the message is
+    ///     ephemeral is decided when the interaction is deferred, not by the response.
+    /// </remarks>
     ChannelMessage = 1,
 
     /// <summary>

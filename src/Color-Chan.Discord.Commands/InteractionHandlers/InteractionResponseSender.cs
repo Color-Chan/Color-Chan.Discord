@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Core;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+using Color_Chan.Discord.Core.Common.API.DataModels.Message;
 using Color_Chan.Discord.Core.Common.API.Params.Webhook;
 using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
@@ -65,7 +66,27 @@ public class InteractionResponseSender : IInteractionResponseSender
             return Result<DiscordInteractionResponseData?>.FromSuccess(null);
         }
 
+        WarnWhenEphemeralFlagIsIgnored(interaction, response);
+
         return await EditOriginalResponseAsync(interaction, response.Response).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    ///     Logs a warning when the response asks to be ephemeral, while the interaction was deferred publicly.
+    ///     Discord decides whether a message is ephemeral when it is deferred, so the response will be public.
+    /// </summary>
+    /// <param name="interaction">The interaction.</param>
+    /// <param name="response">The response that edits the deferred message.</param>
+    private void WarnWhenEphemeralFlagIsIgnored(IDiscordInteraction interaction, InternalInteractionResponse response)
+    {
+        var flags = response.Response?.Data?.Flags;
+        if (response.Defer.Mode != InteractionDeferMode.ChannelMessage || response.Defer.Ephemeral) return;
+        if (flags is null || !flags.Value.HasFlag(DiscordMessageFlags.Ephemeral)) return;
+
+        _logger.LogWarning(
+            "Interaction {Id} : The response is ephemeral, but the interaction was deferred publicly so the response will be public. Set Ephemeral on the attribute to defer it ephemerally",
+            interaction.Id
+        );
     }
 
     private async Task<Result<DiscordInteractionResponseData?>> EditOriginalResponseAsync(IDiscordInteraction interaction, IDiscordInteractionResponse response)

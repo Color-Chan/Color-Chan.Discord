@@ -1,10 +1,12 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.InteractionHandlers;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Core;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+using Color_Chan.Discord.Core.Common.API.DataModels.Message;
 using Color_Chan.Discord.Core.Common.API.Params.Webhook;
 using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Message;
@@ -27,9 +29,11 @@ public class InteractionResponseSenderTests
         _restApplicationMock
             .Setup(x => x.EditOriginalInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordEditWebhookMessage>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(Result<IDiscordMessage>.FromSuccess(new Mock<IDiscordMessage>().Object));
-        _sender = new InteractionResponseSender(_restApplicationMock.Object, new DiscordTokens("bot", "public", 42), new Mock<ILogger<InteractionResponseSender>>().Object);
+        _loggerMock = new Mock<ILogger<InteractionResponseSender>>();
+        _sender = new InteractionResponseSender(_restApplicationMock.Object, new DiscordTokens("bot", "public", 42), _loggerMock.Object);
     }
 
+    private Mock<ILogger<InteractionResponseSender>> _loggerMock = null!;
     private Mock<IDiscordRestApplication> _restApplicationMock = null!;
     private InteractionResponseSender _sender = null!;
 
@@ -129,5 +133,57 @@ public class InteractionResponseSenderTests
     private void VerifyEdited(Times times)
     {
         _restApplicationMock.Verify(x => x.EditOriginalInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordEditWebhookMessage>(), It.IsAny<CancellationToken>()), times);
+    }
+
+    [Test]
+    public async Task Should_warn_when_ephemeral_response_follows_public_defer()
+    {
+        // Arrange
+        var response = CreateEphemeralResponse(new InteractionDeferSettings(InteractionDeferMode.ChannelMessage));
+
+        // Act
+        var result = await _sender.SendAsync(Interaction, response);
+
+        // Assert
+        result.IsSuccessful.Should().BeTrue();
+        VerifyWarned(Times.Once());
+        VerifyEdited(Times.Once());
+    }
+
+    [TestCase(InteractionDeferMode.ChannelMessage, true)]
+    [TestCase(InteractionDeferMode.UpdateMessage, false)]
+    public async Task Should_not_warn_when_ephemeral_flag_matches_defer(InteractionDeferMode mode, bool ephemeral)
+    {
+        // Arrange
+        var response = CreateEphemeralResponse(new InteractionDeferSettings(mode, ephemeral));
+
+        // Act
+        await _sender.SendAsync(Interaction, response);
+
+        // Assert
+        VerifyWarned(Times.Never());
+    }
+
+    private static InternalInteractionResponse CreateEphemeralResponse(InteractionDeferSettings defer)
+    {
+        return new InternalInteractionResponse(
+            true,
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
+                Data = new DiscordInteractionCallback { Content = "secret", Flags = DiscordMessageFlags.Ephemeral }
+            }
+        )
+        {
+            Defer = defer
+        };
+    }
+
+    private void VerifyWarned(Times times)
+    {
+        _loggerMock.Verify(
+            x => x.Log(LogLevel.Warning, It.IsAny<EventId>(), It.IsAny<It.IsAnyType>(), It.IsAny<Exception?>(), It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
+            times
+        );
     }
 }

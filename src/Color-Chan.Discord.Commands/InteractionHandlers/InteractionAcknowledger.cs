@@ -24,14 +24,9 @@ public class InteractionAcknowledger : IInteractionAcknowledger
     }
 
     /// <inheritdoc />
-    public async Task<bool> AcknowledgeAsync(IDiscordInteraction interaction, DiscordInteractionCallbackType callbackType)
+    public async Task<bool> AcknowledgeAsync(IDiscordInteraction interaction, DiscordInteractionResponseData deferResponse)
     {
-        var acknowledgeResponse = new DiscordInteractionResponseData
-        {
-            Type = callbackType
-        };
-
-        var acknowledgeResult = await _restApplication.CreateInteractionResponseAsync(interaction.Id, interaction.Token, acknowledgeResponse).ConfigureAwait(false);
+        var acknowledgeResult = await _restApplication.CreateInteractionResponseAsync(interaction.Id, interaction.Token, deferResponse).ConfigureAwait(false);
         if (!acknowledgeResult.IsSuccessful)
         {
             _logger.LogWarning("Interaction: {Id} : Failed to acknowledge interaction, reason: {Message}", interaction.Id, acknowledgeResult.ErrorResult?.ErrorMessage);

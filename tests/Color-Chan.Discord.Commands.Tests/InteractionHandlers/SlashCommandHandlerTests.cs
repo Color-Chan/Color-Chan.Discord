@@ -43,7 +43,7 @@ public class DiscordSlashCommandHandlerTests
         _orderTestMessage = string.Empty;
 
         _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>()))
-            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, InteractionDeferMode.None));
+            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, new InteractionDeferSettings(InteractionDeferMode.None)));
 
         _commandServiceMock.Setup(x => x.ExecuteSlashCommandAsync(
                     It.IsAny<SlashCommandTarget>(),
@@ -159,7 +159,7 @@ public class DiscordSlashCommandHandlerTests
         // Arrange
         _options.Value.SendDefaultErrorMessage = true;
         _commandServiceMock.Setup(x => x.FindCommand(It.IsAny<IReadOnlyList<string>>()))
-            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, InteractionDeferMode.ChannelMessage));
+            .Returns(new SlashCommandTarget(typeof(object).GetMethod(nameof(ToString))!, null, null, new InteractionDeferSettings(InteractionDeferMode.ChannelMessage)));
         _restApplicationMock
             .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
             .ReturnsAsync(Result.FromSuccess());

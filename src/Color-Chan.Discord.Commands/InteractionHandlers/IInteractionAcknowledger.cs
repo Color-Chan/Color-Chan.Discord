@@ -10,10 +10,10 @@ namespace Color_Chan.Discord.Commands.InteractionHandlers;
 public interface IInteractionAcknowledger
 {
     /// <summary>
-    ///     Acknowledges <paramref name="interaction" /> with a deferred <paramref name="callbackType" />.
+    ///     Acknowledges <paramref name="interaction" /> with a deferred response.
     /// </summary>
     /// <param name="interaction">The interaction to acknowledge.</param>
-    /// <param name="callbackType">The deferred callback type to send.</param>
+    /// <param name="deferResponse">The deferred response to send.</param>
     /// <returns>True if the interaction was acknowledged, false otherwise.</returns>
-    Task<bool> AcknowledgeAsync(IDiscordInteraction interaction, DiscordInteractionCallbackType callbackType);
+    Task<bool> AcknowledgeAsync(IDiscordInteraction interaction, DiscordInteractionResponseData deferResponse);
 }

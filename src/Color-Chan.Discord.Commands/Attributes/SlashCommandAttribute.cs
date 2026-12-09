@@ -60,7 +60,6 @@ namespace Color_Chan.Discord.Commands.Attributes;
 public class SlashCommandAttribute : Attribute
 {
     private static readonly Regex CommandNameRegex = new(@"^[\w-]{1,32}$", RegexOptions.Compiled, TimeSpan.FromMilliseconds(250));
-    private readonly InteractionDeferMode _defer;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="SlashCommandAttribute" />.
@@ -112,20 +111,18 @@ public class SlashCommandAttribute : Attribute
     /// <summary>
     ///     How the command is deferred before it is executed. Default: <see cref="InteractionDeferMode.None" />.
     /// </summary>
-    /// <exception cref="ArgumentException">
-    ///     Thrown when set to <see cref="InteractionDeferMode.UpdateMessage" />, which is only valid for components.
-    /// </exception>
-    public InteractionDeferMode Defer
-    {
-        get => _defer;
-        init
-        {
-            if (value == InteractionDeferMode.UpdateMessage)
-            {
-                throw new ArgumentException($"{nameof(InteractionDeferMode.UpdateMessage)} is only valid for components, not for slash commands.", nameof(Defer));
-            }
+    /// <remarks>
+    ///     <see cref="InteractionDeferMode.UpdateMessage" /> is only valid for components, the command is rejected when
+    ///     the commands are loaded.
+    /// </remarks>
+    public InteractionDeferMode Defer { get; init; }
 
-            _defer = value;
-        }
-    }
+    /// <summary>
+    ///     Whether the deferred response is only visible to the user who used the command. Default: false.
+    /// </summary>
+    /// <remarks>
+    ///     Only valid with <see cref="InteractionDeferMode.ChannelMessage" />. Discord decides whether a message is
+    ///     ephemeral when the interaction is deferred, the flags of the response returned later can not change it.
+    /// </remarks>
+    public bool Ephemeral { get; init; }
 }

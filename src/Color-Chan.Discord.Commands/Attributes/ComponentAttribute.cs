@@ -36,4 +36,13 @@ public class ComponentAttribute : Attribute
     ///     <see cref="InteractionDeferMode.None" />.
     /// </summary>
     public InteractionDeferMode Defer { get; init; }
+
+    /// <summary>
+    ///     Whether the deferred response is only visible to the user who used the component. Default: false.
+    /// </summary>
+    /// <remarks>
+    ///     Only valid with <see cref="InteractionDeferMode.ChannelMessage" />. Discord decides whether a message is
+    ///     ephemeral when the interaction is deferred, the flags of the response returned later can not change it.
+    /// </remarks>
+    public bool Ephemeral { get; init; }
 }

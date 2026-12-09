@@ -16,7 +16,7 @@ public class ComponentInfo : IComponentInfo
     /// <param name="componentMethod">The method of the component.</param>
     /// <param name="parentModule">The parent module of the component.</param>
     /// <param name="defer">How the component interaction is deferred before the method is executed.</param>
-    public ComponentInfo(string customId, DiscordComponentType type, MethodInfo componentMethod, TypeInfo parentModule, InteractionDeferMode defer)
+    public ComponentInfo(string customId, DiscordComponentType type, MethodInfo componentMethod, TypeInfo parentModule, InteractionDeferSettings defer)
     {
         CustomId = customId;
         Type = type;
@@ -41,5 +41,5 @@ public class ComponentInfo : IComponentInfo
     public IEnumerable<InteractionRequirementAttribute>? Requirements { get; set; }
 
     /// <inheritdoc />
-    public InteractionDeferMode Defer { get; }
+    public InteractionDeferSettings Defer { get; }
 }

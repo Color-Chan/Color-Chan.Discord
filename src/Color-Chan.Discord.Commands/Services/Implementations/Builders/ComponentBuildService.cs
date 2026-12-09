@@ -53,7 +53,7 @@ public class ComponentBuildService : IComponentBuildService
                         componentAttribute.Type,
                         validMethod,
                         parentModule,
-                        componentAttribute.Defer
+                        InteractionDeferSettingsFactory.ForComponent(componentAttribute, validMethod)
                     )
                     {
                         Requirements = _requirementBuildService.GetCommandRequirements(validMethod)

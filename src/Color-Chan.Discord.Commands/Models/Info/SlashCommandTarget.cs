@@ -15,5 +15,5 @@ public sealed record SlashCommandTarget(
     MethodInfo Method,
     IReadOnlyList<ISlashCommandOptionInfo>? Options,
     IEnumerable<InteractionRequirementAttribute>? Requirements,
-    InteractionDeferMode Defer
+    InteractionDeferSettings Defer
 );

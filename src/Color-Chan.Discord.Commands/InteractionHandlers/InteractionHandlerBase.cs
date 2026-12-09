@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Commands.Exceptions;
+using Color_Chan.Discord.Commands.Extensions;
 using Color_Chan.Discord.Commands.MessageBuilders;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -58,8 +59,9 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
         }
 
         var target = targetResult.Entity;
-        var deferCallbackType = GetDeferCallbackType(target);
-        var acknowledged = deferCallbackType is not null && await _services.Acknowledger.AcknowledgeAsync(interaction, deferCallbackType.Value).ConfigureAwait(false);
+        var defer = GetDeferSettings(target);
+        var deferResponse = defer.ToDeferResponse();
+        var acknowledged = deferResponse is not null && await _services.Acknowledger.AcknowledgeAsync(interaction, deferResponse).ConfigureAwait(false);
 
         Result<IDiscordInteractionResponse> result;
         try
@@ -75,7 +77,9 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
             result = Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e));
         }
 
-        return CreateResponse(result, acknowledged, interaction);
+        var response = CreateResponse(result, acknowledged, interaction);
+        response.Defer = defer;
+        return response;
     }
 
     /// <summary>
@@ -95,11 +99,11 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
     protected abstract Result<TTarget> ResolveTarget(TContext context);
 
     /// <summary>
-    ///     Gets the deferred callback type to acknowledge the interaction with before it is executed.
+    ///     Gets how the interaction is deferred before it is executed.
     /// </summary>
     /// <param name="target">The target that will be executed.</param>
-    /// <returns>The deferred callback type, or null when the interaction should not be acknowledged.</returns>
-    protected abstract DiscordInteractionCallbackType? GetDeferCallbackType(TTarget target);
+    /// <returns>The <see cref="InteractionDeferSettings" /> of the target.</returns>
+    protected abstract InteractionDeferSettings GetDeferSettings(TTarget target);
 
     /// <summary>
     ///     Executes the target. This is the innermost step of the pipelines.
