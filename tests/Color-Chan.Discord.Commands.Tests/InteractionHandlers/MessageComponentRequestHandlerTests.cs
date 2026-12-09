@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
+using Color_Chan.Discord.Commands.Exceptions;
 using Color_Chan.Discord.Commands.InteractionHandlers;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -49,6 +50,34 @@ public class MessageComponentRequestHandlerTests
         await CreateHandler().HandleInteractionAsync(CreateInteraction("button;first;second"));
 
         executedContext!.Args.Should().Equal("first", "second");
+    }
+
+    [Test]
+    public async Task Should_send_default_error_message_when_component_is_not_found()
+    {
+        // Arrange
+        var handler = CreateHandler(new ComponentInteractionConfiguration { SendDefaultErrorMessage = true });
+
+        // Act
+        var response = await handler.HandleInteractionAsync(CreateInteraction("unknown"));
+
+        // Assert
+        response.Acknowledged.Should().BeFalse();
+        response.Response.Should().NotBeNull();
+        _componentServiceMock.Verify(
+            x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()),
+            Times.Never
+        );
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_component_is_not_found()
+    {
+        // Arrange
+        var handler = CreateHandler();
+
+        // Act & Assert
+        Assert.ThrowsAsync<InteractionResultException>(() => handler.HandleInteractionAsync(CreateInteraction("unknown")));
     }
 
     [Test]
@@ -133,7 +162,7 @@ public class MessageComponentRequestHandlerTests
         );
     }
 
-    private MessageComponentRequestHandler CreateHandler()
+    private MessageComponentRequestHandler CreateHandler(ComponentInteractionConfiguration? configuration = null)
     {
         var serviceProvider = new ServiceCollection().BuildServiceProvider();
         var services = new InteractionHandlerServices(
@@ -145,7 +174,7 @@ public class MessageComponentRequestHandlerTests
 
         return new MessageComponentRequestHandler(
             new Mock<ILogger<MessageComponentRequestHandler>>().Object,
-            new OptionsWrapper<ComponentInteractionConfiguration>(new ComponentInteractionConfiguration()),
+            new OptionsWrapper<ComponentInteractionConfiguration>(configuration ?? new ComponentInteractionConfiguration()),
             _componentServiceMock.Object,
             services
         );

@@ -43,9 +43,19 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         IServiceProvider serviceProvider
     )
     {
-        var instance = CreateModule(serviceProvider, method);
-        context.MethodName = method.Name;
-        instance.SetContext(context);
+        // Create the module. This can fail, for example when one of its dependencies is not registered.
+        IInteractionModule instance;
+        try
+        {
+            instance = CreateModule(serviceProvider, method);
+            context.MethodName = method.Name;
+            instance.SetContext(context);
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Interaction: {Id} : Exception thrown while creating the module of {MethodName}", context.InteractionId, method.Name);
+            return Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e));
+        }
 
         // Run the requirements.
         try

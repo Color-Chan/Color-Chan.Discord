@@ -39,10 +39,16 @@ public class MessageComponentRequestHandler(
     }
 
     /// <inheritdoc />
-    protected override IComponentInfo ResolveTarget(IComponentContext context)
+    protected override Result<IComponentInfo> ResolveTarget(IComponentContext context)
     {
         var customId = ParseCustomId(context);
-        return componentService.SearchComponent(customId) ?? throw new NullReferenceException($"Failed to find the requested interaction component {context.Data.CustomId}");
+        var component = componentService.SearchComponent(customId);
+        if (component is null)
+        {
+            return Result<IComponentInfo>.FromError(null, new ErrorResult($"Failed to find the requested interaction component {context.Data.CustomId}"));
+        }
+
+        return Result<IComponentInfo>.FromSuccess(component);
     }
 
     /// <inheritdoc />

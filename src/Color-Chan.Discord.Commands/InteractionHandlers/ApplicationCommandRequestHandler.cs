@@ -38,14 +38,18 @@ public class ApplicationCommandRequestHandler(
     }
 
     /// <inheritdoc />
-    protected override Invocation ResolveTarget(ISlashCommandContext context)
+    protected override Result<Invocation> ResolveTarget(ISlashCommandContext context)
     {
         var path = SlashCommandPathResolver.Resolve(context.Data);
         context.SlashCommandName = path.Names;
 
-        var command = slashCommandService.FindCommand(path.Names) ?? throw new NullReferenceException($"Failed to find the requested interaction command {string.Join(" ", path.Names)}");
+        var command = slashCommandService.FindCommand(path.Names);
+        if (command is null)
+        {
+            return Result<Invocation>.FromError(null, new ErrorResult($"Failed to find the requested interaction command {string.Join(" ", path.Names)}"));
+        }
 
-        return new Invocation(command, path.Options);
+        return Result<Invocation>.FromSuccess(new Invocation(command, path.Options));
     }
 
     /// <inheritdoc />

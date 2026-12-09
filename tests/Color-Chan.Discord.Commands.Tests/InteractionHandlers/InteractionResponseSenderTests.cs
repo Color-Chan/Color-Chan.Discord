@@ -111,6 +111,21 @@ public class InteractionResponseSenderTests
         result.IsSuccessful.Should().BeFalse();
     }
 
+    [Test]
+    public async Task Should_send_nothing_when_acknowledged_response_has_no_data()
+    {
+        // Arrange
+        var response = new InternalInteractionResponse(true, new DiscordInteractionResponse { Type = DiscordInteractionCallbackType.DeferredUpdateMessage });
+
+        // Act
+        var result = await _sender.SendAsync(Interaction, response);
+
+        // Assert
+        result.IsSuccessful.Should().BeTrue();
+        result.Entity.Should().BeNull();
+        VerifyEdited(Times.Never());
+    }
+
     private void VerifyEdited(Times times)
     {
         _restApplicationMock.Verify(x => x.EditOriginalInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordEditWebhookMessage>(), It.IsAny<CancellationToken>()), times);

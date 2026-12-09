@@ -130,6 +130,24 @@ public class InteractionMethodExecutorTests
         result.Entity!.Data!.Content.Should().Be("dependency");
     }
 
+    [Test]
+    public async Task Should_return_error_when_module_dependency_is_missing()
+    {
+        // Arrange
+        var method = typeof(DependencyModule).GetMethod(nameof(DependencyModule.GetDependencyIdAsync))!;
+
+        // Act
+        var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, _serviceProvider);
+
+        // Assert
+        result.IsSuccessful.Should().BeFalse();
+        result.ErrorResult.Should().BeOfType<ExceptionResult>();
+        _requirementServiceMock.Verify(
+            x => x.ExecuteRequirementsAsync(It.IsAny<IEnumerable<InteractionRequirementAttribute>>(), It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()),
+            Times.Never
+        );
+    }
+
     public class MultipleConstructorsModule : SlashCommandModule
     {
         private readonly string _constructor;

@@ -49,14 +49,31 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
     public async Task<InternalInteractionResponse> HandleInteractionAsync(IDiscordInteraction interaction)
     {
         var context = CreateContext(await _services.ContextFactory.CreateAsync(interaction, _configuration).ConfigureAwait(false));
-        var target = ResolveTarget(context);
 
+        var targetResult = ResolveTarget(context);
+        if (!targetResult.IsSuccessful || targetResult.Entity is null)
+        {
+            Logger.LogWarning("Interaction: {Id} : Failed to resolve the {Type} interaction, reason: {ErrorReason}", interaction.Id, interaction.RequestType, targetResult.ErrorResult?.ErrorMessage);
+            return OnFailure(targetResult.ErrorResult, false, interaction);
+        }
+
+        var target = targetResult.Entity;
         var deferCallbackType = GetDeferCallbackType(target);
         var acknowledged = deferCallbackType is not null && await _services.Acknowledger.AcknowledgeAsync(interaction, deferCallbackType.Value).ConfigureAwait(false);
 
-        var result = await _services.PipelineRunner
-            .RunAsync(context, () => ExecuteAsync(target, context, _services.ServiceProvider))
-            .ConfigureAwait(false);
+        Result<IDiscordInteractionResponse> result;
+        try
+        {
+            result = await _services.PipelineRunner
+                .RunAsync(context, () => ExecuteAsync(target, context, _services.ServiceProvider))
+                .ConfigureAwait(false);
+        }
+        catch (Exception e)
+        {
+            // Turn the exception into a failed result, so an acknowledged interaction still gets its response edited.
+            Logger.LogError(e, "Interaction: {Id} : Exception thrown while running the {Type} interaction", interaction.Id, interaction.RequestType);
+            result = Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e));
+        }
 
         return CreateResponse(result, acknowledged, interaction);
     }
@@ -72,9 +89,10 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
     ///     Finds what has to be executed for the interaction.
     /// </summary>
     /// <param name="context">The context of the interaction.</param>
-    /// <returns>The target to execute.</returns>
-    /// <exception cref="NullReferenceException">Thrown when nothing is registered for the interaction.</exception>
-    protected abstract TTarget ResolveTarget(TContext context);
+    /// <returns>
+    ///     The target to execute, or an error result when nothing executable is registered for the interaction.
+    /// </returns>
+    protected abstract Result<TTarget> ResolveTarget(TContext context);
 
     /// <summary>
     ///     Gets the deferred callback type to acknowledge the interaction with before it is executed.

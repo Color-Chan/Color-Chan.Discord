@@ -58,6 +58,13 @@ public class InteractionResponseSender : IInteractionResponseSender
             return Error($"A {response.Response.Type} response can not be sent for interaction {interaction.Id}, since it was already acknowledged.");
         }
 
+        // Without data there is nothing to edit the original response with, an empty edit would be rejected by Discord.
+        if (response.Response.Data is null)
+        {
+            _logger.LogDebug("Interaction {Id} : Acknowledged response has no data, nothing left to send", interaction.Id);
+            return Result<DiscordInteractionResponseData?>.FromSuccess(null);
+        }
+
         return await EditOriginalResponseAsync(interaction, response.Response).ConfigureAwait(false);
     }
 
