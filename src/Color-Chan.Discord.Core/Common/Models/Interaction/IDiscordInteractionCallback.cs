@@ -49,6 +49,22 @@ public interface IDiscordInteractionCallback
     public IEnumerable<IDiscordComponent>? Components { get; init; }
 
     /// <summary>
+    ///     The developer-defined identifier of a modal, 1-100 characters.
+    /// </summary>
+    /// <remarks>
+    ///     Only used for <see cref="DiscordInteractionCallbackType.Modal" /> responses.
+    /// </remarks>
+    public string? CustomId { get; init; }
+
+    /// <summary>
+    ///     The title of a modal, max 45 characters.
+    /// </summary>
+    /// <remarks>
+    ///     Only used for <see cref="DiscordInteractionCallbackType.Modal" /> responses.
+    /// </remarks>
+    public string? Title { get; init; }
+
+    /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.
     /// </summary>
     /// <returns>

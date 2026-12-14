@@ -26,7 +26,8 @@ public record DiscordComponent : IDiscordComponent
     {
         Id = data.Id;
         Type = data.Type;
-        ButtonStyle = data.ButtonStyle;
+        // Buttons and text inputs share the style field, only expose it as the enum of the component type.
+        ButtonStyle = data.Type == DiscordComponentType.Button ? data.ButtonStyle : null;
         Label = data.Label;
         Emoji = data.Emoji is not null ? new DiscordEmoji(data.Emoji) : null;
         CustomId = data.CustomId;
@@ -47,6 +48,13 @@ public record DiscordComponent : IDiscordComponent
         AccentColor = data.AccentColor;
         Spacing = data.Spacing;
         Divider = data.Divider;
+        TextInputStyle = data.Type == DiscordComponentType.TextInput ? data.TextInputStyle : null;
+        Component = data.Component is not null ? new DiscordComponent(data.Component) : null;
+        MinLength = data.MinLength;
+        MaxLength = data.MaxLength;
+        Required = data.Required;
+        Value = data.Value;
+        Values = data.Values;
     }
 
     /// <inheritdoc />
@@ -99,10 +107,10 @@ public record DiscordComponent : IDiscordComponent
 
     /// <inheritdoc />
     public bool? Spoiler { get; init; }
-    
+
     /// <inheritdoc />
     public IEnumerable<IMediaGalleryItem>? Items { get; init; }
-    
+
     /// <inheritdoc />
     public IEnumerable<IDiscordComponent>? ChildComponents { get; init; }
 
@@ -114,9 +122,30 @@ public record DiscordComponent : IDiscordComponent
 
     /// <inheritdoc />
     public int? Spacing { get; init; }
-    
+
     /// <inheritdoc />
     public bool? Divider { get; init; }
+
+    /// <inheritdoc />
+    public DiscordTextInputStyle? TextInputStyle { get; init; }
+
+    /// <inheritdoc />
+    public IDiscordComponent? Component { get; init; }
+
+    /// <inheritdoc />
+    public int? MinLength { get; init; }
+
+    /// <inheritdoc />
+    public int? MaxLength { get; init; }
+
+    /// <inheritdoc />
+    public bool? Required { get; init; }
+
+    /// <inheritdoc />
+    public string? Value { get; init; }
+
+    /// <inheritdoc />
+    public IReadOnlyList<string>? Values { get; init; }
 
     /// <inheritdoc />
     public DiscordComponentData ToDataModel()
@@ -129,7 +158,13 @@ public record DiscordComponent : IDiscordComponent
             Label = Label,
             Type = Type,
             Url = Url,
-            ButtonStyle = ButtonStyle,
+            Style = (int?)ButtonStyle ?? (int?)TextInputStyle,
+            Component = Component?.ToDataModel(),
+            MinLength = MinLength,
+            MaxLength = MaxLength,
+            Required = Required,
+            Value = Value,
+            Values = Values,
             ChildComponents = ChildComponents?.Select(x => x.ToDataModel()),
             CustomId = CustomId,
             SelectOptions = SelectOptions?.Select(x => x.ToDataModel()),

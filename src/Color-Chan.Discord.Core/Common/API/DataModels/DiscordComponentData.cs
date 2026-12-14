@@ -25,9 +25,28 @@ public record DiscordComponentData
     [JsonPropertyName("disabled")]
     public bool? Disabled { get; init; }
 
-    /// <inheritdoc cref="IDiscordComponent.ButtonStyle" />
+    /// <summary>
+    ///     The raw style of the component. Buttons and text inputs both send their style in this field, use
+    ///     <see cref="ButtonStyle" /> or <see cref="TextInputStyle" /> to read it as the matching enum.
+    /// </summary>
     [JsonPropertyName("style")]
-    public DiscordButtonStyle? ButtonStyle { get; init; }
+    public int? Style { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.ButtonStyle" />
+    [JsonIgnore]
+    public DiscordButtonStyle? ButtonStyle
+    {
+        get => (DiscordButtonStyle?)Style;
+        init => Style = (int?)value;
+    }
+
+    /// <inheritdoc cref="IDiscordComponent.TextInputStyle" />
+    [JsonIgnore]
+    public DiscordTextInputStyle? TextInputStyle
+    {
+        get => (DiscordTextInputStyle?)Style;
+        init => Style = (int?)value;
+    }
 
     /// <inheritdoc cref="IDiscordComponent.Label" />
     [JsonPropertyName("label")]
@@ -100,4 +119,28 @@ public record DiscordComponentData
     /// <inheritdoc cref="IDiscordComponent.Divider" />
     [JsonPropertyName("divider")]
     public bool? Divider { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.Component" />
+    [JsonPropertyName("component")]
+    public DiscordComponentData? Component { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.MinLength" />
+    [JsonPropertyName("min_length")]
+    public int? MinLength { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.MaxLength" />
+    [JsonPropertyName("max_length")]
+    public int? MaxLength { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.Required" />
+    [JsonPropertyName("required")]
+    public bool? Required { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.Value" />
+    [JsonPropertyName("value")]
+    public string? Value { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.Values" />
+    [JsonPropertyName("values")]
+    public IReadOnlyList<string>? Values { get; init; }
 }

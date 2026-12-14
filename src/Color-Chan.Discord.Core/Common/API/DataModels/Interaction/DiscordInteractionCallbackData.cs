@@ -32,4 +32,12 @@ public record DiscordInteractionCallbackData
     /// <inheritdoc cref="IDiscordInteractionCallback.Components" />
     [JsonPropertyName("components")]
     public IEnumerable<DiscordComponentData>? Components { get; init; }
+
+    /// <inheritdoc cref="IDiscordInteractionCallback.CustomId" />
+    [JsonPropertyName("custom_id")]
+    public string? CustomId { get; init; }
+
+    /// <inheritdoc cref="IDiscordInteractionCallback.Title" />
+    [JsonPropertyName("title")]
+    public string? Title { get; init; }
 }
