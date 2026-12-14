@@ -207,10 +207,48 @@ public class MessageComponentRequestHandlerTests
     }
 
     [Test]
-    public void Should_throw_interaction_result_exception_when_channel_message_defer_returns_no_response()
+    public async Task Should_return_nothing_when_channel_message_defer_returns_no_response_without_default_error_message()
     {
         // Arrange
         SetUpChannelMessageDeferWithoutResponse();
+        var handler = CreateHandler();
+
+        // Act
+        var response = await handler.HandleInteractionAsync(CreateInteraction("button"));
+
+        // Assert
+        response.Acknowledged.Should().BeTrue();
+        response.Response.Should().BeNull();
+    }
+
+    [Test]
+    public async Task Should_return_nothing_when_deferred_component_fails_without_default_error_message()
+    {
+        // Arrange
+        _componentInfoMock.Setup(x => x.Defer).Returns(new InteractionDeferSettings(InteractionDeferMode.ChannelMessage));
+        _restApplicationMock
+            .Setup(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()))
+            .ReturnsAsync(Result.FromSuccess());
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromError(null!, new ErrorResult("failed")));
+        var handler = CreateHandler();
+
+        // Act
+        var response = await handler.HandleInteractionAsync(CreateInteraction("button"));
+
+        // Assert
+        response.Acknowledged.Should().BeTrue();
+        response.Response.Should().BeNull();
+    }
+
+    [Test]
+    public void Should_throw_interaction_result_exception_when_component_fails_without_defer()
+    {
+        // Arrange
+        _componentServiceMock
+            .Setup(x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()))
+            .ReturnsAsync(Result<IDiscordInteractionResponse>.FromError(null!, new ErrorResult("failed")));
         var handler = CreateHandler();
 
         // Act & Assert

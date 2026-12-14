@@ -130,13 +130,16 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
 
     /// <summary>
     ///     Called when the interaction returned unsuccessfully.
-    ///     By default this returns the default error message when it is enabled, and throws otherwise.
+    ///     By default this returns the default error message when it is enabled. Otherwise an acknowledged interaction
+    ///     gets no response, and an interaction that was not acknowledged throws.
     /// </summary>
     /// <param name="errorResult">The error the interaction returned.</param>
     /// <param name="acknowledged">Whether the interaction was acknowledged.</param>
     /// <param name="interaction">The interaction.</param>
     /// <returns>The response to send.</returns>
-    /// <exception cref="InteractionResultException">Thrown when the default error message is disabled.</exception>
+    /// <exception cref="InteractionResultException">
+    ///     Thrown when the default error message is disabled and the interaction was not acknowledged.
+    /// </exception>
     protected virtual InternalInteractionResponse OnFailure(IErrorResult? errorResult, bool acknowledged, IDiscordInteraction interaction)
     {
         if (_configuration.SendDefaultErrorMessage)
@@ -146,6 +149,13 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
         }
 
         Logger.LogError("Interaction: {Id} : Failed to handle {Type} interaction, reason: {ErrorReason}", interaction.Id, interaction.RequestType, errorResult?.ErrorMessage);
+
+        // Discord already received the deferred response, so throwing would only turn the request into a 500.
+        if (acknowledged)
+        {
+            return new InternalInteractionResponse(true, null);
+        }
+
         throw new InteractionResultException($"Interaction request {interaction.Id} returned unsuccessfully, {errorResult?.ErrorMessage}");
     }
 
