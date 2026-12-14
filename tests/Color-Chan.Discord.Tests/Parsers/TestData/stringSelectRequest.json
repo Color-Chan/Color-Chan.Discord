@@ -1,0 +1,34 @@
+﻿{
+  "app_permissions": "2248473465835073",
+  "application_id": "844222240226967593",
+  "channel_id": "853011582004461581",
+  "data": {
+    "component_type": 3,
+    "custom_id": "favourite_colours",
+    "values": [
+      "red",
+      "blue"
+    ]
+  },
+  "guild_id": "839474133458714645",
+  "guild_locale": "en-US",
+  "id": "1182019563429875723",
+  "locale": "en-GB",
+  "member": {
+    "deaf": false,
+    "joined_at": "2021-05-03T21:04:43.531000+00:00",
+    "mute": false,
+    "pending": false,
+    "permissions": "2248473465835073",
+    "roles": [],
+    "user": {
+      "avatar": null,
+      "discriminator": "0",
+      "id": "282228564232634368",
+      "username": "testuser"
+    }
+  },
+  "token": "test-token",
+  "type": 3,
+  "version": 1
+}

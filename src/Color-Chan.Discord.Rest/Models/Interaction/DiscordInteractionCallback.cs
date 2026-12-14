@@ -29,6 +29,7 @@ public record DiscordInteractionCallback : IDiscordInteractionCallback
         Content = data.Content;
         Embeds = data.Embeds?.Select(x => new DiscordEmbed(x));
         AllowedMentions = data.AllowedMentions is not null ? new DiscordAllowedMentions(data.AllowedMentions) : null;
+        Flags = data.Flags;
         Components = data.Components?.Select(x => new DiscordComponent(x));
     }
 

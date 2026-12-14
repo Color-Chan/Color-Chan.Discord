@@ -11,7 +11,7 @@ namespace Color_Chan.Discord.Commands.Services;
 /// <summary>
 ///     Holds all the methods to execute all <see cref="InteractionRequirementAttribute" />s for a slash command.
 /// </summary>
-public interface ISlashCommandRequirementService
+public interface IInteractionRequirementService
 {
     /// <summary>
     ///     Executes all <see cref="InteractionRequirementAttribute" />s for a <see cref="ISlashCommandInfo" />.

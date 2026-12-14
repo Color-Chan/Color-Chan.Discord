@@ -10,6 +10,8 @@ using Color_Chan.Discord.Parsers;
 using Color_Chan.Discord.Parsers.Interfaces;
 using Color_Chan.Discord.Rest.Configurations;
 using Color_Chan.Discord.Rest.Extensions;
+using Color_Chan.Discord.Services;
+using Color_Chan.Discord.Services.Implementations;
 using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -54,16 +56,18 @@ public static class ServiceCollectionExtensions
     /// <returns>
     ///     The updated <see cref="IServiceCollection" />.
     /// </returns>
-    public static IServiceCollection AddColorChanDiscord(this IServiceCollection services,
-                                                         string botToken,
-                                                         string publicBotToken,
-                                                         ulong applicationId,
-                                                         Action<InteractionsConfiguration>? interactionConfigs = null,
-                                                         Action<SlashCommandConfiguration>? slashCommandConfigs = null,
-                                                         Action<CacheConfiguration>? defaultCacheConfig = null,
-                                                         Action<RedisCacheOptions>? redisCacheOptions = null,
-                                                         Action<ComponentInteractionConfiguration>? componentInteractionConfig = null,
-                                                         Action<RestConfiguration>? restOptions = null)
+    public static IServiceCollection AddColorChanDiscord(
+        this IServiceCollection services,
+        string botToken,
+        string publicBotToken,
+        ulong applicationId,
+        Action<InteractionsConfiguration>? interactionConfigs = null,
+        Action<SlashCommandConfiguration>? slashCommandConfigs = null,
+        Action<CacheConfiguration>? defaultCacheConfig = null,
+        Action<RedisCacheOptions>? redisCacheOptions = null,
+        Action<ComponentInteractionConfiguration>? componentInteractionConfig = null,
+        Action<RestConfiguration>? restOptions = null
+    )
     {
         if (botToken == null) throw new ArgumentNullException(nameof(botToken));
 
@@ -72,6 +76,7 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton(_ => new DiscordTokens(botToken, publicBotToken, applicationId));
         services.TryAddTransient<IDiscordInteractionAuthService, DiscordInteractionAuthService>();
+        services.TryAddTransient<IInteractionSignatureValidator, InteractionSignatureValidator>();
         services.TryAddTransient<IDiscordInteractionParser, DiscordInteractionParser>();
 
         interactionConfigs ??= configuration => { configuration.VerifyInteractions = true; };
@@ -100,14 +105,16 @@ public static class ServiceCollectionExtensions
     /// <param name="configurations">All the configuration options for Color-Chan.Discord.</param>
     public static IServiceCollection AddColorChanDiscord(this IServiceCollection services, string botToken, string publicBotToken, ulong applicationId, ColorChanConfigurations configurations)
     {
-        return services.AddColorChanDiscord(botToken,
-                                            publicBotToken,
-                                            applicationId,
-                                            configurations.InteractionConfigs,
-                                            configurations.SlashCommandConfigs,
-                                            configurations.DefaultCacheConfig,
-                                            configurations.RedisCacheOptions,
-                                            configurations.ComponentInteractionConfig,
-                                            configurations.RestOptions);
+        return services.AddColorChanDiscord(
+            botToken,
+            publicBotToken,
+            applicationId,
+            configurations.InteractionConfigs,
+            configurations.SlashCommandConfigs,
+            configurations.DefaultCacheConfig,
+            configurations.RedisCacheOptions,
+            configurations.ComponentInteractionConfig,
+            configurations.RestOptions
+        );
     }
 }

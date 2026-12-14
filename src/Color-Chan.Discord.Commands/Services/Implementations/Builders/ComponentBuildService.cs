@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -16,18 +16,17 @@ namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
 /// <inheritdoc />
 public class ComponentBuildService : IComponentBuildService
 {
-    private static readonly TypeInfo ModuleTypeInfo = typeof(IComponentInteractionModule).GetTypeInfo();
     private readonly ILogger<ComponentBuildService> _logger;
-    private readonly ISlashCommandRequirementBuildService _requirementBuildService;
+    private readonly IInteractionRequirementBuildService _requirementBuildService;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="ComponentBuildService" />.
     /// </summary>
     /// <param name="logger">The <see cref="ILogger" /> for <see cref="ComponentBuildService" />.</param>
     /// <param name="requirementBuildService">
-    ///     The <see cref="ISlashCommandRequirementBuildService" /> that will get and build the component requirements.
+    ///     The <see cref="IInteractionRequirementBuildService" /> that will get and build the component requirements.
     /// </param>
-    public ComponentBuildService(ILogger<ComponentBuildService> logger, ISlashCommandRequirementBuildService requirementBuildService)
+    public ComponentBuildService(ILogger<ComponentBuildService> logger, IInteractionRequirementBuildService requirementBuildService)
     {
         _logger = logger;
         _requirementBuildService = requirementBuildService;
@@ -54,8 +53,7 @@ public class ComponentBuildService : IComponentBuildService
                         componentAttribute.Type,
                         validMethod,
                         parentModule,
-                        componentAttribute.Acknowledge,
-                        componentAttribute.EditOriginalMessage
+                        InteractionDeferSettingsFactory.ForComponent(componentAttribute, validMethod)
                     )
                     {
                         Requirements = _requirementBuildService.GetCommandRequirements(validMethod)
@@ -80,7 +78,7 @@ public class ComponentBuildService : IComponentBuildService
     {
         return assembly.DefinedTypes
             .Where(typeInfo => typeInfo.IsPublic || typeInfo.IsNestedPublic)
-            .Where(IsValidModuleDefinition)
+            .Where(InteractionModuleReflection.IsValidModule<IComponentInteractionModule>)
             .ToList();
     }
 
@@ -95,30 +93,6 @@ public class ComponentBuildService : IComponentBuildService
     {
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            .Where(IsValidCommandDefinition);
-    }
-
-    /// <summary>
-    ///     Checks whether a component module is valid.
-    /// </summary>
-    /// <param name="typeInfo">The component module that will be checked if its valid.</param>
-    /// <returns>
-    ///     Whether a component module is valid.
-    /// </returns>
-    private static bool IsValidModuleDefinition(TypeInfo typeInfo)
-    {
-        return ModuleTypeInfo.IsAssignableFrom(typeInfo) && !typeInfo.IsAbstract && !typeInfo.ContainsGenericParameters;
-    }
-
-    /// <summary>
-    ///     Checks whether a command method is valid.
-    /// </summary>
-    /// <param name="methodInfo">The method that will be checked if it valid.</param>
-    /// <returns>
-    ///     Whether a command method is valid.
-    /// </returns>
-    private static bool IsValidCommandDefinition(MethodInfo methodInfo)
-    {
-        return methodInfo.IsDefined(typeof(ComponentAttribute)) && methodInfo.ReturnType == typeof(Task<Result<IDiscordInteractionResponse>>) && !methodInfo.IsStatic && !methodInfo.IsGenericMethod;
+            .Where(InteractionModuleReflection.IsValidInteractionMethod<ComponentAttribute>);
     }
 }

@@ -80,7 +80,7 @@ public interface IInteractionContext
     ///     The guild the interaction was used in.
     /// </summary>
     /// <remarks>
-    ///     Always null when <see cref="SlashCommandConfiguration.EnableAutoGetGuild" /> is disabled.
+    ///     Always null when <see cref="InteractionHandlerConfiguration.EnableAutoGetGuild" /> is disabled.
     /// </remarks>
     IDiscordGuild? Guild { get; init; }
 
@@ -88,7 +88,7 @@ public interface IInteractionContext
     ///     The channel interaction was used in.
     /// </summary>
     /// <remarks>
-    ///     Always null when <see cref="SlashCommandConfiguration.EnableAutoGetGuild" /> is disabled.
+    ///     Always null when <see cref="InteractionHandlerConfiguration.EnableAutoGetChannel" /> is disabled.
     /// </remarks>
     IDiscordChannel? Channel { get; init; }
 

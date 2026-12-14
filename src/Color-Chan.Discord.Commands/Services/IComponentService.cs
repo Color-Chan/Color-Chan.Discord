@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Reflection;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -20,16 +20,6 @@ public interface IComponentService
     /// <param name="assemblies">The assemblies where the <see cref="IComponentInteractionModule" /> are located.</param>
     /// <exception cref="Exception">Thrown when 2 or more component had the same custom id.</exception>
     Task AddComponentsAsync(params Assembly[] assemblies);
-
-    /// <summary>
-    ///     Executes a component interaction.
-    /// </summary>
-    /// <param name="context">The context of the interaction.</param>
-    /// <param name="serviceProvider">The services needed for the interaction.</param>
-    /// <returns>
-    ///     The <see cref="Result" /> containing the result of the component interaction execution.
-    /// </returns>
-    Task<Result<IDiscordInteractionResponse>> ExecuteComponentInteractionAsync(IComponentContext context, IServiceProvider serviceProvider);
 
     /// <summary>
     ///     Executes a component interaction.

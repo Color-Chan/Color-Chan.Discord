@@ -9,14 +9,14 @@ using NUnit.Framework;
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations.Builders;
 
 [TestFixture]
-public class SlashCommandRequirementBuildServiceTests
+public class InteractionRequirementBuildServiceTests
 {
     [Test]
     public void Should_get_one_requirementAttribute_from_CommandMethod14()
     {
         // Arrange
-        var loggerMock = new Mock<ILogger<SlashCommandRequirementBuildService>>();
-        var buildService = new SlashCommandRequirementBuildService(loggerMock.Object);
+        var loggerMock = new Mock<ILogger<InteractionRequirementBuildService>>();
+        var buildService = new InteractionRequirementBuildService(loggerMock.Object);
 
         // Act
         var attributes = buildService.GetCommandRequirements(typeof(ValidMockCommandModule5).Methods().First());

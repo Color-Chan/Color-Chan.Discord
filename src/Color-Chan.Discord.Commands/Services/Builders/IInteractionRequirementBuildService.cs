@@ -7,7 +7,7 @@ namespace Color_Chan.Discord.Commands.Services.Builders;
 /// <summary>
 ///     Holds all the methods to build <see cref="InteractionRequirementAttribute" /> for the slash commands.
 /// </summary>
-public interface ISlashCommandRequirementBuildService
+public interface IInteractionRequirementBuildService
 {
     /// <summary>
     ///     Get a <see cref="IEnumerable{T}" /> of <see cref="InteractionRequirementAttribute" /> for a specific

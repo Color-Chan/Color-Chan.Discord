@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 
 namespace Color_Chan.Discord.Commands.Attributes;
@@ -10,24 +11,31 @@ namespace Color_Chan.Discord.Commands.Attributes;
 public class ComponentAttribute : Attribute
 {
     /// <summary>
-    ///     Initializes a new instance of <see cref="SlashCommandAttribute" />.
+    ///     Initializes a new instance of <see cref="ComponentAttribute" />.
     /// </summary>
     /// <param name="customId">The custom id of the component that the underlying method will handle.</param>
     /// <param name="type">The type of the component that will be handled.</param>
-    /// <param name="acknowledge">
-    ///     Whether the component interaction should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
-    /// </param>
-    /// <param name="editOriginalMessage">
-    ///     Whether the original message of the component should be edited with the returned response. Ignored if
-    ///     <paramref name="acknowledge" /> is set to false.
-    /// </param>
-    public ComponentAttribute(string customId, DiscordComponentType type, bool acknowledge = false, bool editOriginalMessage = false)
+    public ComponentAttribute(string customId, DiscordComponentType type)
     {
         CustomId = customId;
         Type = type;
-        Acknowledge = acknowledge;
-        EditOriginalMessage = editOriginalMessage;
+    }
+
+    /// <summary>
+    ///     Removed in v6, use <see cref="Defer" /> instead. Kept so old code fails with a migration hint.
+    /// </summary>
+    /// <param name="customId">The custom id of the component that the underlying method will handle.</param>
+    /// <param name="type">The type of the component that will be handled.</param>
+    /// <param name="acknowledge">Removed, use <see cref="Defer" /> instead.</param>
+    /// <param name="editOriginalMessage">Removed, use <see cref="Defer" /> instead.</param>
+    /// <exception cref="NotSupportedException">Always thrown, this constructor can not be used.</exception>
+    [Obsolete(
+        "The acknowledge and editOriginalMessage parameters were removed in v6. Use `Defer = InteractionDeferMode.ChannelMessage` or `Defer = InteractionDeferMode.UpdateMessage` instead. See https://discord-library.colorchan.com/articles/migration/v6.html",
+        true
+    )]
+    public ComponentAttribute(string customId, DiscordComponentType type, bool acknowledge, bool editOriginalMessage = false) : this(customId, type)
+    {
+        throw new NotSupportedException("The acknowledge and editOriginalMessage parameters were removed in v6, use Defer instead.");
     }
 
     /// <summary>
@@ -41,13 +49,17 @@ public class ComponentAttribute : Attribute
     public DiscordComponentType Type { get; }
 
     /// <summary>
-    ///     Whether the component interaction should be automatically acknowledge to prevent the token
-    ///     from turning inactive after 3 seconds.
+    ///     How the component interaction is deferred before the method is executed. Default:
+    ///     <see cref="InteractionDeferMode.None" />.
     /// </summary>
-    public bool Acknowledge { get; }
+    public InteractionDeferMode Defer { get; init; }
 
     /// <summary>
-    ///     Whether the original message of the component should be edited with the returned response.
+    ///     Whether the deferred response is only visible to the user who used the component. Default: false.
     /// </summary>
-    public bool EditOriginalMessage { get; }
+    /// <remarks>
+    ///     Only valid with <see cref="InteractionDeferMode.ChannelMessage" />. Discord decides whether a message is
+    ///     ephemeral when the interaction is deferred, the flags of the response returned later can not change it.
+    /// </remarks>
+    public bool Ephemeral { get; init; }
 }

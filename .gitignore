@@ -250,3 +250,6 @@ _Pvt_Extensions
 update.bat
 
 samples/ComponentsV2/appsettings.Development.json
+
+# Claude Code runtime files
+.claude/scheduled_tasks.lock

@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
-using Color_Chan.Discord.Core.Common.API.DataModels.Select;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 
 namespace Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
@@ -39,7 +38,7 @@ public record DiscordInteractionRequestData
 
     /// <inheritdoc cref="IDiscordInteractionRequest.Values" />
     [JsonPropertyName("values")]
-    public DiscordSelectOptionData? Values { get; init; }
+    public IReadOnlyList<string>? Values { get; init; }
 
     /// <inheritdoc cref="IDiscordInteractionRequest.TargetId" />
     [JsonPropertyName("target_id")]

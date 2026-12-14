@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 namespace Color_Chan.Discord.Commands.Services.Implementations;
 
 /// <inheritdoc />
-public class InteractionRequirementService : ISlashCommandRequirementService
+public class InteractionRequirementService : IInteractionRequirementService
 {
     private readonly ILogger<InteractionRequirementService> _logger;
 

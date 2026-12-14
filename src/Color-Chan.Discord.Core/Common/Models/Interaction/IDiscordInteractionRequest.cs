@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
-using Color_Chan.Discord.Core.Common.Models.Select;
 
 namespace Color_Chan.Discord.Core.Common.Models.Interaction;
 
@@ -48,9 +47,9 @@ public interface IDiscordInteractionRequest
     DiscordComponentType? ComponentType { get; init; }
 
     /// <summary>
-    ///     The values the user selected.
+    ///     The values of the select menu options the user selected.
     /// </summary>
-    public IDiscordSelectOption? Values { get; init; }
+    public IReadOnlyList<string>? Values { get; init; }
 
     /// <summary>
     ///     Id the of user or message targeted by a user or message command.
