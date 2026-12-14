@@ -19,11 +19,11 @@ using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations;
 
@@ -66,8 +66,8 @@ public class SlashCommandServiceTests
         var command = commandService.FindCommand([commandName]);
 
         // Assert
-        command.Should().NotBeNull();
-        command!.Method.Name.Should().Be(methodName);
+        command.ShouldNotBeNull();
+        command!.Method.Name.ShouldBe(methodName);
     }
 
     [TestCase("add", "role", "Command18")]
@@ -92,8 +92,8 @@ public class SlashCommandServiceTests
         var command = commandService.FindCommand([commandGroupName, subCommandGroupName, commandName]);
 
         // Assert
-        command.Should().NotBeNull();
-        command!.Options!.Count.Should().Be(2);
+        command.ShouldNotBeNull();
+        command!.Options!.Count.ShouldBe(2);
     }
 
     [TestCase("CommandWithError1", "Command error 1")]
@@ -126,9 +126,9 @@ public class SlashCommandServiceTests
         var result = await commandService.ExecuteSlashCommandAsync(commandService.FindCommand([commandName])!, mockContext);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
-        result.ErrorResult!.ErrorMessage.Should().Be(errorReason);
-        (result.ErrorResult as ExceptionResult)!.Exception.GetType().Should().Be(typeof(Exception));
+        result.IsSuccessful.ShouldBeFalse();
+        result.ErrorResult!.ErrorMessage.ShouldBe(errorReason);
+        (result.ErrorResult as ExceptionResult)!.Exception.GetType().ShouldBe(typeof(Exception));
     }
 
     [TestCase("Command10")]
@@ -166,8 +166,8 @@ public class SlashCommandServiceTests
         var result = await commandService.ExecuteSlashCommandAsync(commandService.FindCommand([commandName])!, mockContext, null, serviceProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Type.Should().Be(DiscordInteractionCallbackType.ChannelMessageWithSource);
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Type.ShouldBe(DiscordInteractionCallbackType.ChannelMessageWithSource);
     }
 
     [TestCase("Command14")]
@@ -199,8 +199,8 @@ public class SlashCommandServiceTests
         var result = await commandService.ExecuteSlashCommandAsync(commandService.FindCommand([commandName])!, mockContext);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Type.Should().Be(DiscordInteractionCallbackType.ChannelMessageWithSource);
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Type.ShouldBe(DiscordInteractionCallbackType.ChannelMessageWithSource);
     }
 
     [TestCase("Command14", "CommandMethod14Async", 7)]
@@ -228,9 +228,9 @@ public class SlashCommandServiceTests
         var command = commandService.FindCommand([commandName]);
 
         // Assert
-        command.Should().NotBeNull();
-        command!.Method.Name.Should().Be(methodName);
-        command!.Requirements?.Count().Should().Be(requirementAmount);
+        command.ShouldNotBeNull();
+        command!.Method.Name.ShouldBe(methodName);
+        command!.Requirements?.Count().ShouldBe(requirementAmount);
     }
 
     [TestCase("add", "role", "Command18")]
@@ -284,9 +284,9 @@ public class SlashCommandServiceTests
         var result = await commandService.ExecuteSlashCommandAsync(command!, mockContext.Object, options);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Data!.Content.Should().Contain("roleName:test json role value");
-        result.Entity!.Data!.Content.Should().Contain("number:12345678");
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Data!.Content!.ShouldContain("roleName:test json role value", Case.Sensitive);
+        result.Entity!.Data!.Content!.ShouldContain("number:12345678", Case.Sensitive);
     }
 
     [TestCase("role", "Command19")]
@@ -362,7 +362,7 @@ public class SlashCommandServiceTests
         var result = await commandService.ExecuteSlashCommandAsync(command!, context, options);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Data!.Content.Should().Be("865723094761078804");
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Data!.Content.ShouldBe("865723094761078804");
     }
 }

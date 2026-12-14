@@ -1,10 +1,10 @@
 ﻿using System.Linq;
 using Color_Chan.Discord.Commands.Services.Implementations.Builders;
 using Color_Chan.Discord.Commands.Tests.Valid;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations.Builders;
 
@@ -19,9 +19,9 @@ public class InteractionRequirementBuildServiceTests
         var buildService = new InteractionRequirementBuildService(loggerMock.Object);
 
         // Act
-        var attributes = buildService.GetCommandRequirements(typeof(ValidMockCommandModule5).Methods().First());
+        var attributes = buildService.GetCommandRequirements(typeof(ValidMockCommandModule5).GetMethod(nameof(ValidMockCommandModule5.CommandMethod14Async))!);
 
         // Assert
-        attributes.Count().Should().Be(7);
+        attributes.Count().ShouldBe(7);
     }
 }

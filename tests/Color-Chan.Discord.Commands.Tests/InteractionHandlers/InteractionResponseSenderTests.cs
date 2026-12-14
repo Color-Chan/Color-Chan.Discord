@@ -12,10 +12,10 @@ using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Message;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
 
@@ -53,8 +53,8 @@ public class InteractionResponseSenderTests
 
         var result = await _sender.SendAsync(Interaction, response);
 
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Type.Should().Be(DiscordInteractionCallbackType.Modal);
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Type.ShouldBe(DiscordInteractionCallbackType.Modal);
         VerifyEdited(Times.Never());
     }
 
@@ -72,8 +72,8 @@ public class InteractionResponseSenderTests
 
         var result = await _sender.SendAsync(Interaction, response);
 
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity.Should().BeNull();
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity.ShouldBeNull();
         _restApplicationMock.Verify(
             x => x.EditOriginalInteractionResponseAsync(
                 42,
@@ -93,7 +93,7 @@ public class InteractionResponseSenderTests
 
         var result = await _sender.SendAsync(Interaction, response);
 
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
         VerifyEdited(Times.Never());
     }
 
@@ -102,8 +102,8 @@ public class InteractionResponseSenderTests
     {
         var result = await _sender.SendAsync(Interaction, new InternalInteractionResponse(true, null));
 
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity.Should().BeNull();
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity.ShouldBeNull();
         VerifyEdited(Times.Never());
     }
 
@@ -112,7 +112,7 @@ public class InteractionResponseSenderTests
     {
         var result = await _sender.SendAsync(Interaction, new InternalInteractionResponse(false, null));
 
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
     }
 
     [Test]
@@ -125,8 +125,8 @@ public class InteractionResponseSenderTests
         var result = await _sender.SendAsync(Interaction, response);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity.Should().BeNull();
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity.ShouldBeNull();
         VerifyEdited(Times.Never());
     }
 
@@ -145,7 +145,7 @@ public class InteractionResponseSenderTests
         var result = await _sender.SendAsync(Interaction, response);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         VerifyWarned(Times.Once());
         VerifyEdited(Times.Once());
     }

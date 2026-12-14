@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Caching.Configurations;
 using Color_Chan.Discord.Caching.Services;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Caching.Tests.Services.Implementations;
 
@@ -51,10 +51,10 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var expiredResult = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        nonExpiredResult.IsSuccessful.Should().BeTrue();
+        nonExpiredResult.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(nonExpiredResult.Entity!, keyValuePair.Value);
 
-        expiredResult.IsSuccessful.Should().BeFalse();
+        expiredResult.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -71,10 +71,10 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var expiredResult = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        nonExpiredResult.IsSuccessful.Should().BeTrue();
+        nonExpiredResult.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(nonExpiredResult.Entity!, keyValuePair.Value);
 
-        expiredResult.IsSuccessful.Should().BeFalse();
+        expiredResult.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -91,10 +91,10 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var expiredResult = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        nonExpiredResult.IsSuccessful.Should().BeTrue();
+        nonExpiredResult.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(nonExpiredResult.Entity!, keyValuePair.Value);
 
-        expiredResult.IsSuccessful.Should().BeFalse();
+        expiredResult.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -111,10 +111,10 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var expiredResult = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        nonExpiredResult.IsSuccessful.Should().BeTrue();
+        nonExpiredResult.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(nonExpiredResult.Entity!, keyValuePair.Value);
 
-        expiredResult.IsSuccessful.Should().BeFalse();
+        expiredResult.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -131,10 +131,10 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var expiredResult = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        nonExpiredResult.IsSuccessful.Should().BeTrue();
+        nonExpiredResult.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(nonExpiredResult.Entity!, keyValuePair.Value);
 
-        expiredResult.IsSuccessful.Should().BeFalse();
+        expiredResult.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -151,10 +151,10 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var expiredResult = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        nonExpiredResult.IsSuccessful.Should().BeTrue();
+        nonExpiredResult.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(nonExpiredResult.Entity!, keyValuePair.Value);
 
-        expiredResult.IsSuccessful.Should().BeFalse();
+        expiredResult.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -167,7 +167,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(result.Entity!, keyValuePair.Value);
     }
 
@@ -181,7 +181,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(result.Entity!, keyValuePair.Value);
     }
 
@@ -195,7 +195,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(result.Entity!, keyValuePair.Value);
     }
 
@@ -209,7 +209,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetValueAsync<object>(keyValuePair.Key);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(result.Entity!, keyValuePair.Value);
     }
 
@@ -230,7 +230,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetValueAsync<object>("this key does not exist");
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
     }
 
     [Test]
@@ -249,7 +249,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetOrCreateValueAsync("this key does not exist", GetValueAsync);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(result.Entity!, value);
     }
 
@@ -268,7 +268,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         var result = await CacheService.GetOrCreateValueAsync(keyValuePair.Key, GetValueAsync);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
         AssertObjectValue(result.Entity!, keyValuePair.Value);
     }
 
@@ -277,25 +277,25 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         switch (value)
         {
             case int intValue:
-                intValue.Should().BeOfType(expectedValue.GetType());
-                intValue.Should().Be((int)expectedValue);
+                intValue.ShouldBeOfType(expectedValue.GetType());
+                intValue.ShouldBe((int)expectedValue);
                 break;
             case string stringValue:
-                stringValue.Should().BeOfType(expectedValue.GetType());
-                stringValue.Should().Be((string)expectedValue);
+                stringValue.ShouldBeOfType(expectedValue.GetType());
+                stringValue.ShouldBe((string)expectedValue);
                 break;
             case CacheConfiguration cacheConfigValue:
-                cacheConfigValue.Should().BeOfType(expectedValue.GetType());
-                cacheConfigValue.Should().Be((CacheConfiguration)expectedValue);
+                cacheConfigValue.ShouldBeOfType(expectedValue.GetType());
+                cacheConfigValue.ShouldBe((CacheConfiguration)expectedValue);
                 break;
             case DateTime dateTimeValue:
-                dateTimeValue.Should().Be((DateTime)expectedValue);
+                dateTimeValue.ShouldBe((DateTime)expectedValue);
                 break;
             case TimeSpan timeSpanValue:
-                timeSpanValue.Should().Be((TimeSpan)expectedValue);
+                timeSpanValue.ShouldBe((TimeSpan)expectedValue);
                 break;
             case DateTimeOffset dateTimeOffsetValue:
-                dateTimeOffsetValue.Should().Be((DateTimeOffset)expectedValue);
+                dateTimeOffsetValue.ShouldBe((DateTimeOffset)expectedValue);
                 break;
         }
     }

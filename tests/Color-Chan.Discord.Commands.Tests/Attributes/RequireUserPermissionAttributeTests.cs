@@ -5,9 +5,9 @@ using Color_Chan.Discord.Commands.Models.Results;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
 using Color_Chan.Discord.Rest.Models.Guild;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Attributes;
 
@@ -32,7 +32,7 @@ public class RequireUserPermissionAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
     }
 
     [Test]
@@ -47,7 +47,7 @@ public class RequireUserPermissionAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
     }
 
     [Test]
@@ -70,15 +70,15 @@ public class RequireUserPermissionAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
-        result.ErrorResult.Should().NotBeNull();
-        result.ErrorResult.Should().BeOfType<RequireUserPermissionErrorResult>();
+        result.IsSuccessful.ShouldBeFalse();
+        result.ErrorResult.ShouldNotBeNull();
+        result.ErrorResult.ShouldBeOfType<RequireUserPermissionErrorResult>();
         var reqError = result.ErrorResult as RequireUserPermissionErrorResult;
-        reqError!.MissingPermissions.Should().NotBeNull();
-        reqError.MissingPermissions!.Count.Should().Be(1);
+        reqError!.MissingPermissions.ShouldNotBeNull();
+        reqError.MissingPermissions!.Count.ShouldBe(1);
         foreach (var missingPermission in reqError.MissingPermissions)
         {
-            missingPermission.Should().Be(DiscordPermission.Administrator);
+            missingPermission.ShouldBe(DiscordPermission.Administrator);
         }
     }
 }

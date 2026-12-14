@@ -3,11 +3,11 @@ using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Services;
 using Color_Chan.Discord.Configurations;
 using Color_Chan.Discord.Services.Implementations;
-using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Tests.Services.Implementations;
 
@@ -32,7 +32,7 @@ public class InteractionSignatureValidatorTests
 
         var isValid = await CreateValidator(true).IsValidAsync(CreateRequest(true, true));
 
-        isValid.Should().Be(signatureIsValid);
+        isValid.ShouldBe(signatureIsValid);
     }
 
     [Test]
@@ -40,7 +40,7 @@ public class InteractionSignatureValidatorTests
     {
         var isValid = await CreateValidator(false).IsValidAsync(CreateRequest(true, true));
 
-        isValid.Should().BeTrue();
+        isValid.ShouldBeTrue();
         _authServiceMock.Verify(x => x.VerifySignatureAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Stream>()), Times.Never);
     }
 
@@ -52,7 +52,7 @@ public class InteractionSignatureValidatorTests
         // The headers are required even when verification is disabled.
         var isValid = await CreateValidator(false).IsValidAsync(CreateRequest(withSignature, withTimestamp));
 
-        isValid.Should().BeFalse();
+        isValid.ShouldBeFalse();
     }
 
     private InteractionSignatureValidator CreateValidator(bool verifyInteractions)

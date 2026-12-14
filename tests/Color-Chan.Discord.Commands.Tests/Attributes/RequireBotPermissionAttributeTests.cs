@@ -2,9 +2,9 @@ using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes.ProvidedRequirements;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Core.Common.API.DataModels;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Attributes;
 
@@ -23,7 +23,7 @@ public class RequireBotPermissionAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
     }
 
     [TestCase(DiscordPermission.Speak, DiscordPermission.Speak)]
@@ -43,7 +43,7 @@ public class RequireBotPermissionAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
     }
 
     [TestCase(DiscordPermission.Speak, DiscordPermission.None)]
@@ -64,6 +64,6 @@ public class RequireBotPermissionAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
     }
 }

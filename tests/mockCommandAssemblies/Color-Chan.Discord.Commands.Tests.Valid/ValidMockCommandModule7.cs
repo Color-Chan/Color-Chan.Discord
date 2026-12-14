@@ -8,7 +8,7 @@ using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Valid;
 
@@ -21,13 +21,13 @@ public class ValidMockCommandModule7 : SlashCommandModule
         ulong roleId
     )
     {
-        Context.Should().NotBeNull();
-        Context.Data.Should().NotBeNull();
-        Context.Data.Resolved.Should().NotBeNull();
-        Context.Data.Resolved?.Roles.Should().NotBeNull();
+        Context.ShouldNotBeNull();
+        Context.Data.ShouldNotBeNull();
+        Context.Data.Resolved.ShouldNotBeNull();
+        Context.Data.Resolved?.Roles.ShouldNotBeNull();
 
         var role = Context.Data.Resolved?.Roles?.FirstOrDefault(x => x.Key == roleId).Value;
-        role.Should().NotBeNull();
+        role.ShouldNotBeNull();
 
         return FromSuccess(
             new DiscordInteractionResponse

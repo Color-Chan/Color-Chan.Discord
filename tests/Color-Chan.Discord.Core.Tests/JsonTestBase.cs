@@ -4,8 +4,8 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Core.Extensions;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Core.Tests;
 
@@ -37,7 +37,7 @@ public class JsonTestBase<TEntity> where TEntity : new()
         var entity = await JsonSerializer.DeserializeAsync<TEntity>(testJson, _jsonOptions);
 
         // Assert
-        entity.Should().NotBeNull();
+        Assert.That(entity, Is.Not.Null);
     }
 
     [TestCaseSource(nameof(GetFiles))]
@@ -56,7 +56,7 @@ public class JsonTestBase<TEntity> where TEntity : new()
         testJson.Seek(0, SeekOrigin.Begin);
 
         // Assert
-        entity.Should().NotBeNull();
+        Assert.That(entity, Is.Not.Null);
 
         var serialized = await JsonDocument.ParseAsync(stream);
         var original = await JsonDocument.ParseAsync(testJson);
@@ -64,7 +64,7 @@ public class JsonTestBase<TEntity> where TEntity : new()
         var serializedString = serialized.RootElement.GetRawText().Replace("\r", "").Replace("\n", "");
         var originalString = original.RootElement.GetRawText().Replace("\r", "").Replace("\n", "");
 
-        serializedString.Should().BeEquivalentTo(originalString);
+        serializedString.ShouldBe(originalString, StringCompareShould.IgnoreCase);
     }
 
     /// <summary>
