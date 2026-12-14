@@ -1,0 +1,4 @@
+- name: Migration
+  items:
+    - name: Migrating to v6
+      href: migration/v6.md
