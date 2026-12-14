@@ -1,8 +1,8 @@
 ﻿using System;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Extensions;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Core.Tests.Common.API.Extensions;
 
@@ -52,7 +52,7 @@ public class GuildPermissionExtensionsTests
         var permission = permissionString.ConvertToGuildPermission();
 
         // Assert
-        expectedPermission.Should().Be(permission);
+        expectedPermission.ShouldBe(permission);
     }
 
     [TestCase("1409286155", DiscordPermission.Administrator |
@@ -101,6 +101,6 @@ public class GuildPermissionExtensionsTests
         var permission = span.ConvertToGuildPermission();
 
         // Assert
-        expectedPermission.Should().Be(permission);
+        expectedPermission.ShouldBe(permission);
     }
 }

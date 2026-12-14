@@ -10,9 +10,9 @@ using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models;
 using Color_Chan.Discord.Rest.Models.Guild;
 using Color_Chan.Discord.Rest.Services.Implementations;
-using FluentAssertions;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Rest.Tests.Services.Implementations;
 
@@ -66,7 +66,7 @@ public class DiscordPermissionCalculatorTests
         var result = await calculator.CalculatePermissionAsync(ulong.MaxValue, ulong.MaxValue).ConfigureAwait(false);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        (result.Entity == expected).Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
+        (result.Entity == expected).ShouldBeTrue();
     }
 }

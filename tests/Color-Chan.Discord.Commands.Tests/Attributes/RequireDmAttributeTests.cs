@@ -3,9 +3,9 @@ using Color_Chan.Discord.Commands.Attributes.ProvidedRequirements;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
 using Color_Chan.Discord.Rest.Models.Guild;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Attributes;
 
@@ -24,7 +24,7 @@ public class RequireDmAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
     }
 
     [Test]
@@ -43,6 +43,6 @@ public class RequireDmAttributeTests
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
+        result.IsSuccessful.ShouldBeFalse();
     }
 }

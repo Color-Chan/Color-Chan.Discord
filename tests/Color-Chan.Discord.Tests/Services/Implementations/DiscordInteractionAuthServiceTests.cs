@@ -4,8 +4,8 @@ using System.Text;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Services.Implementations;
 using Color_Chan.Discord.Core;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 using Sodium;
 
 namespace Color_Chan.Discord.Tests.Services.Implementations;
@@ -53,7 +53,7 @@ public class DiscordInteractionAuthServiceTests
         var asyncResult = await service.VerifySignatureAsync(hexEd25519String, timeStamp.ToString(), stream).ConfigureAwait(false);
 
         // Assert
-        syncResult.Should().Be(expected);
-        asyncResult.Should().Be(expected);
+        syncResult.ShouldBe(expected);
+        asyncResult.ShouldBe(expected);
     }
 }

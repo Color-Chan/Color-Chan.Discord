@@ -8,12 +8,12 @@ using Color_Chan.Discord.Caching.Extensions;
 using Color_Chan.Discord.Caching.Services;
 using Color_Chan.Discord.Rest.Configurations;
 using Color_Chan.Discord.Rest.Policies;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
 using Polly;
+using Shouldly;
 
 namespace Color_Chan.Discord.Rest.Tests.Policies;
 
@@ -41,7 +41,7 @@ public class DiscordRateLimitPolicyTests
         var result = await policy.ExecuteAsync((_, _) => Task.FromResult(message), context, new CancellationToken());
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
     }
 
     [TestCase("234", "5", "645.1", "64.57", "asfd4ytvbnt67ig", "guilds/234123456778", "GET")]
@@ -72,7 +72,7 @@ public class DiscordRateLimitPolicyTests
         var result = await policy.ExecuteAsync((_, _) => Task.FromResult(message), context, new CancellationToken());
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
     }
 
     [TestCase("234", "guilds/5678564567")]
@@ -102,7 +102,7 @@ public class DiscordRateLimitPolicyTests
         var result = await policy.ExecuteAsync((_, _) => Task.FromResult(message), context, new CancellationToken());
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.TooManyRequests);
+        result.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
     }
 
     [TestCase("234", "1", "78545.234", "64.57", "asfd4ytvbnt67ig", "guilds/54678568456", "GET")]
@@ -143,6 +143,6 @@ public class DiscordRateLimitPolicyTests
         var result = await policy.ExecuteAsync((_, _) => Task.FromResult(message), context, new CancellationToken()); // 0 remaining
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.TooManyRequests);
+        result.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
     }
 }

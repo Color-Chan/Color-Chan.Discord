@@ -2,9 +2,9 @@
 using System.Net.Http;
 using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Rest.Extensions;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Rest.Tests.Extensions;
 
@@ -32,11 +32,11 @@ public class ServiceCollectionExtensionsTests
         var discordClient2 = httpClientFactory.CreateClient("Discord");
 
         // Assert.
-        discordClient1.Should().NotBeNull();
-        discordClient2.Should().NotBeNull();
-        discordClient1.BaseAddress.Should().Be(Constants.DiscordApiUrl);
-        discordClient2.BaseAddress.Should().Be(Constants.DiscordApiUrl);
-        discordClient1.GetHashCode().Should().NotBe(discordClient2.GetHashCode());
+        discordClient1.ShouldNotBeNull();
+        discordClient2.ShouldNotBeNull();
+        discordClient1.BaseAddress.ShouldBe(Constants.DiscordApiUrl);
+        discordClient2.BaseAddress.ShouldBe(Constants.DiscordApiUrl);
+        discordClient1.GetHashCode().ShouldNotBe(discordClient2.GetHashCode());
     }
 
     [Test]
@@ -44,7 +44,7 @@ public class ServiceCollectionExtensionsTests
     {
         // Arrange
         var application = _serviceProvider.GetService<IDiscordHttpClient>();
-        application.Should().NotBeNull();
+        application.ShouldNotBeNull();
     }
 
     [Test]
@@ -52,7 +52,7 @@ public class ServiceCollectionExtensionsTests
     {
         // Arrange
         var application = _serviceProvider.GetService<IDiscordRestApplication>();
-        application.Should().NotBeNull();
+        application.ShouldNotBeNull();
     }
 
     [Test]
@@ -60,7 +60,7 @@ public class ServiceCollectionExtensionsTests
     {
         // Arrange
         var application = _serviceProvider.GetService<IDiscordRestGuild>();
-        application.Should().NotBeNull();
+        application.ShouldNotBeNull();
     }
 
     [Test]
@@ -68,6 +68,6 @@ public class ServiceCollectionExtensionsTests
     {
         // Arrange
         var application = _serviceProvider.GetService<IDiscordRestChannel>();
-        application.Should().NotBeNull();
+        application.ShouldNotBeNull();
     }
 }

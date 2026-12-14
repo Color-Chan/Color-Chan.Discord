@@ -19,12 +19,12 @@ using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
 
@@ -121,8 +121,8 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(interaction);
 
         // Assert
-        result.Should().NotBeNull();
-        _orderTestMessage.Should().Be("command");
+        result.ShouldNotBeNull();
+        _orderTestMessage.ShouldBe("command");
     }
 
     [Test]
@@ -137,9 +137,9 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
 
         // Assert
-        result.Acknowledged.Should().BeFalse();
-        result.Response.Should().NotBeNull();
-        _orderTestMessage.Should().BeEmpty();
+        result.Acknowledged.ShouldBeFalse();
+        result.Response.ShouldNotBeNull();
+        _orderTestMessage.ShouldBeEmpty();
     }
 
     [Test]
@@ -170,8 +170,8 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
 
         // Assert
-        result.Acknowledged.Should().BeTrue();
-        result.Response.Should().NotBeNull();
+        result.Acknowledged.ShouldBeTrue();
+        result.Response.ShouldNotBeNull();
     }
 
     [Test]
@@ -218,7 +218,7 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(CreateCommandInteraction());
 
         // Assert
-        result.Response.Should().NotBeNull();
+        result.Response.ShouldNotBeNull();
     }
 
     [Test]
@@ -296,8 +296,8 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(interaction);
 
         // Assert
-        result.Should().NotBeNull();
-        _orderTestMessage.Should().Be("red_command_red");
+        result.ShouldNotBeNull();
+        _orderTestMessage.ShouldBe("red_command_red");
     }
 
     [Test]
@@ -331,8 +331,8 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(interaction);
 
         // Assert
-        result.Should().NotBeNull();
-        _orderTestMessage.Should().Be("outer_inner_command_inner_outer");
+        result.ShouldNotBeNull();
+        _orderTestMessage.ShouldBe("outer_inner_command_inner_outer");
     }
 
     [Test]
@@ -374,8 +374,8 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(interaction);
 
         // Assert
-        result.Should().NotBeNull();
-        _orderTestMessage.Should().Be("outer_inner_command_inner_outer");
+        result.ShouldNotBeNull();
+        _orderTestMessage.ShouldBe("outer_inner_command_inner_outer");
     }
 
     [Test]
@@ -425,8 +425,8 @@ public class DiscordSlashCommandHandlerTests
         var result = await handler.HandleInteractionAsync(interaction);
 
         // Assert
-        result.Should().NotBeNull();
-        _orderTestMessage.Should().Be("outer_inner_command_inner_outer");
+        result.ShouldNotBeNull();
+        _orderTestMessage.ShouldBe("outer_inner_command_inner_outer");
     }
 
     private class OuterPipeline : IInteractionPipeline
@@ -434,7 +434,7 @@ public class DiscordSlashCommandHandlerTests
         public async Task<Result<IDiscordInteractionResponse>> HandleAsync(IInteractionContext context, InteractionHandlerDelegate next)
         {
             var slashContext = context as ISlashCommandContext;
-            slashContext!.SlashCommandName.Should().NotBeNull();
+            slashContext!.SlashCommandName.ShouldNotBeNull();
 
             _orderTestMessage += "outer_";
             var result = await next();
@@ -456,7 +456,7 @@ public class DiscordSlashCommandHandlerTests
         public async Task<Result<IDiscordInteractionResponse>> HandleAsync(IInteractionContext context, InteractionHandlerDelegate next)
         {
             var slashContext = context as ISlashCommandContext;
-            slashContext!.SlashCommandName.Should().NotBeNull();
+            slashContext!.SlashCommandName.ShouldNotBeNull();
 
             _orderTestMessage += "inner_";
             var result = await next();

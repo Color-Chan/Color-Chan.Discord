@@ -8,11 +8,11 @@ using Color_Chan.Discord.Commands.Services;
 using Color_Chan.Discord.Commands.Services.Implementations;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations;
 
@@ -41,9 +41,9 @@ public class InteractionMethodExecutorTests
 
         var result = await _executor.ExecuteAsync(method, ["hello"], context, null, _serviceProvider);
 
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Data!.Content.Should().Be($"hello {nameof(TestModule.EchoAsync)}");
-        context.MethodName.Should().Be(nameof(TestModule.EchoAsync));
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Data!.Content.ShouldBe($"hello {nameof(TestModule.EchoAsync)}");
+        context.MethodName.ShouldBe(nameof(TestModule.EchoAsync));
     }
 
     [Test]
@@ -56,8 +56,8 @@ public class InteractionMethodExecutorTests
 
         var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, _serviceProvider);
 
-        result.IsSuccessful.Should().BeFalse();
-        result.ErrorResult!.ErrorMessage.Should().Be("requirement failed");
+        result.IsSuccessful.ShouldBeFalse();
+        result.ErrorResult!.ErrorMessage.ShouldBe("requirement failed");
     }
 
     [Test]
@@ -70,8 +70,8 @@ public class InteractionMethodExecutorTests
 
         var result = await _executor.ExecuteAsync(method, ["hello"], new SlashCommandContext(), null, _serviceProvider);
 
-        result.IsSuccessful.Should().BeFalse();
-        (result.ErrorResult as ExceptionResult)!.Exception.Should().BeOfType<InvalidOperationException>();
+        result.IsSuccessful.ShouldBeFalse();
+        (result.ErrorResult as ExceptionResult)!.Exception.ShouldBeOfType<InvalidOperationException>();
     }
 
     [Test]
@@ -81,8 +81,8 @@ public class InteractionMethodExecutorTests
 
         var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, _serviceProvider);
 
-        result.IsSuccessful.Should().BeFalse();
-        (result.ErrorResult as ExceptionResult)!.Exception.Message.Should().Be("method crashed");
+        result.IsSuccessful.ShouldBeFalse();
+        (result.ErrorResult as ExceptionResult)!.Exception.Message.ShouldBe("method crashed");
     }
 
     [Test]
@@ -92,8 +92,8 @@ public class InteractionMethodExecutorTests
 
         var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, _serviceProvider);
 
-        result.IsSuccessful.Should().BeFalse();
-        result.ErrorResult!.ErrorMessage.Should().Contain(nameof(TestModule.WrongReturnType));
+        result.IsSuccessful.ShouldBeFalse();
+        result.ErrorResult!.ErrorMessage.ShouldContain(nameof(TestModule.WrongReturnType), Case.Sensitive);
     }
 
     [Test]
@@ -105,9 +105,9 @@ public class InteractionMethodExecutorTests
         var first = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, serviceProvider);
         var second = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, serviceProvider);
 
-        first.IsSuccessful.Should().BeTrue();
-        second.IsSuccessful.Should().BeTrue();
-        first.Entity!.Data!.Content.Should().NotBe(second.Entity!.Data!.Content);
+        first.IsSuccessful.ShouldBeTrue();
+        second.IsSuccessful.ShouldBeTrue();
+        first.Entity!.Data!.Content.ShouldNotBe(second.Entity!.Data!.Content);
     }
 
     public class Dependency
@@ -126,8 +126,8 @@ public class InteractionMethodExecutorTests
         var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, serviceProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
-        result.Entity!.Data!.Content.Should().Be("dependency");
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity!.Data!.Content.ShouldBe("dependency");
     }
 
     [Test]
@@ -140,8 +140,8 @@ public class InteractionMethodExecutorTests
         var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), null, _serviceProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeFalse();
-        result.ErrorResult.Should().BeOfType<ExceptionResult>();
+        result.IsSuccessful.ShouldBeFalse();
+        result.ErrorResult.ShouldBeOfType<ExceptionResult>();
         _requirementServiceMock.Verify(
             x => x.ExecuteRequirementsAsync(It.IsAny<IEnumerable<InteractionRequirementAttribute>>(), It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()),
             Times.Never

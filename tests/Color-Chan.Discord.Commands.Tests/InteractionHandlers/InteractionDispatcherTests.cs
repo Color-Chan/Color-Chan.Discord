@@ -2,10 +2,10 @@
 using Color_Chan.Discord.Commands.InteractionHandlers;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
 
@@ -20,7 +20,7 @@ public class InteractionDispatcherTests
 
         var response = await dispatcher.DispatchAsync(interaction);
 
-        response.Should().BeNull();
+        response.ShouldBeNull();
     }
 
     [Test]
@@ -31,6 +31,6 @@ public class InteractionDispatcherTests
 
         var response = await dispatcher.DispatchAsync(interaction);
 
-        response!.Response!.Type.Should().Be(DiscordInteractionCallbackType.Pong);
+        response!.Response!.Type.ShouldBe(DiscordInteractionCallbackType.Pong);
     }
 }

@@ -1,7 +1,7 @@
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Extensions;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Core.Tests.Extensions;
 
@@ -19,7 +19,7 @@ public class DiscordPermissionExtensionsTests
         var result = permission.HasChannelPermissions();
 
         // Assert
-        result.Should().BeFalse();
+        result.ShouldBeFalse();
     }
 
     [TestCase(DiscordPermission.ManageChannels)]
@@ -47,6 +47,6 @@ public class DiscordPermissionExtensionsTests
         var result = permission.HasChannelPermissions();
 
         // Assert
-        result.Should().BeTrue();
+        result.ShouldBeTrue();
     }
 }

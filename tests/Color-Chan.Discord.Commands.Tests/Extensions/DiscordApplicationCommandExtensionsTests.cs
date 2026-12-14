@@ -5,8 +5,8 @@ using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
 using Color_Chan.Discord.Core.Common.API.Params.Application;
 using Color_Chan.Discord.Rest.Models.Application;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Extensions;
 
@@ -242,7 +242,7 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().BeEmpty();
+        result.ShouldBeEmpty();
     }
 
     [Test]
@@ -259,7 +259,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -282,7 +283,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -298,7 +300,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -314,7 +317,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -330,7 +334,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -346,7 +351,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -362,7 +368,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -394,7 +401,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -426,7 +434,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -459,7 +468,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -493,7 +503,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -515,7 +526,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -538,7 +550,8 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 
     [Test]
@@ -554,6 +567,7 @@ public class DiscordApplicationCommandExtensionsTests
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());
 
         // Assert
-        result.Should().NotBeNullOrEmpty();
+        result.ShouldNotBeNull();
+        result.ShouldNotBeEmpty();
     }
 }

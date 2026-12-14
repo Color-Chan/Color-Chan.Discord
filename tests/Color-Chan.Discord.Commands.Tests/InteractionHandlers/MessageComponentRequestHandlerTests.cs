@@ -14,12 +14,12 @@ using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
 
@@ -50,7 +50,7 @@ public class MessageComponentRequestHandlerTests
 
         await CreateHandler().HandleInteractionAsync(CreateInteraction("button;first;second"));
 
-        executedContext!.Args.Should().Equal("first", "second");
+        executedContext!.Args.ShouldBe(new[] { "first", "second" });
     }
 
     [Test]
@@ -63,8 +63,8 @@ public class MessageComponentRequestHandlerTests
         var response = await handler.HandleInteractionAsync(CreateInteraction("unknown"));
 
         // Assert
-        response.Acknowledged.Should().BeFalse();
-        response.Response.Should().NotBeNull();
+        response.Acknowledged.ShouldBeFalse();
+        response.Response.ShouldNotBeNull();
         _componentServiceMock.Verify(
             x => x.ExecuteComponentInteractionAsync(It.IsAny<IComponentInfo>(), It.IsAny<IComponentContext>(), It.IsAny<IServiceProvider>()),
             Times.Never
@@ -90,8 +90,8 @@ public class MessageComponentRequestHandlerTests
 
         var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
 
-        response.Acknowledged.Should().BeFalse();
-        response.Response!.Type.Should().Be(DiscordInteractionCallbackType.DeferredUpdateMessage);
+        response.Acknowledged.ShouldBeFalse();
+        response.Response!.Type.ShouldBe(DiscordInteractionCallbackType.DeferredUpdateMessage);
     }
 
     [Test]
@@ -110,7 +110,7 @@ public class MessageComponentRequestHandlerTests
         var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
 
         // Assert
-        response.Acknowledged.Should().BeTrue();
+        response.Acknowledged.ShouldBeTrue();
         _restApplicationMock.Verify(
             x => x.CreateInteractionResponseAsync(
                 It.IsAny<ulong>(),
@@ -134,7 +134,7 @@ public class MessageComponentRequestHandlerTests
         var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
 
         // Assert
-        response.Acknowledged.Should().BeFalse();
+        response.Acknowledged.ShouldBeFalse();
         _restApplicationMock.Verify(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()), Times.Never);
     }
 
@@ -154,8 +154,8 @@ public class MessageComponentRequestHandlerTests
         var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
 
         // Assert
-        response.Acknowledged.Should().BeTrue();
-        response.Defer.Ephemeral.Should().BeTrue();
+        response.Acknowledged.ShouldBeTrue();
+        response.Defer.Ephemeral.ShouldBeTrue();
         _restApplicationMock.Verify(
             x => x.CreateInteractionResponseAsync(
                 It.IsAny<ulong>(),
@@ -179,8 +179,8 @@ public class MessageComponentRequestHandlerTests
 
         var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("button"));
 
-        response.Acknowledged.Should().BeTrue();
-        response.Response.Should().BeNull();
+        response.Acknowledged.ShouldBeTrue();
+        response.Response.ShouldBeNull();
         _restApplicationMock.Verify(
             x => x.CreateInteractionResponseAsync(
                 It.IsAny<ulong>(),
@@ -202,8 +202,8 @@ public class MessageComponentRequestHandlerTests
         var response = await handler.HandleInteractionAsync(CreateInteraction("button"));
 
         // Assert
-        response.Acknowledged.Should().BeTrue();
-        response.Response.Should().NotBeNull();
+        response.Acknowledged.ShouldBeTrue();
+        response.Response.ShouldNotBeNull();
     }
 
     [Test]
@@ -217,8 +217,8 @@ public class MessageComponentRequestHandlerTests
         var response = await handler.HandleInteractionAsync(CreateInteraction("button"));
 
         // Assert
-        response.Acknowledged.Should().BeTrue();
-        response.Response.Should().BeNull();
+        response.Acknowledged.ShouldBeTrue();
+        response.Response.ShouldBeNull();
     }
 
     [Test]
@@ -238,8 +238,8 @@ public class MessageComponentRequestHandlerTests
         var response = await handler.HandleInteractionAsync(CreateInteraction("button"));
 
         // Assert
-        response.Acknowledged.Should().BeTrue();
-        response.Response.Should().BeNull();
+        response.Acknowledged.ShouldBeTrue();
+        response.Response.ShouldBeNull();
     }
 
     [Test]

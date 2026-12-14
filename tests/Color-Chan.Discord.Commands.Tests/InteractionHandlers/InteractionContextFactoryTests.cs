@@ -9,9 +9,9 @@ using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Guild;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
 
@@ -65,10 +65,10 @@ public class InteractionContextFactoryTests
         var createTask = factory.CreateAsync(interaction, configuration);
         var finished = await Task.WhenAny(createTask, Task.Delay(5000));
 
-        finished.Should().Be(createTask, "the guild and channel requests should run at the same time");
+        finished.ShouldBe(createTask, "the guild and channel requests should run at the same time");
         var context = await createTask;
-        context.Guild.Should().BeSameAs(guild);
-        context.Channel.Should().BeSameAs(channel);
+        context.Guild.ShouldBeSameAs(guild);
+        context.Channel.ShouldBeSameAs(channel);
 
         void MarkStarted()
         {

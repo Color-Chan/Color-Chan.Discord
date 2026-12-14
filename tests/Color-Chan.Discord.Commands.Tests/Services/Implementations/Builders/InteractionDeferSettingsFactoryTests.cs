@@ -1,11 +1,12 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Exceptions;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Services.Implementations.Builders;
 using Color_Chan.Discord.Core.Common.API.DataModels;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations.Builders;
 
@@ -26,7 +27,7 @@ public class InteractionDeferSettingsFactoryTests
         var settings = InteractionDeferSettingsFactory.ForSlashCommand(attribute, Method);
 
         // Assert
-        settings.Should().Be(new InteractionDeferSettings(mode, ephemeral));
+        settings.ShouldBe(new InteractionDeferSettings(mode, ephemeral));
     }
 
     [Test]
@@ -36,10 +37,10 @@ public class InteractionDeferSettingsFactoryTests
         var attribute = new SlashCommandAttribute("ping", "Pong!") { Defer = InteractionDeferMode.UpdateMessage };
 
         // Act
-        var act = () => InteractionDeferSettingsFactory.ForSlashCommand(attribute, Method);
+        Action act = () => InteractionDeferSettingsFactory.ForSlashCommand(attribute, Method);
 
         // Assert
-        act.Should().Throw<InvalidInteractionDeferException>().WithMessage($"*{Method.Name}*");
+        Should.Throw<InvalidInteractionDeferException>(act).Message.ShouldContain(Method.Name, Case.Sensitive);
     }
 
     [TestCase(InteractionDeferMode.None)]
@@ -50,10 +51,10 @@ public class InteractionDeferSettingsFactoryTests
         var attribute = new ComponentAttribute("button", DiscordComponentType.Button) { Defer = mode, Ephemeral = true };
 
         // Act
-        var act = () => InteractionDeferSettingsFactory.ForComponent(attribute, Method);
+        Action act = () => InteractionDeferSettingsFactory.ForComponent(attribute, Method);
 
         // Assert
-        act.Should().Throw<InvalidInteractionDeferException>().WithMessage($"*{Method.Name}*");
+        Should.Throw<InvalidInteractionDeferException>(act).Message.ShouldContain(Method.Name, Case.Sensitive);
     }
 
     [TestCase(InteractionDeferMode.UpdateMessage, false)]
@@ -67,6 +68,6 @@ public class InteractionDeferSettingsFactoryTests
         var settings = InteractionDeferSettingsFactory.ForComponent(attribute, Method);
 
         // Assert
-        settings.Should().Be(new InteractionDeferSettings(mode, ephemeral));
+        settings.ShouldBe(new InteractionDeferSettings(mode, ephemeral));
     }
 }
