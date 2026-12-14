@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Results;
@@ -29,6 +30,11 @@ namespace Color_Chan.Discord.Commands.Attributes.ProvidedRequirements;
 ///             // Command code...
 ///         }
 ///     }
+///     </code>
+///     Set <see cref="BaseRateLimitAttribute.RefundOnFailure" /> to stop failed requests from counting toward the
+///     rate limit. Leave it off for long-running interactions that should stay limited even when they fail.
+///     <code language="cs">
+///     [GuildRateLimit(2, 10, RefundOnFailure = true)]
 ///     </code>
 /// </example>
 [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, AllowMultiple = true)]
@@ -64,5 +70,17 @@ public class GuildRateLimitAttribute : BaseRateLimitAttribute
         }
 
         return Result.FromSuccess();
+    }
+
+    /// <inheritdoc />
+    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services, CancellationToken cancellationToken = default)
+    {
+        if (context.GuildId is null)
+        {
+            // DMs are not rate limited, so there is nothing to give back.
+            return;
+        }
+
+        await RefundRateLimitAsync(context, services, context.GuildId.Value, cancellationToken).ConfigureAwait(false);
     }
 }

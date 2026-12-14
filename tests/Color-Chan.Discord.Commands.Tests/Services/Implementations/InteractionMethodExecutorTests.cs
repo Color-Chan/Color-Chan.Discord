@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -148,6 +149,75 @@ public class InteractionMethodExecutorTests
         );
     }
 
+    [Test]
+    public async Task Should_notify_requirements_when_method_returns_error()
+    {
+        // Arrange
+        var requirementMock = CreateRequirementMock();
+        var method = typeof(TestModule).GetMethod(nameof(TestModule.FailAsync))!;
+
+        // Act
+        var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), [requirementMock.Object], _serviceProvider);
+
+        // Assert
+        result.IsSuccessful.ShouldBeFalse();
+        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Test]
+    public async Task Should_notify_requirements_when_method_throws()
+    {
+        // Arrange
+        var requirementMock = CreateRequirementMock();
+        var method = typeof(TestModule).GetMethod(nameof(TestModule.ThrowAsync))!;
+
+        // Act
+        var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), [requirementMock.Object], _serviceProvider);
+
+        // Assert
+        (result.ErrorResult as ExceptionResult)!.Exception.Message.ShouldBe("method crashed");
+        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Test]
+    public async Task Should_not_notify_requirements_when_method_succeeds()
+    {
+        // Arrange
+        var requirementMock = CreateRequirementMock();
+        var method = typeof(TestModule).GetMethod(nameof(TestModule.EchoAsync))!;
+
+        // Act
+        var result = await _executor.ExecuteAsync(method, ["hello"], new SlashCommandContext(), [requirementMock.Object], _serviceProvider);
+
+        // Assert
+        result.IsSuccessful.ShouldBeTrue();
+        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Test]
+    public async Task Should_keep_method_result_when_failure_handler_throws()
+    {
+        // Arrange
+        var requirementMock = CreateRequirementMock();
+        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("handler crashed"));
+        var method = typeof(TestModule).GetMethod(nameof(TestModule.FailAsync))!;
+
+        // Act
+        var result = await _executor.ExecuteAsync(method, null, new SlashCommandContext(), [requirementMock.Object], _serviceProvider);
+
+        // Assert
+        result.ErrorResult!.ErrorMessage.ShouldBe("command failed");
+    }
+
+    private static Mock<InteractionRequirementAttribute> CreateRequirementMock()
+    {
+        var requirementMock = new Mock<InteractionRequirementAttribute>();
+        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()))
+            .Returns(Task.CompletedTask);
+        return requirementMock;
+    }
+
     public class MultipleConstructorsModule : SlashCommandModule
     {
         private readonly string _constructor;
@@ -186,6 +256,11 @@ public class InteractionMethodExecutorTests
         public Task<Result<IDiscordInteractionResponse>> ThrowAsync()
         {
             throw new Exception("method crashed");
+        }
+
+        public Task<Result<IDiscordInteractionResponse>> FailAsync()
+        {
+            return Task.FromResult(Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult("command failed")));
         }
 
         public string WrongReturnType()

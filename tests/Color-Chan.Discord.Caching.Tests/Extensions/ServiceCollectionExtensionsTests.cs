@@ -16,15 +16,15 @@ public class ServiceCollectionExtensionsTests
     public void SetUpDistributedCache()
     {
         _serviceProviderDistributed = new ServiceCollection()
-                                      .AddColorChanCache(null, options => { options.Configuration = "connectionString"; })
-                                      .BuildServiceProvider();
+            .AddColorChanCache(null, options => { options.Configuration = "connectionString"; })
+            .BuildServiceProvider();
     }
 
     public void SetUpDefaultCache()
     {
         _serviceProviderDefault = new ServiceCollection()
-                                  .AddColorChanCache()
-                                  .BuildServiceProvider();
+            .AddColorChanCache()
+            .BuildServiceProvider();
     }
 
     private IServiceProvider _serviceProviderDefault = null!;
@@ -72,6 +72,32 @@ public class ServiceCollectionExtensionsTests
         // Assert
         application.ShouldNotBeNull();
         application.GetType().ShouldBe(typeof(DistributedCacheService));
+    }
+
+    [Test]
+    public void Should_resolve_LocalRateLimitStore()
+    {
+        // Arrange
+        SetUpDefaultCache();
+
+        // Act
+        var rateLimitStore = _serviceProviderDefault.GetService<IRateLimitStore>();
+
+        // Assert
+        rateLimitStore.ShouldBeOfType<LocalRateLimitStore>();
+    }
+
+    [Test]
+    public void Should_resolve_RedisRateLimitStore()
+    {
+        // Arrange
+        SetUpDistributedCache();
+
+        // Act
+        var rateLimitStore = _serviceProviderDistributed.GetService<IRateLimitStore>();
+
+        // Assert
+        rateLimitStore.ShouldBeOfType<RedisRateLimitStore>();
     }
 
     [Test]

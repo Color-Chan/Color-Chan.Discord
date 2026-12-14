@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <RootNamespace>Color_Chan.Discord.Caching.IntegrationTests</RootNamespace>
+        <IsPackable>false</IsPackable>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Shouldly" Version="4.3.0" />
+        <PackageReference Include="GitHubActionsTestLogger" Version="3.0.6"/>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+        <PackageReference Include="nunit" Version="5.0.0" />
+        <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+        <PackageReference Include="Testcontainers.Redis" Version="4.17.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Color-Chan.Discord.Caching\Color-Chan.Discord.Caching.csproj"/>
+    </ItemGroup>
+
+</Project>

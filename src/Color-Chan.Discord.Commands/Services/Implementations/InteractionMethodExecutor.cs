@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Exceptions;
@@ -73,6 +74,17 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         }
 
         // Invoke the interaction method.
+        var result = await InvokeMethodAsync(method, instance, args, context).ConfigureAwait(false);
+        if (!result.IsSuccessful)
+        {
+            await NotifyRequirementsOfFailureAsync(requirements, context, serviceProvider).ConfigureAwait(false);
+        }
+
+        return result;
+    }
+
+    private async Task<Result<IDiscordInteractionResponse>> InvokeMethodAsync(MethodInfo method, IInteractionModule instance, object?[]? args, IInteractionContext context)
+    {
         try
         {
             if (method.Invoke(instance, args) is not Task<Result<IDiscordInteractionResponse>> task)
@@ -88,6 +100,42 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         {
             _logger.LogError(e, "Interaction: {Id} : Exception thrown while running {MethodName}", context.InteractionId, method.Name);
             return Result<IDiscordInteractionResponse>.FromError(default, new ExceptionResult(e.InnerException ?? e));
+        }
+    }
+
+    /// <summary>
+    ///     Lets every requirement know that the interaction failed, so it can undo its side effects.
+    /// </summary>
+    /// <remarks>
+    ///     Exceptions thrown by a requirement are logged and never replace the result of the interaction.
+    /// </remarks>
+    private async Task NotifyRequirementsOfFailureAsync(
+        IEnumerable<InteractionRequirementAttribute>? requirements,
+        IInteractionContext context,
+        IServiceProvider serviceProvider,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (requirements is null)
+        {
+            return;
+        }
+
+        foreach (var requirement in requirements)
+        {
+            try
+            {
+                await requirement.OnInteractionFailedAsync(context, serviceProvider, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(
+                    e,
+                    "Interaction: {Id} : Exception thrown while handling the failure in requirement {RequirementName}",
+                    context.InteractionId,
+                    requirement.GetType().Name
+                );
+            }
         }
     }
 

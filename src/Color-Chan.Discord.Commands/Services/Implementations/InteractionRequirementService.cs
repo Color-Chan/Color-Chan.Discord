@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -32,16 +33,57 @@ public class InteractionRequirementService : IInteractionRequirementService
 
         _logger.LogDebug("Interaction {Id} : Executing interaction requirements", context.InteractionId);
 
+        var passedRequirements = new List<InteractionRequirementAttribute>();
         foreach (var requirement in requirements)
         {
-            var result = await requirement.CheckRequirementAsync(context, serviceProvider).ConfigureAwait(false);
+            Result result;
+            try
+            {
+                result = await requirement.CheckRequirementAsync(context, serviceProvider).ConfigureAwait(false);
+            }
+            catch
+            {
+                await NotifyPassedRequirementsAsync(passedRequirements, context, serviceProvider).ConfigureAwait(false);
+                throw;
+            }
 
-            if (result.IsSuccessful) continue;
+            if (result.IsSuccessful)
+            {
+                passedRequirements.Add(requirement);
+                continue;
+            }
 
             _logger.LogDebug("Interaction {Id} : Failed to pass requirement {RequirementName}", context.InteractionId, requirement.GetType().Name);
+
+            await NotifyPassedRequirementsAsync(passedRequirements, context, serviceProvider).ConfigureAwait(false);
             return Result.FromError(result.ErrorResult!);
         }
 
         return Result.FromSuccess();
+    }
+
+    private async Task NotifyPassedRequirementsAsync(
+        List<InteractionRequirementAttribute> passedRequirements,
+        IInteractionContext context,
+        IServiceProvider serviceProvider,
+        CancellationToken cancellationToken = default
+    )
+    {
+        foreach (var passedRequirement in passedRequirements)
+        {
+            try
+            {
+                await passedRequirement.OnInteractionFailedAsync(context, serviceProvider, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(
+                    e,
+                    "Interaction {Id} : Exception thrown while handling the failure in requirement {RequirementName}",
+                    context.InteractionId,
+                    passedRequirement.GetType().Name
+                );
+            }
+        }
     }
 }
