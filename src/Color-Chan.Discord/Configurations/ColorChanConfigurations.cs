@@ -39,6 +39,11 @@ public class ColorChanConfigurations
     public Action<ComponentInteractionConfiguration>? ComponentInteractionConfig { get; set; }
 
     /// <summary>
+    ///     The configurations needed for the modal submit interactions.
+    /// </summary>
+    public Action<ModalInteractionConfiguration>? ModalInteractionConfig { get; set; }
+
+    /// <summary>
     ///     The options that will be used for Color.Chan.Discord.Rest
     ///     Leave this null if you want to use default settings.
     /// </summary>

@@ -22,7 +22,7 @@ public static class ServiceProviderExtensions
     public static async Task<IServiceProvider> RegisterSlashCommandsAsync(this IServiceProvider serviceProvider, params Assembly[] assemblies)
     {
         var scope = serviceProvider.CreateAsyncScope();
-        
+
         // Get the slash command service.
         var commandService = scope.ServiceProvider.GetRequiredService<ISlashCommandService>();
 
@@ -34,7 +34,11 @@ public static class ServiceProviderExtensions
 
         // Add all components in an assembly to the component service.
         await componentService.AddComponentsAsync(assemblies).ConfigureAwait(false);
-        
+
+        // Add all modal handlers in an assembly to the modal service.
+        var modalService = scope.ServiceProvider.GetRequiredService<IModalService>();
+        await modalService.AddModalsAsync(assemblies).ConfigureAwait(false);
+
         return serviceProvider;
     }
 }
