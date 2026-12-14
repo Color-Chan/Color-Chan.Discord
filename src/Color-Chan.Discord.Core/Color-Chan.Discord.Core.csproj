@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <RootNamespace>Color_Chan.Discord.Core</RootNamespace>
         <Nullable>enable</Nullable>
     </PropertyGroup>
@@ -23,7 +23,7 @@
         <Title>Color-Chan.Discord.Core</Title>
         <Authors>BrammyS</Authors>
         <Copyright>BrammyS 2021</Copyright>
-        <Description>A Discord library made for slash commands. Using Discord webhooks and .NET 8.</Description>
+        <Description>A Discord library made for slash commands. Using Discord webhooks and .NET 11.</Description>
 
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
