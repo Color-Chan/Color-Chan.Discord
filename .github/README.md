@@ -75,6 +75,7 @@ Color-Chan.Discord is a powerful Discord library made to communicate with the [D
 
 - Application commands
 - Message components
+- Modals
 - HTTP Webhooks
 - Modular
 - Completely asynchronous

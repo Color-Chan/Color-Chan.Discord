@@ -1,3 +1,5 @@
+- name: Modals
+  href: modals.md
 - name: Rate limits
   href: rate-limits.md
 - name: Migration
