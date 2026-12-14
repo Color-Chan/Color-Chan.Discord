@@ -16,7 +16,6 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
 {
     private readonly int _max;
     private readonly int _resetAfterSeconds;
-    private readonly string _uniqueRateLimitTime;
 
     /// <summary>
     ///     Initializes a new instance of <see cref="BaseRateLimitAttribute" />.
@@ -27,7 +26,6 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     {
         _max = max;
         _resetAfterSeconds = resetAfterSeconds;
-        _uniqueRateLimitTime = $"{max.ToString()}{resetAfterSeconds.ToString()}";
     }
 
     /// <summary>
@@ -134,6 +132,6 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
 
     private string GetCacheKey(IInteractionContext context, ulong uniqueId)
     {
-        return $"{_uniqueRateLimitTime}{context.Data.Id.ToString()}{context.MethodName}{uniqueId.ToString()}";
+        return $"ratelimit:{_max.ToString()}:{_resetAfterSeconds.ToString()}:{context.Data.Id.ToString()}:{context.MethodName}:{uniqueId.ToString()}";
     }
 }
