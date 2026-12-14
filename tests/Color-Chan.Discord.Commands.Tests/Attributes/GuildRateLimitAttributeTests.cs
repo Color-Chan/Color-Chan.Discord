@@ -1,13 +1,13 @@
 using System;
-using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
+using Color_Chan.Discord.Caching.Models;
 using Color_Chan.Discord.Caching.Services;
 using Color_Chan.Discord.Commands.Attributes.ProvidedRequirements;
-using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
+using Color_Chan.Discord.Commands.Models.Results;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
-using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models;
 using Color_Chan.Discord.Rest.Models.Interaction;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,137 +25,58 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(20, 60);
-        var context = new SlashCommandContext
-        {
-            GuildId = null,
-            Data = new DiscordInteractionRequest(
-                new DiscordInteractionRequestData
-                {
-                    Id = 456
-                }
-            ),
-            MethodName = nameof(Should_detect_rate_limit)
-        };
-        var cacheMock = new Mock<ICacheService>();
-        cacheMock.Setup(service => service.GetValueAsync<RateLimitInfo>(It.IsAny<string>()))
-            .ReturnsAsync(Result<RateLimitInfo>.FromSuccess(new RateLimitInfo()));
-
-        var serviceProvider = new ServiceCollection()
-            .AddSingleton(cacheMock.Object)
-            .BuildServiceProvider();
+        var storeMock = CreateStoreMock(new RateLimitUse(false, 0, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
-        var result = await rateLimitAttribute.CheckRequirementAsync(context, serviceProvider);
+        var result = await rateLimitAttribute.CheckRequirementAsync(CreateContext(null), CreateServiceProvider(storeMock));
 
         // Assert
         result.IsSuccessful.ShouldBeTrue();
-    }
-
-    [TestCaseSource(nameof(GetRateLimitServers))]
-    public async Task Should_detect_rate_limit(Tuple<RateLimitInfo, bool> tuple)
-    {
-        // Arrange
-        var (rateLimitServer, shouldBeRateLimited) = tuple;
-        var rateLimitAttribute = new GuildRateLimitAttribute(rateLimitServer.Remaining, 60);
-        var context = new SlashCommandContext
-        {
-            User = new DiscordUser(
-                new DiscordUserData
-                {
-                    Id = ulong.MaxValue
-                }
-            ),
-            GuildId = ulong.MaxValue,
-            Data = new DiscordInteractionRequest(
-                new DiscordInteractionRequestData
-                {
-                    Id = 456
-                }
-            ),
-            MethodName = nameof(Should_detect_rate_limit)
-        };
-        var cacheMock = new Mock<ICacheService>();
-        cacheMock.Setup(service => service.GetValueAsync<RateLimitInfo>(It.IsAny<string>()))
-            .ReturnsAsync(Result<RateLimitInfo>.FromSuccess(rateLimitServer));
-
-        var serviceProvider = new ServiceCollection()
-            .AddSingleton(cacheMock.Object)
-            .BuildServiceProvider();
-
-        // Act
-        var result = await rateLimitAttribute.CheckRequirementAsync(context, serviceProvider);
-
-        // Assert
-        result.IsSuccessful.ShouldBe(!shouldBeRateLimited);
-    }
-
-    protected static IEnumerable<Tuple<RateLimitInfo, bool>> GetRateLimitServers()
-    {
-        for (var i = 5 - 1; i >= 0; i--)
-        {
-            yield return new Tuple<RateLimitInfo, bool>(
-                new RateLimitInfo
-                {
-                    Expiration = DateTimeOffset.UtcNow.AddSeconds(20),
-                    Remaining = i
-                },
-                i == 0
-            );
-        }
+        storeMock.Verify(store => store.TryUseAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test]
-    public async Task Should_detect_new_rate_limit()
+    public async Task Should_pass_when_a_use_is_left()
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60);
-        var context = new SlashCommandContext
-        {
-            GuildId = ulong.MaxValue,
-            Data = new DiscordInteractionRequest(
-                new DiscordInteractionRequestData
-                {
-                    Id = 456
-                }
-            ),
-            MethodName = nameof(Should_detect_rate_limit)
-        };
-        var cacheMock = new Mock<ICacheService>();
-        cacheMock.Setup(service => service.GetValueAsync<RateLimitInfo>(It.IsAny<string>()))
-            .ReturnsAsync(Result<RateLimitInfo>.FromError(default, new ErrorResult("error message")));
-
-        var serviceProvider = new ServiceCollection()
-            .AddSingleton(cacheMock.Object)
-            .BuildServiceProvider();
+        var storeMock = CreateStoreMock(new RateLimitUse(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
-        var result = await rateLimitAttribute.CheckRequirementAsync(context, serviceProvider);
+        var result = await rateLimitAttribute.CheckRequirementAsync(CreateContext(321), CreateServiceProvider(storeMock));
 
         // Assert
         result.IsSuccessful.ShouldBeTrue();
+        storeMock.Verify(store => store.TryUseAsync("ratelimit:2:60:456:Command:321", "789", 2, TimeSpan.FromSeconds(60), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Test]
+    public async Task Should_detect_rate_limit()
+    {
+        // Arrange
+        var rateLimitAttribute = new GuildRateLimitAttribute(2, 60);
+        var storeMock = CreateStoreMock(new RateLimitUse(false, 0, DateTimeOffset.UtcNow.AddSeconds(20)));
+
+        // Act
+        var result = await rateLimitAttribute.CheckRequirementAsync(CreateContext(321), CreateServiceProvider(storeMock));
+
+        // Assert
+        var error = result.ErrorResult.ShouldBeOfType<GuildRateLimitErrorResult>();
+        error.Max.ShouldBe(2);
     }
 
     [Test]
     public async Task Should_refund_rate_limit_on_failure()
     {
         // Arrange
-        var expiration = DateTimeOffset.UtcNow.AddSeconds(20);
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60) { RefundOnFailure = true };
-        var cacheMock = CreateCacheMock(new RateLimitInfo { Remaining = 0, Expiration = expiration });
+        var storeMock = CreateStoreMock(new RateLimitUse(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
-        await rateLimitAttribute.OnInteractionFailedAsync(CreateContext(ulong.MaxValue), CreateServiceProvider(cacheMock));
+        await rateLimitAttribute.OnInteractionFailedAsync(CreateContext(321), CreateServiceProvider(storeMock));
 
         // Assert
-        cacheMock.Verify(
-            service => service.CacheValueAsync(
-                It.IsAny<string>(),
-                It.Is<RateLimitInfo>(info => info.Remaining == 1),
-                null,
-                expiration
-            ),
-            Times.Once
-        );
+        storeMock.Verify(store => store.RefundAsync("ratelimit:2:60:456:Command:321", "789", It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Test]
@@ -163,19 +84,25 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60) { RefundOnFailure = true };
-        var cacheMock = CreateCacheMock(new RateLimitInfo { Remaining = 0, Expiration = DateTimeOffset.UtcNow.AddSeconds(20) });
+        var storeMock = CreateStoreMock(new RateLimitUse(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
-        await rateLimitAttribute.OnInteractionFailedAsync(CreateContext(null), CreateServiceProvider(cacheMock));
+        await rateLimitAttribute.OnInteractionFailedAsync(CreateContext(null), CreateServiceProvider(storeMock));
 
         // Assert
-        cacheMock.Verify(service => service.CacheValueAsync(It.IsAny<string>(), It.IsAny<RateLimitInfo>(), It.IsAny<TimeSpan?>(), It.IsAny<DateTimeOffset?>()), Times.Never);
+        storeMock.Verify(store => store.RefundAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     private static SlashCommandContext CreateContext(ulong? guildId)
     {
         return new SlashCommandContext
         {
+            User = new DiscordUser(
+                new DiscordUserData
+                {
+                    Id = 123
+                }
+            ),
             GuildId = guildId,
             Data = new DiscordInteractionRequest(
                 new DiscordInteractionRequestData
@@ -183,22 +110,25 @@ public class GuildRateLimitAttributeTests
                     Id = 456
                 }
             ),
-            MethodName = nameof(Should_refund_rate_limit_on_failure)
+            InteractionId = 789,
+            MethodName = "Command"
         };
     }
 
-    private static Mock<ICacheService> CreateCacheMock(RateLimitInfo cachedValue)
+    private static Mock<IRateLimitStore> CreateStoreMock(RateLimitUse rateLimitUse)
     {
-        var cacheMock = new Mock<ICacheService>();
-        cacheMock.Setup(service => service.GetValueAsync<RateLimitInfo>(It.IsAny<string>()))
-            .ReturnsAsync(Result<RateLimitInfo>.FromSuccess(cachedValue));
-        return cacheMock;
+        var storeMock = new Mock<IRateLimitStore>();
+        storeMock.Setup(store => store.TryUseAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(rateLimitUse);
+        storeMock.Setup(store => store.RefundAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+        return storeMock;
     }
 
-    private static IServiceProvider CreateServiceProvider(Mock<ICacheService> cacheMock)
+    private static IServiceProvider CreateServiceProvider(Mock<IRateLimitStore> storeMock)
     {
         return new ServiceCollection()
-            .AddSingleton(cacheMock.Object)
+            .AddSingleton(storeMock.Object)
             .BuildServiceProvider();
     }
 }

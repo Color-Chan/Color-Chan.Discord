@@ -5,6 +5,7 @@ using Color_Chan.Discord.Caching.Services.Implementations;
 using Color_Chan.Discord.Core.Extensions;
 using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Color_Chan.Discord.Caching.Extensions;
 
@@ -43,11 +44,14 @@ public static class ServiceCollectionExtensions
         {
             services.AddStackExchangeRedisCache(redisCacheOptions);
             services.AddSingleton<ICacheService, DistributedCacheService>();
+            services.AddSingleton<IRateLimitStore, RedisRateLimitStore>();
         }
         else
         {
             services.AddMemoryCache();
             services.AddSingleton<ICacheService, LocalCacheService>();
+            services.TryAddSingleton(TimeProvider.System);
+            services.AddSingleton<IRateLimitStore, LocalRateLimitStore>();
         }
 
         services.AddSingleton<ITypeCacheConfigurationService, TypeCacheConfigurationService>();

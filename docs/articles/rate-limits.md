@@ -17,7 +17,9 @@ public class PongCommands : SlashCommandModule
 }
 ```
 
-The limits are stored with the registered `ICacheService` (memory or Redis).
+The limits are counted by the registered `IRateLimitStore`. Without Redis this is an in-memory store. With Redis
+configured, every check and refund runs as one atomic Redis script, so the limits stay exact when the bot runs on
+several machines that share one Redis.
 
 ## Failed interactions
 
@@ -38,8 +40,8 @@ An interaction fails when:
 - another requirement that runs after the rate limit is not met or throws an exception, for example a second rate
   limit or a permission check.
 
-A refund does not change when the rate limit resets, and the remaining uses never go above the max.
-The check and the refund are not atomic, so with many requests at the same time the count can be off by a few uses.
+A refund does not change when the rate limit resets. A use is only given back to the window it was taken from, and
+only once: when that window has already ended, nothing is given back.
 
 ## Undoing side effects in your own requirements
 

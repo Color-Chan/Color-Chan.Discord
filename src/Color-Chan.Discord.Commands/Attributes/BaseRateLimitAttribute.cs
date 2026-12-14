@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Caching.Services;
-using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Results;
 using Color_Chan.Discord.Core.Results;
@@ -54,54 +53,32 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     /// <returns>
     ///     A <see cref="Result" /> containing if the rate limit was successfully passed or not.
     /// </returns>
-    /// <exception cref="NullReferenceException">When the <see cref="RateLimitInfo" /> is not found after creating it.</exception>
     protected async Task<Result> CheckRateLimitAsync(IInteractionContext context, IServiceProvider services, ulong uniqueId, CancellationToken cancellationToken = default)
     {
-        var cacheService = services.GetRequiredService<ICacheService>();
+        var rateLimitStore = services.GetRequiredService<IRateLimitStore>();
 
-        var key = GetCacheKey(context, uniqueId);
-        var rateLimitResult = await cacheService.GetValueAsync<RateLimitInfo>(key).ConfigureAwait(false);
+        var rateLimitUse = await rateLimitStore.TryUseAsync(
+                GetCacheKey(context, uniqueId),
+                context.InteractionId.ToString(),
+                _max,
+                TimeSpan.FromSeconds(_resetAfterSeconds),
+                cancellationToken
+            )
+            .ConfigureAwait(false);
 
-        if (!rateLimitResult.IsSuccessful)
+        if (rateLimitUse.IsAllowed)
         {
-            var absoluteExpiration = DateTimeOffset.UtcNow.AddSeconds(_resetAfterSeconds);
-
-            await cacheService.CacheValueAsync(
-                    key,
-                    new RateLimitInfo
-                    {
-                        Expiration = absoluteExpiration,
-                        Remaining = _max - 1
-                    },
-                    null,
-                    absoluteExpiration
-                )
-                .ConfigureAwait(false);
             return Result.FromSuccess();
         }
 
-        var rateLimit = rateLimitResult.Entity;
-        if (rateLimit is null)
-        {
-            throw new NullReferenceException();
-        }
-
-        if (rateLimit.Remaining > 0)
-        {
-            rateLimit.Remaining--;
-
-            await cacheService.CacheValueAsync(key, rateLimit, null, rateLimit.Expiration).ConfigureAwait(false);
-            return Result.FromSuccess();
-        }
-
-        return Result.FromError(new BaseRateLimitErrorResult($"User {context.User.Id.ToString()} has hit an interaction rate limit!", _max, rateLimit.Expiration));
+        return Result.FromError(new BaseRateLimitErrorResult($"User {context.User.Id.ToString()} has hit an interaction rate limit!", _max, rateLimitUse.Expiration));
     }
 
     /// <summary>
     ///     Gives back a use of the rate limit when <see cref="RefundOnFailure" /> is enabled.
     /// </summary>
     /// <remarks>
-    ///     The expiration of the rate limit is not changed, and the remaining uses never go above the max.
+    ///     The use is only given back to the window it was taken from. Nothing happens when that window has ended.
     /// </remarks>
     /// <param name="context">The <see cref="IInteractionContext" /> of the current request.</param>
     /// <param name="services">The service.</param>
@@ -117,20 +94,8 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
             return;
         }
 
-        var cacheService = services.GetRequiredService<ICacheService>();
-
-        var key = GetCacheKey(context, uniqueId);
-        var rateLimitResult = await cacheService.GetValueAsync<RateLimitInfo>(key).ConfigureAwait(false);
-        if (!rateLimitResult.IsSuccessful || rateLimitResult.Entity is null)
-        {
-            // The rate limit has already expired.
-            return;
-        }
-
-        var rateLimit = rateLimitResult.Entity;
-        rateLimit.Remaining = Math.Min(rateLimit.Remaining + 1, _max);
-
-        await cacheService.CacheValueAsync(key, rateLimit, null, rateLimit.Expiration).ConfigureAwait(false);
+        var rateLimitStore = services.GetRequiredService<IRateLimitStore>();
+        await rateLimitStore.RefundAsync(GetCacheKey(context, uniqueId), context.InteractionId.ToString(), cancellationToken).ConfigureAwait(false);
     }
 
     private string GetCacheKey(IInteractionContext context, ulong uniqueId)
