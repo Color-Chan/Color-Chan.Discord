@@ -57,7 +57,7 @@ public class UseTokenAttribute : InteractionRequirementAttribute
         return used ? Result.FromSuccess() : Result.FromError(new ErrorResult("No tokens left."));
     }
 
-    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services)
+    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         var tokens = services.GetRequiredService<ITokenService>();
         await tokens.RefundAsync(context.User.Id).ConfigureAwait(false);

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Core.Results;
@@ -37,10 +38,11 @@ public abstract class InteractionRequirementAttribute : Attribute
     ///     The <see cref="IServiceProvider" /> containing all the necessary dependencies for the
     ///     interaction request.
     /// </param>
+    /// <param name="cancellationToken">The <see cref="CancellationToken" /> to cancel handling the failure.</param>
     /// <returns>
     ///     A <see cref="Task" /> that completes when the failure has been handled.
     /// </returns>
-    public virtual Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services)
+    public virtual Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }

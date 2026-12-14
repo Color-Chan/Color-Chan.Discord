@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Exceptions;
@@ -108,7 +109,12 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
     /// <remarks>
     ///     Exceptions thrown by a requirement are logged and never replace the result of the interaction.
     /// </remarks>
-    private async Task NotifyRequirementsOfFailureAsync(IEnumerable<InteractionRequirementAttribute>? requirements, IInteractionContext context, IServiceProvider serviceProvider)
+    private async Task NotifyRequirementsOfFailureAsync(
+        IEnumerable<InteractionRequirementAttribute>? requirements,
+        IInteractionContext context,
+        IServiceProvider serviceProvider,
+        CancellationToken cancellationToken = default
+    )
     {
         if (requirements is null)
         {
@@ -119,7 +125,7 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         {
             try
             {
-                await requirement.OnInteractionFailedAsync(context, serviceProvider).ConfigureAwait(false);
+                await requirement.OnInteractionFailedAsync(context, serviceProvider, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception e)
             {

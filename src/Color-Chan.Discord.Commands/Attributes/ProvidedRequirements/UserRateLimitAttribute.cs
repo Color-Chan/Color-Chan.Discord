@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Results;
@@ -66,8 +67,8 @@ public class UserRateLimitAttribute : BaseRateLimitAttribute
     }
 
     /// <inheritdoc />
-    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services)
+    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services, CancellationToken cancellationToken = default)
     {
-        await RefundRateLimitAsync(context, services, context.User.Id).ConfigureAwait(false);
+        await RefundRateLimitAsync(context, services, context.User.Id, cancellationToken).ConfigureAwait(false);
     }
 }

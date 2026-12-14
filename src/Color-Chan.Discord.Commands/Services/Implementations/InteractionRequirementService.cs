@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -64,14 +65,15 @@ public class InteractionRequirementService : IInteractionRequirementService
     private async Task NotifyPassedRequirementsAsync(
         List<InteractionRequirementAttribute> passedRequirements,
         IInteractionContext context,
-        IServiceProvider serviceProvider
+        IServiceProvider serviceProvider,
+        CancellationToken cancellationToken = default
     )
     {
         foreach (var passedRequirement in passedRequirements)
         {
             try
             {
-                await passedRequirement.OnInteractionFailedAsync(context, serviceProvider).ConfigureAwait(false);
+                await passedRequirement.OnInteractionFailedAsync(context, serviceProvider, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception e)
             {

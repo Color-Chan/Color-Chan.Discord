@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -59,8 +60,8 @@ public class InteractionRequirementServiceTests
 
         // Assert
         result.IsSuccessful.ShouldBeFalse();
-        passingMock.Verify(x => x.OnInteractionFailedAsync(context, serviceProvider), Times.Once);
-        failingMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Never);
+        passingMock.Verify(x => x.OnInteractionFailedAsync(context, serviceProvider, It.IsAny<CancellationToken>()), Times.Once);
+        failingMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test]
@@ -80,8 +81,8 @@ public class InteractionRequirementServiceTests
 
         // Assert
         exception.Message.ShouldBe("requirement crashed");
-        passingMock.Verify(x => x.OnInteractionFailedAsync(context, serviceProvider), Times.Once);
-        throwingMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Never);
+        passingMock.Verify(x => x.OnInteractionFailedAsync(context, serviceProvider, It.IsAny<CancellationToken>()), Times.Once);
+        throwingMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     private static Mock<InteractionRequirementAttribute> CreateRequirementMock(Result checkResult)
@@ -89,7 +90,7 @@ public class InteractionRequirementServiceTests
         var requirementMock = new Mock<InteractionRequirementAttribute>();
         requirementMock.Setup(x => x.CheckRequirementAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()))
             .ReturnsAsync(checkResult);
-        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()))
+        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
         return requirementMock;
     }

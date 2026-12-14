@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Caching.Services;
 using Color_Chan.Discord.Commands.Models;
@@ -49,11 +50,12 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     /// <param name="context">The <see cref="IInteractionContext" /> of the current request.</param>
     /// <param name="services">The service.</param>
     /// <param name="uniqueId">A unique ID that will be used to store the rate limit objects.</param>
+    /// <param name="cancellationToken">The <see cref="CancellationToken" /> to cancel the check.</param>
     /// <returns>
     ///     A <see cref="Result" /> containing if the rate limit was successfully passed or not.
     /// </returns>
     /// <exception cref="NullReferenceException">When the <see cref="RateLimitInfo" /> is not found after creating it.</exception>
-    protected async Task<Result> CheckRateLimitAsync(IInteractionContext context, IServiceProvider services, ulong uniqueId)
+    protected async Task<Result> CheckRateLimitAsync(IInteractionContext context, IServiceProvider services, ulong uniqueId, CancellationToken cancellationToken = default)
     {
         var cacheService = services.GetRequiredService<ICacheService>();
 
@@ -104,10 +106,11 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     /// <param name="context">The <see cref="IInteractionContext" /> of the current request.</param>
     /// <param name="services">The service.</param>
     /// <param name="uniqueId">The same unique ID that was given to <see cref="CheckRateLimitAsync" />.</param>
+    /// <param name="cancellationToken">The <see cref="CancellationToken" /> to cancel the refund.</param>
     /// <returns>
     ///     A <see cref="Task" /> that completes when the use has been given back.
     /// </returns>
-    protected async Task RefundRateLimitAsync(IInteractionContext context, IServiceProvider services, ulong uniqueId)
+    protected async Task RefundRateLimitAsync(IInteractionContext context, IServiceProvider services, ulong uniqueId, CancellationToken cancellationToken = default)
     {
         if (!RefundOnFailure)
         {

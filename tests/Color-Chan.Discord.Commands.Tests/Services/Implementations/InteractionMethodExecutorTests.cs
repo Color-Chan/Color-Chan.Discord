@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Models.Contexts;
@@ -160,7 +161,7 @@ public class InteractionMethodExecutorTests
 
         // Assert
         result.IsSuccessful.ShouldBeFalse();
-        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Once);
+        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Test]
@@ -175,7 +176,7 @@ public class InteractionMethodExecutorTests
 
         // Assert
         (result.ErrorResult as ExceptionResult)!.Exception.Message.ShouldBe("method crashed");
-        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Once);
+        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Test]
@@ -190,7 +191,7 @@ public class InteractionMethodExecutorTests
 
         // Assert
         result.IsSuccessful.ShouldBeTrue();
-        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Never);
+        requirementMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test]
@@ -198,7 +199,7 @@ public class InteractionMethodExecutorTests
     {
         // Arrange
         var requirementMock = CreateRequirementMock();
-        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()))
+        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("handler crashed"));
         var method = typeof(TestModule).GetMethod(nameof(TestModule.FailAsync))!;
 
@@ -212,7 +213,7 @@ public class InteractionMethodExecutorTests
     private static Mock<InteractionRequirementAttribute> CreateRequirementMock()
     {
         var requirementMock = new Mock<InteractionRequirementAttribute>();
-        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()))
+        requirementMock.Setup(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>(), It.IsAny<CancellationToken>()))
             .Returns(Task.CompletedTask);
         return requirementMock;
     }

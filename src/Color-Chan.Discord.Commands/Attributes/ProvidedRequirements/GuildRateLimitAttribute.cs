@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Results;
@@ -72,7 +73,7 @@ public class GuildRateLimitAttribute : BaseRateLimitAttribute
     }
 
     /// <inheritdoc />
-    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services)
+    public override async Task OnInteractionFailedAsync(IInteractionContext context, IServiceProvider services, CancellationToken cancellationToken = default)
     {
         if (context.GuildId is null)
         {
@@ -80,6 +81,6 @@ public class GuildRateLimitAttribute : BaseRateLimitAttribute
             return;
         }
 
-        await RefundRateLimitAsync(context, services, context.GuildId.Value).ConfigureAwait(false);
+        await RefundRateLimitAsync(context, services, context.GuildId.Value, cancellationToken).ConfigureAwait(false);
     }
 }
