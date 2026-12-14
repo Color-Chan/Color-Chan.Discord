@@ -8,6 +8,9 @@ indent_size = 4
 
 # Microsoft .NET properties
 csharp_new_line_before_members_in_object_initializers = false
+csharp_new_line_before_open_brace = all
+csharp_prefer_braces = true:warning
+csharp_preserve_single_line_statements = false
 csharp_preferred_modifier_order = public, private, protected, internal, file, new, static, abstract, virtual, closed, sealed, readonly, override, extern, unsafe, volatile, async, required:suggestion
 csharp_style_prefer_utf8_string_literals = true:suggestion
 csharp_style_var_elsewhere = true:suggestion
@@ -37,6 +40,11 @@ dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggest
 
 # ReSharper properties
 resharper_autodetect_indent_settings = true
+resharper_braces_for_ifelse = required
+resharper_keep_existing_embedded_arrangement = false
+resharper_keep_existing_embedded_block_arrangement = false
+resharper_place_simple_embedded_statement_on_same_line = never
+resharper_place_simple_embedded_block_on_same_line = false
 resharper_csharp_wrap_after_declaration_lpar = true
 resharper_csharp_wrap_after_invocation_lpar = true
 resharper_csharp_wrap_arguments_style = chop_if_long
@@ -60,6 +68,7 @@ resharper_wrap_lambda_and_anonymous_function_parameters_style = chop_if_long
 resharper_wrap_list_pattern = chop_if_long
 
 # ReSharper inspection severities
+dotnet_diagnostic.IDE0011.severity = warning
 resharper_enforce_if_statement_braces_highlighting = warning
 resharper_arrange_redundant_parentheses_highlighting = hint
 resharper_arrange_this_qualifier_highlighting = hint
