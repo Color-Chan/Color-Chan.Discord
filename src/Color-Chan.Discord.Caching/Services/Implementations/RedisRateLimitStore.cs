@@ -14,27 +14,29 @@ namespace Color_Chan.Discord.Caching.Services.Implementations;
 /// </summary>
 public sealed class RedisRateLimitStore : IRateLimitStore, IAsyncDisposable
 {
-    private const string UseScript = """
-                                     local max = tonumber(ARGV[2])
-                                     local used = tonumber(redis.call('HGET', KEYS[1], 'used') or '0')
-                                     if used >= max then
-                                         return {0, 0, redis.call('PTTL', KEYS[1])}
-                                     end
-                                     used = redis.call('HINCRBY', KEYS[1], 'used', 1)
-                                     redis.call('HSET', KEYS[1], 'use:' .. ARGV[1], 1)
-                                     if redis.call('PTTL', KEYS[1]) < 0 then
-                                         redis.call('PEXPIRE', KEYS[1], ARGV[3])
-                                     end
-                                     return {1, max - used, redis.call('PTTL', KEYS[1])}
-                                     """;
+    private const string UseScript =
+        """
+        local max = tonumber(ARGV[2])
+        local used = tonumber(redis.call('HGET', KEYS[1], 'used') or '0')
+        if used >= max then
+            return {0, 0, redis.call('PTTL', KEYS[1])}
+        end
+        used = redis.call('HINCRBY', KEYS[1], 'used', 1)
+        redis.call('HSET', KEYS[1], 'use:' .. ARGV[1], 1)
+        if redis.call('PTTL', KEYS[1]) < 0 then
+            redis.call('PEXPIRE', KEYS[1], ARGV[3])
+        end
+        return {1, max - used, redis.call('PTTL', KEYS[1])}
+        """;
 
-    private const string RefundScript = """
-                                        if redis.call('HDEL', KEYS[1], 'use:' .. ARGV[1]) == 1 then
-                                            redis.call('HINCRBY', KEYS[1], 'used', -1)
-                                            return 1
-                                        end
-                                        return 0
-                                        """;
+    private const string RefundScript =
+        """
+        if redis.call('HDEL', KEYS[1], 'use:' .. ARGV[1]) == 1 then
+            redis.call('HINCRBY', KEYS[1], 'used', -1)
+            return 1
+        end
+        return 0
+        """;
 
     private readonly SemaphoreSlim _connectLock = new(1, 1);
     private readonly RedisCacheOptions _options;
