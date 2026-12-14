@@ -1,16 +1,15 @@
-﻿FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+﻿FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["ComponentsV2/ComponentsV2.csproj", "ComponentsV2/"]
-RUN dotnet restore "ComponentsV2/ComponentsV2.csproj"
 COPY . .
-WORKDIR "/src/ComponentsV2"
+WORKDIR "/src/samples/ComponentsV2"
+RUN dotnet restore "./ComponentsV2.csproj"
 RUN dotnet build "./ComponentsV2.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish

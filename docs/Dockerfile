@@ -5,7 +5,7 @@
 #   docker run --rm -p 8080:8080 color-chan-docs
 # Then open http://localhost:8080
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0
+FROM mcr.microsoft.com/dotnet/sdk:11.0
 
 LABEL maintainer="BrammyS <https://github.com/BrammyS>"
 LABEL org.label-schema.name="Color-Chan.Discord docs"
