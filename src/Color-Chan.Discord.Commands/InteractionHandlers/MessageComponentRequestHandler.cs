@@ -1,7 +1,7 @@
 ﻿using System;
-using System.Linq;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Configurations;
+using Color_Chan.Discord.Commands.Extensions;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Commands.Models.Info;
@@ -92,16 +92,6 @@ public class MessageComponentRequestHandler(
     /// <returns>The custom id without its arguments.</returns>
     private string ParseCustomId(IComponentContext context)
     {
-        var customId = context.Data.CustomId!;
-        if (!customId.Contains(config.Value.CustomIdDataSeparator))
-        {
-            return customId;
-        }
-
-        Logger.LogDebug("Interaction: {Id} : Parsing custom id arguments", context.InteractionId);
-        var customIdData = customId.Split(config.Value.CustomIdDataSeparator);
-        context.Args.AddRange(customIdData.Skip(1));
-
-        return customIdData[0];
+        return CustomIdParser.Parse(context.Data.CustomId!, config.Value.CustomIdDataSeparator, context.Args);
     }
 }
