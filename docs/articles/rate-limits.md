@@ -35,7 +35,8 @@ An interaction fails when:
 
 - the method returns an unsuccessful `Result`,
 - the method throws an exception, or
-- another requirement that runs after the rate limit is not met, for example a second rate limit or a permission check.
+- another requirement that runs after the rate limit is not met or throws an exception, for example a second rate
+  limit or a permission check.
 
 A refund does not change when the rate limit resets, and the remaining uses never go above the max.
 The check and the refund are not atomic, so with many requests at the same time the count can be off by a few uses.

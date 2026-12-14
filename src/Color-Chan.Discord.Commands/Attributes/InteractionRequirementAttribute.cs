@@ -29,8 +29,8 @@ public abstract class InteractionRequirementAttribute : Attribute
     /// </summary>
     /// <remarks>
     ///     The interaction request failed when the interaction method returned an unsuccessful result, threw an
-    ///     exception, or when a requirement that runs after this one was not met. Override this method to undo side
-    ///     effects of <see cref="CheckRequirementAsync" />. The default implementation does nothing.
+    ///     exception, or when a requirement that runs after this one was not met or threw an exception. Override this
+    ///     method to undo side effects of <see cref="CheckRequirementAsync" />. The default implementation does nothing.
     /// </remarks>
     /// <param name="context">The <see cref="IInteractionContext" /> of the interaction request.</param>
     /// <param name="services">

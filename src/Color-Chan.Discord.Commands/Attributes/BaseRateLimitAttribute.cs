@@ -38,7 +38,7 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     ///     </para>
     ///     <para>
     ///         An interaction request fails when the interaction method returns an unsuccessful result, throws an
-    ///         exception, or when another requirement that runs after this one is not met.
+    ///         exception, or when another requirement that runs after this one is not met or throws an exception.
     ///     </para>
     /// </remarks>
     public bool RefundOnFailure { get; set; }

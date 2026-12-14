@@ -63,6 +63,27 @@ public class InteractionRequirementServiceTests
         failingMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Never);
     }
 
+    [Test]
+    public async Task ExecuteRequirementsAsync_should_notify_passed_requirements_when_a_later_one_throws()
+    {
+        // Arrange
+        var requirementService = new InteractionRequirementService(new Mock<ILogger<InteractionRequirementService>>().Object);
+        var context = new Mock<IInteractionContext>().Object;
+        var serviceProvider = new Mock<IServiceProvider>().Object;
+        var passingMock = CreateRequirementMock(Result.FromSuccess());
+        var throwingMock = CreateRequirementMock(Result.FromSuccess());
+        throwingMock.Setup(x => x.CheckRequirementAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()))
+            .ThrowsAsync(new InvalidOperationException("requirement crashed"));
+
+        // Act
+        var exception = await Should.ThrowAsync<InvalidOperationException>(() => requirementService.ExecuteRequirementsAsync([passingMock.Object, throwingMock.Object], context, serviceProvider));
+
+        // Assert
+        exception.Message.ShouldBe("requirement crashed");
+        passingMock.Verify(x => x.OnInteractionFailedAsync(context, serviceProvider), Times.Once);
+        throwingMock.Verify(x => x.OnInteractionFailedAsync(It.IsAny<IInteractionContext>(), It.IsAny<IServiceProvider>()), Times.Never);
+    }
+
     private static Mock<InteractionRequirementAttribute> CreateRequirementMock(Result checkResult)
     {
         var requirementMock = new Mock<InteractionRequirementAttribute>();
