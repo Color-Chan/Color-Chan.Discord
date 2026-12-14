@@ -1,9 +1,9 @@
 using System;
 using Color_Chan.Discord.Caching.Configurations;
 using Color_Chan.Discord.Caching.Services.Implementations;
-using FluentAssertions;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Caching.Tests.Services.Implementations;
 
@@ -32,8 +32,8 @@ public class TypeCacheConfigurationServiceTests
         var result = typeCache.GetCacheConfig<string>();
 
         // Assert
-        result.SlidingExpiration.TotalSeconds.Should().Be(slidingSeconds);
-        result.AbsoluteExpiration.TotalSeconds.Should().Be(absoluteSeconds);
+        result.SlidingExpiration.TotalSeconds.ShouldBe(slidingSeconds);
+        result.AbsoluteExpiration.TotalSeconds.ShouldBe(absoluteSeconds);
     }
 
     [Test]

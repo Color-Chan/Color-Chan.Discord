@@ -10,10 +10,10 @@ using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Attributes;
 
@@ -50,7 +50,7 @@ public class UserRateLimitAttributeTests
         var result = await rateLimitAttribute.CheckRequirementAsync(context, serviceProvider);
 
         // Assert
-        result.IsSuccessful.Should().Be(!shouldBeRateLimited);
+        result.IsSuccessful.ShouldBe(!shouldBeRateLimited);
     }
 
     protected static IEnumerable<Tuple<RateLimitInfo, bool>> GetRateLimitUsers()
@@ -94,6 +94,6 @@ public class UserRateLimitAttributeTests
         var result = await rateLimitAttribute.CheckRequirementAsync(context, serviceProvider);
 
         // Assert
-        result.IsSuccessful.Should().BeTrue();
+        result.IsSuccessful.ShouldBeTrue();
     }
 }

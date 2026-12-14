@@ -4,8 +4,8 @@ using Color_Chan.Discord.Commands.Services.Implementations;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations;
 
@@ -19,8 +19,8 @@ public class SlashCommandPathResolverTests
 
         var path = SlashCommandPathResolver.Resolve(data);
 
-        path.Names.Should().Equal("ping");
-        path.Options.Should().BeNull();
+        path.Names.ShouldBe(new[] { "ping" });
+        path.Options.ShouldBeNull();
     }
 
     [Test]
@@ -40,8 +40,8 @@ public class SlashCommandPathResolverTests
 
         var path = SlashCommandPathResolver.Resolve(data);
 
-        path.Names.Should().Equal("echo");
-        path.Options!.Select(x => x.Name).Should().Equal("text", "times");
+        path.Names.ShouldBe(new[] { "echo" });
+        path.Options!.Select(x => x.Name).ShouldBe(new[] { "text", "times" });
     }
 
     [Test]
@@ -68,8 +68,8 @@ public class SlashCommandPathResolverTests
 
         var path = SlashCommandPathResolver.Resolve(data);
 
-        path.Names.Should().Equal("role", "add");
-        path.Options!.Select(x => x.Name).Should().Equal("name");
+        path.Names.ShouldBe(new[] { "role", "add" });
+        path.Options!.Select(x => x.Name).ShouldBe(new[] { "name" });
     }
 
     [Test]
@@ -104,7 +104,7 @@ public class SlashCommandPathResolverTests
 
         var path = SlashCommandPathResolver.Resolve(data);
 
-        path.Names.Should().Equal("settings", "colour", "set");
-        path.Options!.Select(x => x.Name).Should().Equal("value");
+        path.Names.ShouldBe(new[] { "settings", "colour", "set" });
+        path.Options!.Select(x => x.Name).ShouldBe(new[] { "value" });
     }
 }

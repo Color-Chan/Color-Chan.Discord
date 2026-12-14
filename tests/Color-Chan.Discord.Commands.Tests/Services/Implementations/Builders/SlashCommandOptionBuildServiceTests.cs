@@ -2,10 +2,10 @@
 using Color_Chan.Discord.Commands.Services.Implementations.Builders;
 using Color_Chan.Discord.Commands.Tests.Valid;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations.Builders;
 
@@ -23,16 +23,16 @@ public class SlashCommandOptionBuildServiceTests
         var commandOptions = buildService.GetCommandOptions(typeof(ValidMockCommandModule1).GetMethods().First()).ToList();
 
         // Assert
-        commandOptions.Count.Should().Be(2);
+        commandOptions.Count.ShouldBe(2);
         var first = commandOptions.First();
-        first.Type.Should().Be(DiscordApplicationCommandOptionType.String);
-        first.Name.Should().Be("RoleName");
-        first.Description.Should().Be("A RoleName.");
+        first.Type.ShouldBe(DiscordApplicationCommandOptionType.String);
+        first.Name.ShouldBe("RoleName");
+        first.Description.ShouldBe("A RoleName.");
         var last = commandOptions.Last();
-        last.Type.Should().Be(DiscordApplicationCommandOptionType.Integer);
-        last.Name.Should().Be("Number");
-        last.IsRequired.Should().BeFalse();
-        last.Description.Should().Be("A random number.");
+        last.Type.ShouldBe(DiscordApplicationCommandOptionType.Integer);
+        last.Name.ShouldBe("Number");
+        last.IsRequired.ShouldBe(false);
+        last.Description.ShouldBe("A random number.");
     }
 
     [Test]
@@ -46,14 +46,14 @@ public class SlashCommandOptionBuildServiceTests
         var commandOptions = buildService.GetCommandOptions(typeof(ValidMockCommandModule1).GetMethods()[1]).ToList();
 
         // Assert
-        commandOptions.Count.Should().Be(2);
+        commandOptions.Count.ShouldBe(2);
         var first = commandOptions.First();
 
         var index = 1;
         foreach (var choice in first.Choices!)
         {
-            choice.Key.Should().Be($"RoleName {index}");
-            choice.Value.Should().Be($"RoleName{index}");
+            choice.Key.ShouldBe($"RoleName {index}");
+            choice.Value.ShouldBe($"RoleName{index}");
             index++;
         }
 
@@ -61,8 +61,8 @@ public class SlashCommandOptionBuildServiceTests
         index = 1;
         foreach (var choice in last.Choices!)
         {
-            choice.Key.Should().Be($"Value name {index}");
-            choice.Value.Should().Be($"{index}");
+            choice.Key.ShouldBe($"Value name {index}");
+            choice.Value.ShouldBe($"{index}");
             index++;
         }
     }

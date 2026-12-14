@@ -3,8 +3,8 @@ using Color_Chan.Discord.Commands.Extensions;
 using Color_Chan.Discord.Commands.Models;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.API.DataModels.Message;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Extensions;
 
@@ -19,8 +19,8 @@ public class InteractionDeferSettingsExtensionsTests
         var response = new InteractionDeferSettings(mode).ToDeferResponse();
 
         // Assert
-        response!.Type.Should().Be(expected);
-        response.Data.Should().BeNull();
+        response!.Type.ShouldBe(expected);
+        response.Data.ShouldBeNull();
     }
 
     [Test]
@@ -30,8 +30,8 @@ public class InteractionDeferSettingsExtensionsTests
         var response = new InteractionDeferSettings(InteractionDeferMode.ChannelMessage, true).ToDeferResponse();
 
         // Assert
-        response!.Type.Should().Be(DiscordInteractionCallbackType.DeferredChannelMessageWithSource);
-        response.Data!.Flags.Should().Be(DiscordMessageFlags.Ephemeral);
+        response!.Type.ShouldBe(DiscordInteractionCallbackType.DeferredChannelMessageWithSource);
+        response.Data!.Flags.ShouldBe(DiscordMessageFlags.Ephemeral);
     }
 
     [Test]
@@ -41,7 +41,7 @@ public class InteractionDeferSettingsExtensionsTests
         var response = default(InteractionDeferSettings).ToDeferResponse();
 
         // Assert
-        response.Should().BeNull();
+        response.ShouldBeNull();
     }
 
     [Test]
@@ -54,6 +54,6 @@ public class InteractionDeferSettingsExtensionsTests
         var act = () => settings.ToDeferResponse();
 
         // Assert
-        act.Should().Throw<ArgumentOutOfRangeException>();
+        Should.Throw<ArgumentOutOfRangeException>(act);
     }
 }

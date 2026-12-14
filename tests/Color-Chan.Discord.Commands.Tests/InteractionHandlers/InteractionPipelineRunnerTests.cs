@@ -5,8 +5,8 @@ using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.Models.Interaction;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.InteractionHandlers;
 
@@ -28,8 +28,8 @@ public class InteractionPipelineRunnerTests
             }
         );
 
-        handlerCalled.Should().BeTrue();
-        result.IsSuccessful.Should().BeTrue();
+        handlerCalled.ShouldBeTrue();
+        result.IsSuccessful.ShouldBeTrue();
     }
 
     [Test]
@@ -47,7 +47,7 @@ public class InteractionPipelineRunnerTests
             }
         );
 
-        log.Should().Equal("second:before", "first:before", "handler", "first:after", "second:after");
+        log.ShouldBe(new[] { "second:before", "first:before", "handler", "first:after", "second:after" });
     }
 
     private class LoggingPipeline(string name, List<string> log) : IInteractionPipeline

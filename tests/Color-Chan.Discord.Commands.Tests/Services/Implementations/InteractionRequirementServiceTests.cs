@@ -6,10 +6,10 @@ using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Services.Implementations;
 using Color_Chan.Discord.Commands.Tests.Valid;
 using Color_Chan.Discord.Commands.Tests.Valid.Requirements;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations;
 
@@ -39,6 +39,6 @@ public class InteractionRequirementServiceTests
         var result = await requirementService.ExecuteRequirementsAsync(commandInfo.Requirements, contextMock.Object, serviceProviderMock.Object).ConfigureAwait(false);
 
         // Assert
-        result.IsSuccessful.Should().Be(!shouldHaveError);
+        result.IsSuccessful.ShouldBe(!shouldHaveError);
     }
 }

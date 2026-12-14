@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Extensions;
 using Color_Chan.Discord.Parsers;
-using FluentAssertions;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Tests.Parsers;
 
@@ -26,7 +26,7 @@ public class DiscordInteractionParserTests
         var result = await parser.ParseInteractionAsync(filestream);
 
         // Assert
-        result.Should().NotBeNull();
+        result.ShouldNotBeNull();
     }
 
     [Test]
@@ -41,9 +41,9 @@ public class DiscordInteractionParserTests
         var result = await parser.ParseInteractionAsync(filestream);
 
         // Assert
-        result.Data.Should().NotBeNull();
-        result.Data!.CustomId.Should().Be("favourite_colours");
-        result.Data.Values.Should().BeEquivalentTo("red", "blue");
+        result.Data.ShouldNotBeNull();
+        result.Data!.CustomId.ShouldBe("favourite_colours");
+        result.Data.Values.ShouldBe(new[] { "red", "blue" }, ignoreOrder: true);
     }
 
     [Test]
@@ -62,6 +62,6 @@ public class DiscordInteractionParserTests
         var utf8 = parser.SerializeInteractionToUtf8(response);
 
         // Assert
-        utf8.Should().Equal(Encoding.UTF8.GetBytes(parser.SerializeInteraction(response)));
+        utf8.ShouldBe(Encoding.UTF8.GetBytes(parser.SerializeInteraction(response)));
     }
 }

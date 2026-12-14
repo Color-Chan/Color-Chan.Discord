@@ -5,10 +5,10 @@ using Color_Chan.Discord.Commands.Services.Implementations.Builders;
 using Color_Chan.Discord.Commands.Tests.Invalid;
 using Color_Chan.Discord.Commands.Tests.Valid;
 using Color_Chan.Discord.Commands.Tests.Valid2;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations.Builders;
 
@@ -33,7 +33,7 @@ public class SlashCommandBuildServiceTests
         var types = buildService.GetSlashCommandModules(ValidAssembly1);
 
         // Assert
-        types.Count().Should().Be(8);
+        types.Count().ShouldBe(8);
     }
 
     [Test]
@@ -50,7 +50,7 @@ public class SlashCommandBuildServiceTests
         var commands = buildService.BuildSlashCommandInfos(ValidAssembly1, ValidAssembly2);
 
         // Assert
-        commands.Count.Should().Be(21);
+        commands.Count.ShouldBe(21);
     }
 
     [Test]
@@ -67,7 +67,7 @@ public class SlashCommandBuildServiceTests
         var commands = buildService.BuildSlashCommandInfos(ValidAssembly1);
 
         // Assert
-        commands.Count.Should().Be(20);
+        commands.Count.ShouldBe(20);
     }
 
     [Test]
@@ -84,9 +84,9 @@ public class SlashCommandBuildServiceTests
         var types = buildService.GetSlashCommandModules(InValidAssembly).ToList();
 
         // Assert
-        types.Count.Should().Be(1);
+        types.Count.ShouldBe(1);
         var inValidModuleType = types.Any(x => x != typeof(InValidMockCommandModule2));
-        inValidModuleType.Should().BeTrue();
+        inValidModuleType.ShouldBeTrue();
     }
 
     [Test]
@@ -103,6 +103,6 @@ public class SlashCommandBuildServiceTests
         var commands = buildService.BuildSlashCommandInfos(InValidAssembly);
 
         // Assert
-        commands.Count.Should().Be(0);
+        commands.Count.ShouldBe(0);
     }
 }

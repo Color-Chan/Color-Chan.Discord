@@ -1,6 +1,6 @@
 using Color_Chan.Discord.Rest.Extensions;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Rest.Tests.Extensions;
 
@@ -18,7 +18,7 @@ public class StringExtensionsTests
         var result = endpoint.GetMayorParameter();
 
         // Assert
-        result.Should().Be(mayorParam);
+        result.ShouldBe(mayorParam);
     }
 
     [TestCase("stickers/123456")]
@@ -32,6 +32,6 @@ public class StringExtensionsTests
         var result = endpoint.GetMayorParameter();
 
         // Assert
-        result.Should().BeNull();
+        result.ShouldBeNull();
     }
 }

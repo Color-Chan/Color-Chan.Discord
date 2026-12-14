@@ -3,10 +3,10 @@ using Color_Chan.Discord.Caching.Configurations;
 using Color_Chan.Discord.Caching.Extensions;
 using Color_Chan.Discord.Caching.Services;
 using Color_Chan.Discord.Caching.Services.Implementations;
-using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Caching.Tests.Extensions;
 
@@ -40,10 +40,10 @@ public class ServiceCollectionExtensionsTests
         var cacheConfig = _serviceProviderDefault.GetService<IOptions<CacheConfiguration>>();
 
         // Assert
-        cacheConfig.Should().NotBeNull();
-        cacheConfig.Value.Should().NotBeNull();
-        cacheConfig.Value.AbsoluteExpiration.Should().Be(TimeSpan.FromSeconds(30));
-        cacheConfig.Value.SlidingExpiration.Should().Be(TimeSpan.FromSeconds(15));
+        cacheConfig.ShouldNotBeNull();
+        cacheConfig.Value.ShouldNotBeNull();
+        cacheConfig.Value.AbsoluteExpiration.ShouldBe(TimeSpan.FromSeconds(30));
+        cacheConfig.Value.SlidingExpiration.ShouldBe(TimeSpan.FromSeconds(15));
     }
 
     [Test]
@@ -56,8 +56,8 @@ public class ServiceCollectionExtensionsTests
         var application = _serviceProviderDefault.GetService<ICacheService>();
 
         // Assert
-        application.Should().NotBeNull();
-        application.GetType().Should().Be<LocalCacheService>();
+        application.ShouldNotBeNull();
+        application.GetType().ShouldBe(typeof(LocalCacheService));
     }
 
     [Test]
@@ -70,8 +70,8 @@ public class ServiceCollectionExtensionsTests
         var application = _serviceProviderDistributed.GetService<ICacheService>();
 
         // Assert
-        application.Should().NotBeNull();
-        application.GetType().Should().Be<DistributedCacheService>();
+        application.ShouldNotBeNull();
+        application.GetType().ShouldBe(typeof(DistributedCacheService));
     }
 
     [Test]
@@ -84,6 +84,6 @@ public class ServiceCollectionExtensionsTests
         var typeCache = _serviceProviderDefault.GetService<ITypeCacheConfigurationService>();
 
         // Assert
-        typeCache.Should().NotBeNull();
+        typeCache.ShouldNotBeNull();
     }
 }

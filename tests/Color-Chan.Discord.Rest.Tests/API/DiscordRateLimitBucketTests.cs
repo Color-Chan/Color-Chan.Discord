@@ -2,8 +2,8 @@
 using System.Globalization;
 using System.Net.Http;
 using Color_Chan.Discord.Rest.Models;
-using FluentAssertions;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Rest.Tests.API;
 
@@ -30,12 +30,12 @@ public class DiscordRateLimitBucketTests
         DiscordRateLimitBucket.TryParse(headers, out var bucket);
 
         // Assert
-        bucket.Should().NotBeNull();
-        bucket.Limit.Should().Be(int.Parse(limit));
-        bucket.Remaining.Should().Be(int.Parse(remaining));
-        bucket.ResetsAt.Should().Be(DateTimeOffset.UnixEpoch + TimeSpan.FromSeconds(double.Parse(resetAt, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture)));
-        bucket.ResetsAfter.Should().Be(TimeSpan.FromMilliseconds(double.Parse(resetAfter, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture) * 1000));
-        bucket.Id.Should().Be(id);
+        bucket.ShouldNotBeNull();
+        bucket.Limit.ShouldBe(int.Parse(limit));
+        bucket.Remaining.ShouldBe(int.Parse(remaining));
+        bucket.ResetsAt.ShouldBe(DateTimeOffset.UnixEpoch + TimeSpan.FromSeconds(double.Parse(resetAt, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture)));
+        bucket.ResetsAfter.ShouldBe(TimeSpan.FromMilliseconds(double.Parse(resetAfter, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture) * 1000));
+        bucket.Id.ShouldBe(id);
     }
 
     [Test]
@@ -49,7 +49,7 @@ public class DiscordRateLimitBucketTests
         DiscordRateLimitBucket.TryParse(headers, out var bucket);
 
         // Assert
-        bucket.Should().BeNull();
+        bucket.ShouldBeNull();
     }
 
     [TestCase("34")]
@@ -69,22 +69,22 @@ public class DiscordRateLimitBucketTests
         DiscordRateLimitBucket.TryParse(headers, out var bucket);
 
         // Assert
-        bucket.Should().NotBeNull();
-        bucket.Limit.Should().Be(0);
-        bucket.Remaining.Should().Be(0);
-        bucket.ResetsAfter.Should().Be(TimeSpan.FromMilliseconds(double.Parse(resetAtString, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture) * 1000));
-        bucket.Id.Should().Be(DiscordRateLimitBucket.GlobalBucketId);
+        bucket.ShouldNotBeNull();
+        bucket.Limit.ShouldBe(0);
+        bucket.Remaining.ShouldBe(0);
+        bucket.ResetsAfter.ShouldBe(TimeSpan.FromMilliseconds(double.Parse(resetAtString, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture) * 1000));
+        bucket.Id.ShouldBe(DiscordRateLimitBucket.GlobalBucketId);
 
         var resetAt = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(int.Parse(resetAtString));
-        bucket.ResetsAt.Year.Should().Be(resetAt.Year);
-        bucket.ResetsAt.Month.Should().Be(resetAt.Month);
-        bucket.ResetsAt.Day.Should().Be(resetAt.Day);
-        bucket.ResetsAt.Hour.Should().Be(resetAt.Hour);
-        bucket.ResetsAt.Minute.Should().Be(resetAt.Minute);
+        bucket.ResetsAt.Year.ShouldBe(resetAt.Year);
+        bucket.ResetsAt.Month.ShouldBe(resetAt.Month);
+        bucket.ResetsAt.Day.ShouldBe(resetAt.Day);
+        bucket.ResetsAt.Hour.ShouldBe(resetAt.Hour);
+        bucket.ResetsAt.Minute.ShouldBe(resetAt.Minute);
 
         // prevent unit test from failing when the test ran slow.
         // This is still accurate enough because it's using epoch time.
-        bucket.ResetsAt.Second.Should().BeGreaterOrEqualTo(resetAt.Second - 3);
-        bucket.ResetsAt.Second.Should().BeLessOrEqualTo(resetAt.Second + 3);
+        bucket.ResetsAt.Second.ShouldBeGreaterThanOrEqualTo(resetAt.Second - 3);
+        bucket.ResetsAt.Second.ShouldBeLessThanOrEqualTo(resetAt.Second + 3);
     }
 }

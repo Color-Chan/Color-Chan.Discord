@@ -1,10 +1,10 @@
 ﻿using System.Linq;
 using Color_Chan.Discord.Commands.Services.Implementations.Builders;
 using Color_Chan.Discord.Commands.Tests.Valid;
-using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
+using Shouldly;
 
 namespace Color_Chan.Discord.Commands.Tests.Services.Implementations.Builders;
 
@@ -22,7 +22,7 @@ public class SlashCommandGuildBuildServiceTests
         var guildAttributes = buildService.GetCommandGuilds(typeof(ValidMockCommandModule1).GetMethods().First());
 
         // Assert
-        guildAttributes.Count().Should().Be(2);
+        guildAttributes.Count().ShouldBe(2);
     }
 
     [Test]
@@ -36,8 +36,8 @@ public class SlashCommandGuildBuildServiceTests
         var guildAttributes = buildService.GetCommandGuilds(typeof(ValidMockCommandModule1).GetMethods().First()).ToList();
 
         // Assert
-        guildAttributes.Count.Should().Be(2);
-        guildAttributes.First().GuildId.Should().Be(ulong.MinValue);
-        guildAttributes.Last().GuildId.Should().Be(ulong.MaxValue);
+        guildAttributes.Count.ShouldBe(2);
+        guildAttributes.First().GuildId.ShouldBe(ulong.MinValue);
+        guildAttributes.Last().GuildId.ShouldBe(ulong.MaxValue);
     }
 }
