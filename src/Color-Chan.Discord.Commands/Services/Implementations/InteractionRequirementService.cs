@@ -32,13 +32,37 @@ public class InteractionRequirementService : IInteractionRequirementService
 
         _logger.LogDebug("Interaction {Id} : Executing interaction requirements", context.InteractionId);
 
+        var passedRequirements = new List<InteractionRequirementAttribute>();
         foreach (var requirement in requirements)
         {
             var result = await requirement.CheckRequirementAsync(context, serviceProvider).ConfigureAwait(false);
 
-            if (result.IsSuccessful) continue;
+            if (result.IsSuccessful)
+            {
+                passedRequirements.Add(requirement);
+                continue;
+            }
 
             _logger.LogDebug("Interaction {Id} : Failed to pass requirement {RequirementName}", context.InteractionId, requirement.GetType().Name);
+
+            // Let the requirements that already passed undo their side effects, for example a used rate limit.
+            foreach (var passedRequirement in passedRequirements)
+            {
+                try
+                {
+                    await passedRequirement.OnInteractionFailedAsync(context, serviceProvider).ConfigureAwait(false);
+                }
+                catch (Exception e)
+                {
+                    _logger.LogError(
+                        e,
+                        "Interaction {Id} : Exception thrown while handling the failure in requirement {RequirementName}",
+                        context.InteractionId,
+                        passedRequirement.GetType().Name
+                    );
+                }
+            }
+
             return Result.FromError(result.ErrorResult!);
         }
 

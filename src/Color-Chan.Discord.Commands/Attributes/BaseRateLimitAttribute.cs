@@ -31,6 +31,21 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     }
 
     /// <summary>
+    ///     Whether a use of the rate limit is given back when the interaction request fails.
+    /// </summary>
+    /// <remarks>
+    ///     <para>
+    ///         Defaults to <see langword="false" />: failed interaction requests count toward the rate limit, which
+    ///         keeps long-running or expensive interactions limited even when they fail.
+    ///     </para>
+    ///     <para>
+    ///         An interaction request fails when the interaction method returns an unsuccessful result, throws an
+    ///         exception, or when another requirement that runs after this one is not met.
+    ///     </para>
+    /// </remarks>
+    public bool RefundOnFailure { get; set; }
+
+    /// <summary>
     ///     Check whether or not a rate limit has been hit.
     /// </summary>
     /// <param name="context">The <see cref="IInteractionContext" /> of the current request.</param>
@@ -44,18 +59,24 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     {
         var cacheService = services.GetRequiredService<ICacheService>();
 
-        var key = $"{_uniqueRateLimitTime}{context.Data.Id.ToString()}{context.MethodName}{uniqueId.ToString()}";
+        var key = GetCacheKey(context, uniqueId);
         var rateLimitResult = await cacheService.GetValueAsync<RateLimitInfo>(key).ConfigureAwait(false);
 
         if (!rateLimitResult.IsSuccessful)
         {
             var absoluteExpiration = DateTimeOffset.UtcNow.AddSeconds(_resetAfterSeconds);
 
-            await cacheService.CacheValueAsync(key, new RateLimitInfo
-            {
-                Expiration = absoluteExpiration,
-                Remaining = _max - 1
-            }, null, absoluteExpiration).ConfigureAwait(false);
+            await cacheService.CacheValueAsync(
+                    key,
+                    new RateLimitInfo
+                    {
+                        Expiration = absoluteExpiration,
+                        Remaining = _max - 1
+                    },
+                    null,
+                    absoluteExpiration
+                )
+                .ConfigureAwait(false);
             return Result.FromSuccess();
         }
 
@@ -74,5 +95,45 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
         }
 
         return Result.FromError(new BaseRateLimitErrorResult($"User {context.User.Id.ToString()} has hit an interaction rate limit!", _max, rateLimit.Expiration));
+    }
+
+    /// <summary>
+    ///     Gives back a use of the rate limit when <see cref="RefundOnFailure" /> is enabled.
+    /// </summary>
+    /// <remarks>
+    ///     The expiration of the rate limit is not changed, and the remaining uses never go above the max.
+    /// </remarks>
+    /// <param name="context">The <see cref="IInteractionContext" /> of the current request.</param>
+    /// <param name="services">The service.</param>
+    /// <param name="uniqueId">The same unique ID that was given to <see cref="CheckRateLimitAsync" />.</param>
+    /// <returns>
+    ///     A <see cref="Task" /> that completes when the use has been given back.
+    /// </returns>
+    protected async Task RefundRateLimitAsync(IInteractionContext context, IServiceProvider services, ulong uniqueId)
+    {
+        if (!RefundOnFailure)
+        {
+            return;
+        }
+
+        var cacheService = services.GetRequiredService<ICacheService>();
+
+        var key = GetCacheKey(context, uniqueId);
+        var rateLimitResult = await cacheService.GetValueAsync<RateLimitInfo>(key).ConfigureAwait(false);
+        if (!rateLimitResult.IsSuccessful || rateLimitResult.Entity is null)
+        {
+            // The rate limit has already expired.
+            return;
+        }
+
+        var rateLimit = rateLimitResult.Entity;
+        rateLimit.Remaining = Math.Min(rateLimit.Remaining + 1, _max);
+
+        await cacheService.CacheValueAsync(key, rateLimit, null, rateLimit.Expiration).ConfigureAwait(false);
+    }
+
+    private string GetCacheKey(IInteractionContext context, ulong uniqueId)
+    {
+        return $"{_uniqueRateLimitTime}{context.Data.Id.ToString()}{context.MethodName}{uniqueId.ToString()}";
     }
 }
