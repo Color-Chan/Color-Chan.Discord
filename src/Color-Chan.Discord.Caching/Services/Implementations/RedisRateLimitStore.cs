@@ -64,7 +64,7 @@ public sealed class RedisRateLimitStore : IRateLimitStore, IAsyncDisposable
     }
 
     /// <inheritdoc />
-    public async Task<RateLimitUse> TryUseAsync(string key, string useId, int max, TimeSpan window, CancellationToken cancellationToken = default)
+    public async Task<RateLimitResult> TryUseAsync(string key, string useId, int max, TimeSpan window, CancellationToken cancellationToken = default)
     {
         var database = await GetDatabaseAsync(cancellationToken).ConfigureAwait(false);
         var result = await database.ScriptEvaluateAsync(
@@ -77,7 +77,7 @@ public sealed class RedisRateLimitStore : IRateLimitStore, IAsyncDisposable
 
         var values = (RedisResult[])result!;
         var timeToLive = Math.Max((long)values[2], 0);
-        return new RateLimitUse((long)values[0] == 1, (int)values[1], DateTimeOffset.UtcNow.AddMilliseconds(timeToLive));
+        return new RateLimitResult((long)values[0] == 1, (int)values[1], DateTimeOffset.UtcNow.AddMilliseconds(timeToLive));
     }
 
     /// <inheritdoc />

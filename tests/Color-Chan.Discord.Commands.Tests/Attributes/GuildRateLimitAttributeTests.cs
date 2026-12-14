@@ -25,7 +25,7 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(20, 60);
-        var storeMock = CreateStoreMock(new RateLimitUse(false, 0, DateTimeOffset.UtcNow.AddSeconds(60)));
+        var storeMock = CreateStoreMock(new RateLimitResult(false, 0, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
         var result = await rateLimitAttribute.CheckRequirementAsync(CreateContext(null), CreateServiceProvider(storeMock));
@@ -40,7 +40,7 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60);
-        var storeMock = CreateStoreMock(new RateLimitUse(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
+        var storeMock = CreateStoreMock(new RateLimitResult(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
         var result = await rateLimitAttribute.CheckRequirementAsync(CreateContext(321), CreateServiceProvider(storeMock));
@@ -55,7 +55,7 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60);
-        var storeMock = CreateStoreMock(new RateLimitUse(false, 0, DateTimeOffset.UtcNow.AddSeconds(20)));
+        var storeMock = CreateStoreMock(new RateLimitResult(false, 0, DateTimeOffset.UtcNow.AddSeconds(20)));
 
         // Act
         var result = await rateLimitAttribute.CheckRequirementAsync(CreateContext(321), CreateServiceProvider(storeMock));
@@ -70,7 +70,7 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60) { RefundOnFailure = true };
-        var storeMock = CreateStoreMock(new RateLimitUse(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
+        var storeMock = CreateStoreMock(new RateLimitResult(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
         await rateLimitAttribute.OnInteractionFailedAsync(CreateContext(321), CreateServiceProvider(storeMock));
@@ -84,7 +84,7 @@ public class GuildRateLimitAttributeTests
     {
         // Arrange
         var rateLimitAttribute = new GuildRateLimitAttribute(2, 60) { RefundOnFailure = true };
-        var storeMock = CreateStoreMock(new RateLimitUse(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
+        var storeMock = CreateStoreMock(new RateLimitResult(true, 1, DateTimeOffset.UtcNow.AddSeconds(60)));
 
         // Act
         await rateLimitAttribute.OnInteractionFailedAsync(CreateContext(null), CreateServiceProvider(storeMock));
@@ -115,11 +115,11 @@ public class GuildRateLimitAttributeTests
         };
     }
 
-    private static Mock<IRateLimitStore> CreateStoreMock(RateLimitUse rateLimitUse)
+    private static Mock<IRateLimitStore> CreateStoreMock(RateLimitResult rateLimitResult)
     {
         var storeMock = new Mock<IRateLimitStore>();
         storeMock.Setup(store => store.TryUseAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<TimeSpan>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(rateLimitUse);
+            .ReturnsAsync(rateLimitResult);
         storeMock.Setup(store => store.RefundAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
         return storeMock;

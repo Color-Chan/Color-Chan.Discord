@@ -25,9 +25,9 @@ public interface IRateLimitStore
     /// <param name="window">How long a window lasts.</param>
     /// <param name="cancellationToken">The <see cref="CancellationToken" /> to cancel the operation.</param>
     /// <returns>
-    ///     A <see cref="RateLimitUse" /> that says whether the use was allowed.
+    ///     A <see cref="RateLimitResult" /> that says whether the use was allowed.
     /// </returns>
-    Task<RateLimitUse> TryUseAsync(string key, string useId, int max, TimeSpan window, CancellationToken cancellationToken = default);
+    Task<RateLimitResult> TryUseAsync(string key, string useId, int max, TimeSpan window, CancellationToken cancellationToken = default);
 
     /// <summary>
     ///     Gives back a use that was made with <see cref="TryUseAsync" />.

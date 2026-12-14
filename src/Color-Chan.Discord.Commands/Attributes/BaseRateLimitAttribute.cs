@@ -57,7 +57,7 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
     {
         var rateLimitStore = services.GetRequiredService<IRateLimitStore>();
 
-        var rateLimitUse = await rateLimitStore.TryUseAsync(
+        var rateLimitResult = await rateLimitStore.TryUseAsync(
                 GetCacheKey(context, uniqueId),
                 context.InteractionId.ToString(),
                 _max,
@@ -66,12 +66,12 @@ public abstract class BaseRateLimitAttribute : InteractionRequirementAttribute
             )
             .ConfigureAwait(false);
 
-        if (rateLimitUse.IsAllowed)
+        if (rateLimitResult.IsAllowed)
         {
             return Result.FromSuccess();
         }
 
-        return Result.FromError(new BaseRateLimitErrorResult($"User {context.User.Id.ToString()} has hit an interaction rate limit!", _max, rateLimitUse.Expiration));
+        return Result.FromError(new BaseRateLimitErrorResult($"User {context.User.Id.ToString()} has hit an interaction rate limit!", _max, rateLimitResult.Expiration));
     }
 
     /// <summary>

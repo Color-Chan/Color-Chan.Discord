@@ -28,7 +28,7 @@ public class LocalRateLimitStore : IRateLimitStore
     }
 
     /// <inheritdoc />
-    public Task<RateLimitUse> TryUseAsync(string key, string useId, int max, TimeSpan window, CancellationToken cancellationToken = default)
+    public Task<RateLimitResult> TryUseAsync(string key, string useId, int max, TimeSpan window, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var now = _timeProvider.GetUtcNow();
@@ -44,12 +44,12 @@ public class LocalRateLimitStore : IRateLimitStore
 
             if (rateLimitWindow.Used >= max)
             {
-                return Task.FromResult(new RateLimitUse(false, 0, rateLimitWindow.Expiration));
+                return Task.FromResult(new RateLimitResult(false, 0, rateLimitWindow.Expiration));
             }
 
             rateLimitWindow.Used++;
             rateLimitWindow.UseIds.Add(useId);
-            return Task.FromResult(new RateLimitUse(true, max - rateLimitWindow.Used, rateLimitWindow.Expiration));
+            return Task.FromResult(new RateLimitResult(true, max - rateLimitWindow.Used, rateLimitWindow.Expiration));
         }
     }
 
