@@ -22,6 +22,23 @@ public class ComponentAttribute : Attribute
     }
 
     /// <summary>
+    ///     Removed in v6, use <see cref="Defer" /> instead. Kept so old code fails with a migration hint.
+    /// </summary>
+    /// <param name="customId">The custom id of the component that the underlying method will handle.</param>
+    /// <param name="type">The type of the component that will be handled.</param>
+    /// <param name="acknowledge">Removed, use <see cref="Defer" /> instead.</param>
+    /// <param name="editOriginalMessage">Removed, use <see cref="Defer" /> instead.</param>
+    /// <exception cref="NotSupportedException">Always thrown, this constructor can not be used.</exception>
+    [Obsolete(
+        "The acknowledge and editOriginalMessage parameters were removed in v6. Use `Defer = InteractionDeferMode.ChannelMessage` or `Defer = InteractionDeferMode.UpdateMessage` instead. See https://discord-library.colorchan.com/articles/migration/v6.html",
+        true
+    )]
+    public ComponentAttribute(string customId, DiscordComponentType type, bool acknowledge, bool editOriginalMessage = false) : this(customId, type)
+    {
+        throw new NotSupportedException("The acknowledge and editOriginalMessage parameters were removed in v6, use Defer instead.");
+    }
+
+    /// <summary>
     ///     The developer-defined identifier for the component, max 100 characters
     /// </summary>
     public string CustomId { get; }

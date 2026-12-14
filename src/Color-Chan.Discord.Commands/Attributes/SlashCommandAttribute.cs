@@ -94,6 +94,23 @@ public class SlashCommandAttribute : Attribute
     }
 
     /// <summary>
+    ///     Removed in v6, use <see cref="Defer" /> instead. Kept so old code fails with a migration hint.
+    /// </summary>
+    /// <param name="name">The name of the command.</param>
+    /// <param name="description">The description of the command.</param>
+    /// <param name="defaultPermission">Whether the command is enabled by default when the app is added to a guild.</param>
+    /// <param name="acknowledge">Removed, use <see cref="Defer" /> instead.</param>
+    /// <exception cref="NotSupportedException">Always thrown, this constructor can not be used.</exception>
+    [Obsolete(
+        "The acknowledge parameter was removed in v6. Use `Defer = InteractionDeferMode.ChannelMessage` instead. See https://discord-library.colorchan.com/articles/migration/v6.html",
+        true
+    )]
+    public SlashCommandAttribute(string name, string description, bool defaultPermission, bool acknowledge) : this(name, description, defaultPermission)
+    {
+        throw new NotSupportedException("The acknowledge parameter was removed in v6, use Defer instead.");
+    }
+
+    /// <summary>
     ///     The name of the command.
     /// </summary>
     public string Name { get; }
