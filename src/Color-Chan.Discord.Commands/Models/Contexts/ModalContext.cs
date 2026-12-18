@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Drawing;
 using Color_Chan.Discord.Core.Extensions;
 
 namespace Color_Chan.Discord.Commands.Models.Contexts;
@@ -28,5 +29,11 @@ public class ModalContext : InteractionContext, IModalContext
     public string? GetTextInputValue(string customId)
     {
         return Data.Components.FindByCustomId(customId)?.Value?.AsString();
+    }
+
+    /// <inheritdoc />
+    public Color? GetColorPickerValue(string customId)
+    {
+        return Data.Components.FindByCustomId(customId)?.Value?.AsColor();
     }
 }

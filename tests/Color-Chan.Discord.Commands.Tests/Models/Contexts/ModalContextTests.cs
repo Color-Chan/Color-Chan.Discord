@@ -1,3 +1,5 @@
+using System.Drawing;
+using System.Text.Json;
 using Color_Chan.Discord.Commands.Models.Contexts;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
@@ -98,6 +100,56 @@ public class ModalContextTests
 
         // Assert
         value.ShouldBeNull();
+    }
+
+    [Test]
+    public void Should_get_color_picker_value_inside_label()
+    {
+        // Arrange
+        var context = CreateContext(CreateColorPickerLabel("color", "16711680"));
+
+        // Act
+        var color = context.GetColorPickerValue("color");
+
+        // Assert
+        color.ShouldNotBeNull().ToArgb().ShouldBe(Color.Red.ToArgb());
+    }
+
+    [Test]
+    public void Should_return_null_for_empty_optional_color_picker()
+    {
+        // Arrange
+        var context = CreateContext(CreateColorPickerLabel("color", "null"));
+
+        // Act
+        var color = context.GetColorPickerValue("color");
+
+        // Assert
+        color.ShouldBeNull();
+    }
+
+    [Test]
+    public void Should_return_null_when_color_picker_does_not_exist()
+    {
+        // Arrange
+        var context = CreateContext(CreateColorPickerLabel("color", "16711680"));
+
+        // Act
+        var color = context.GetColorPickerValue("unknown");
+
+        // Assert
+        color.ShouldBeNull();
+    }
+
+    private static DiscordComponentData CreateColorPickerLabel(string customId, string valueJson)
+    {
+        var value = JsonSerializer.Deserialize<DiscordComponentValue?>(valueJson);
+
+        return new DiscordComponentData
+        {
+            Type = DiscordComponentType.Label,
+            Component = new DiscordComponentData { Type = DiscordComponentType.ColorPicker, CustomId = customId, Value = value }
+        };
     }
 
     private static ModalContext CreateContext(params DiscordComponentData[] components)

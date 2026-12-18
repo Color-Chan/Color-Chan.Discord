@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Drawing;
 using Color_Chan.Discord.Commands.Models.Info;
 
 namespace Color_Chan.Discord.Commands.Models.Contexts;
@@ -25,4 +26,14 @@ public interface IModalContext : IInteractionContext
     ///     component with the given <paramref name="customId" />.
     /// </returns>
     string? GetTextInputValue(string customId);
+
+    /// <summary>
+    ///     Gets the color the user picked in a color picker of the submitted modal.
+    /// </summary>
+    /// <param name="customId">The custom id of the color picker.</param>
+    /// <returns>
+    ///     The picked color, or null when an optional color picker was left empty or the modal has no component with the
+    ///     given <paramref name="customId" />.
+    /// </returns>
+    Color? GetColorPickerValue(string customId);
 }
