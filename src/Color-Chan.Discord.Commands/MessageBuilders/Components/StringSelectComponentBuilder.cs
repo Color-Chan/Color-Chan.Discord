@@ -210,7 +210,7 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     /// <exception cref="ArgumentException">
     ///     Thrown when the custom ID is not set, when there are no options, when the minimum number of values is larger
     ///     than the maximum, when the maximum is larger than the number of options, when the minimum is 0
-    ///     while the select is not explicitly optional, when more options are selected by default than the maximum
+    ///     while the select is explicitly required, when more options are selected by default than the maximum
     ///     allows, or when option values are not unique.
     /// </exception>
     public IDiscordComponent Build()
