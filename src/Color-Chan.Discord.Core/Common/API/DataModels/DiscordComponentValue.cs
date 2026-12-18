@@ -11,6 +11,8 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 /// <remarks>
 ///     Use <see cref="AsString" />, <see cref="AsBoolean" /> or <see cref="AsInt32" /> to read the value as the type
 ///     of the component. <see cref="Raw" /> gives access to value shapes that have no typed accessor yet.
+///     A default instance holds no value: its <see cref="Raw" /> is <see cref="JsonValueKind.Undefined" />, it is
+///     written as JSON null and <see cref="ToString" /> returns an empty string.
 /// </remarks>
 [JsonConverter(typeof(DiscordComponentValueConverter))]
 public readonly struct DiscordComponentValue
@@ -74,6 +76,11 @@ public readonly struct DiscordComponentValue
     /// <inheritdoc />
     public override string ToString()
     {
-        return Raw.ValueKind == JsonValueKind.String ? Raw.GetString() ?? string.Empty : Raw.GetRawText();
+        return Raw.ValueKind switch
+        {
+            JsonValueKind.Undefined => string.Empty,
+            JsonValueKind.String => Raw.GetString() ?? string.Empty,
+            _ => Raw.GetRawText()
+        };
     }
 }

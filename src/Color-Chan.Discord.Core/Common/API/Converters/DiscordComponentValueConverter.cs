@@ -19,6 +19,13 @@ public class DiscordComponentValueConverter : JsonConverter<DiscordComponentValu
     /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, DiscordComponentValue value, JsonSerializerOptions options)
     {
+        // A default instance has no value, write it as null instead of throwing.
+        if (value.Raw.ValueKind == JsonValueKind.Undefined)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
         value.Raw.WriteTo(writer);
     }
 }

@@ -104,6 +104,32 @@ public class DiscordComponentValueConverterTests
         serialized.ShouldBe("""{"value":"pre-filled"}""");
     }
 
+    [Test]
+    public void Should_write_default_value_as_null()
+    {
+        // Arrange
+        var holder = new ValueHolder { Value = new DiscordComponentValue() };
+
+        // Act
+        var serialized = JsonSerializer.Serialize(holder);
+
+        // Assert
+        serialized.ShouldBe("""{"value":null}""");
+    }
+
+    [Test]
+    public void Should_return_empty_string_for_default_value()
+    {
+        // Arrange
+        var value = default(DiscordComponentValue);
+
+        // Act & Assert
+        value.ToString().ShouldBe(string.Empty);
+        value.AsString().ShouldBeNull();
+        value.AsBoolean().ShouldBeNull();
+        value.AsInt32().ShouldBeNull();
+    }
+
     private static DiscordComponentValue? Deserialize(string json)
     {
         return JsonSerializer.Deserialize<ValueHolder>(json)!.Value;
