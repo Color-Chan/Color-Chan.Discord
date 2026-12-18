@@ -120,12 +120,12 @@ public class CollapsibleItemBuilder
         var components = _componentBuilders.Select(componentBuilder => componentBuilder.Build()).ToList();
         if (components.Any(component =>
                 component.Type is not (
-                    DiscordComponentType.ActionRow or
-                    DiscordComponentType.Section or
-                    DiscordComponentType.TextDisplay or
-                    DiscordComponentType.MediaGallery or
-                    DiscordComponentType.File or
-                    DiscordComponentType.Separator)
+                    DiscordComponentType.ActionRow
+                    or DiscordComponentType.Section
+                    or DiscordComponentType.TextDisplay
+                    or DiscordComponentType.MediaGallery
+                    or DiscordComponentType.File
+                    or DiscordComponentType.Separator)
             ))
         {
             throw new InvalidEnumArgumentException("Collapsible items can only contain ActionRow, Section, TextDisplay, MediaGallery, File, or Separator components.");
