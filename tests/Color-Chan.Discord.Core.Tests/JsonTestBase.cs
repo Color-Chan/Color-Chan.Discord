@@ -24,7 +24,7 @@ public class JsonTestBase<TEntity> where TEntity : new()
         await using var stream = new MemoryStream();
 
         // Act & Assert
-        Assert.DoesNotThrowAsync(async () => await JsonSerializer.SerializeAsync(stream, entity, _jsonOptions));
+        await JsonSerializer.SerializeAsync(stream, entity, _jsonOptions);
     }
 
     [TestCaseSource(nameof(GetFiles))]

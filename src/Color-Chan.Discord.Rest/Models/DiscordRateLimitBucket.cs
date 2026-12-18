@@ -202,7 +202,7 @@ internal class DiscordRateLimitBucket
         AddSpace(stringBuilder);
 
         stringBuilder.Append("resetAt: ");
-        stringBuilder.Append(ResetsAt.ToString());
+        stringBuilder.Append(ResetsAt.ToString(CultureInfo.InvariantCulture));
         AddSpace(stringBuilder);
 
         stringBuilder.Append("resetAfter: ");

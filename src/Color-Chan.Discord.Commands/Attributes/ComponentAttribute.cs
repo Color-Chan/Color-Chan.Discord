@@ -33,6 +33,7 @@ public class ComponentAttribute : Attribute
         "The acknowledge and editOriginalMessage parameters were removed in v6. Use `Defer = InteractionDeferMode.ChannelMessage` or `Defer = InteractionDeferMode.UpdateMessage` instead. See https://discord-library.colorchan.com/articles/migration/v6.html",
         true
     )]
+    // ReSharper disable once UnusedParameter.Global - kept so old code gets the migration hint.
     public ComponentAttribute(string customId, DiscordComponentType type, bool acknowledge, bool editOriginalMessage = false) : this(customId, type)
     {
         throw new NotSupportedException("The acknowledge and editOriginalMessage parameters were removed in v6, use Defer instead.");

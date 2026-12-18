@@ -67,7 +67,7 @@ public class SlashCommandServiceTests
 
         // Assert
         command.ShouldNotBeNull();
-        command!.Method.Name.ShouldBe(methodName);
+        command.Method.Name.ShouldBe(methodName);
     }
 
     [TestCase("add", "role", "Command18")]
@@ -93,7 +93,7 @@ public class SlashCommandServiceTests
 
         // Assert
         command.ShouldNotBeNull();
-        command!.Options!.Count.ShouldBe(2);
+        command.Options!.Count.ShouldBe(2);
     }
 
     [TestCase("CommandWithError1", "Command error 1")]
@@ -229,8 +229,8 @@ public class SlashCommandServiceTests
 
         // Assert
         command.ShouldNotBeNull();
-        command!.Method.Name.ShouldBe(methodName);
-        command!.Requirements?.Count().ShouldBe(requirementAmount);
+        command.Method.Name.ShouldBe(methodName);
+        command.Requirements?.Count().ShouldBe(requirementAmount);
     }
 
     [TestCase("add", "role", "Command18")]

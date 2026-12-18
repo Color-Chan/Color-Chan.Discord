@@ -227,9 +227,10 @@ public class InteractionMethodExecutorTests
             _constructor = "parameterless";
         }
 
+        // ReSharper disable once UnusedParameter.Local - the parameter only exists so DI picks this constructor.
         public MultipleConstructorsModule(Dependency dependency)
         {
-            _constructor = dependency is null ? "parameterless" : "dependency";
+            _constructor = "dependency";
         }
 
         public Task<Result<IDiscordInteractionResponse>> GetConstructorAsync()

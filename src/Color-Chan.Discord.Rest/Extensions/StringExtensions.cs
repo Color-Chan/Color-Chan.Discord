@@ -6,7 +6,7 @@ internal static class StringExtensions
 {
     internal static string? GetMayorParameter(this string endpoint)
     {
-        var splitEndpoint = endpoint.ToLower().Split('/');
+        var splitEndpoint = endpoint.ToLowerInvariant().Split('/');
         if (splitEndpoint.FirstOrDefault() is not ("channels" or "guilds" or "webhooks"))
         {
             return null;

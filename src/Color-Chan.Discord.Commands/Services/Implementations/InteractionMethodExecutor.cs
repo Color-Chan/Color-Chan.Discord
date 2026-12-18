@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
@@ -44,6 +45,9 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         IServiceProvider serviceProvider
     )
     {
+        // Enumerate the requirements once, they are used both to run the requirements and to notify them of a failure.
+        var requirementList = requirements as IReadOnlyCollection<InteractionRequirementAttribute> ?? requirements?.ToList();
+
         // Create the module. This can fail, for example when one of its dependencies is not registered.
         IInteractionModule instance;
         try
@@ -61,7 +65,7 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         // Run the requirements.
         try
         {
-            var requirementsResult = await _requirementService.ExecuteRequirementsAsync(requirements, context, serviceProvider).ConfigureAwait(false);
+            var requirementsResult = await _requirementService.ExecuteRequirementsAsync(requirementList, context, serviceProvider).ConfigureAwait(false);
             if (!requirementsResult.IsSuccessful)
             {
                 return Result<IDiscordInteractionResponse>.FromError(default, requirementsResult.ErrorResult);
@@ -77,7 +81,7 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
         var result = await InvokeMethodAsync(method, instance, args, context).ConfigureAwait(false);
         if (!result.IsSuccessful)
         {
-            await NotifyRequirementsOfFailureAsync(requirements, context, serviceProvider).ConfigureAwait(false);
+            await NotifyRequirementsOfFailureAsync(requirementList, context, serviceProvider).ConfigureAwait(false);
         }
 
         return result;

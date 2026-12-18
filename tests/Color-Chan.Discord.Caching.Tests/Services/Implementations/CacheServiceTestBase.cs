@@ -26,15 +26,15 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
-    public void CacheValueAsync_should_cache_value(KeyValuePair<string, object> keyValuePair)
+    public async Task CacheValueAsync_should_cache_value(KeyValuePair<string, object> keyValuePair)
     {
-        Assert.DoesNotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value));
+        await Should.NotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value));
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
-    public void CacheValueAsync_with_overwrites_should_cache_value(KeyValuePair<string, object> keyValuePair)
+    public async Task CacheValueAsync_with_overwrites_should_cache_value(KeyValuePair<string, object> keyValuePair)
     {
-        Assert.DoesNotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(40)));
+        await Should.NotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(40)));
     }
 
     [TestCaseSource(nameof(GetKeyValuePairs))]
@@ -101,7 +101,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
     public async Task CacheValueAsync_with_absoluteExpiration_should_expire(KeyValuePair<string, object> keyValuePair)
     {
         // Arrange
-        Assert.DoesNotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, null, DateTimeOffset.Now.AddMilliseconds(200)));
+        await Should.NotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, null, DateTimeOffset.Now.AddMilliseconds(200)));
 
         // Act
         await Task.Delay(100);
@@ -121,7 +121,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
     public async Task CacheValueAsync_with_slidingExpirationOverwrite_should_expire(KeyValuePair<string, object> keyValuePair)
     {
         // Arrange
-        Assert.DoesNotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, TimeSpan.FromMilliseconds(100), DateTimeOffset.Now.AddDays(1)));
+        await Should.NotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, TimeSpan.FromMilliseconds(100), DateTimeOffset.Now.AddDays(1)));
 
         // Act
         await Task.Delay(75);
@@ -141,7 +141,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
     public async Task CacheValueAsync_with_absoluteExpirationRelativeToNow_should_expire(KeyValuePair<string, object> keyValuePair)
     {
         // Arrange
-        Assert.DoesNotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, null, TimeSpan.FromMilliseconds(200)));
+        await Should.NotThrowAsync(() => CacheService.CacheValueAsync(keyValuePair.Key, keyValuePair.Value, null, TimeSpan.FromMilliseconds(200)));
 
         // Act
         await Task.Delay(100);
@@ -189,7 +189,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
     public async Task CacheValueAsync_should_cache_and_get_value(KeyValuePair<string, object> keyValuePair)
     {
         // Arrange
-        CacheValueAsync_should_cache_value(keyValuePair);
+        await CacheValueAsync_should_cache_value(keyValuePair);
 
         // Act
         var result = await CacheService.GetValueAsync<object>(keyValuePair.Key);
@@ -203,7 +203,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
     public async Task CacheValueAsync_with_overwrites_should_cache_and_get_value(KeyValuePair<string, object> keyValuePair)
     {
         // Arrange
-        CacheValueAsync_with_overwrites_should_cache_value(keyValuePair);
+        await CacheValueAsync_with_overwrites_should_cache_value(keyValuePair);
 
         // Act
         var result = await CacheService.GetValueAsync<object>(keyValuePair.Key);
@@ -220,7 +220,7 @@ public class CacheServiceTestBase<TServiceType> where TServiceType : class, ICac
         await CacheValueAsync_should_cache_and_get_value(keyValuePair);
 
         // Act & Assert
-        Assert.DoesNotThrowAsync(() => CacheService.RemoveValueAsync(keyValuePair.Key));
+        await Should.NotThrowAsync(() => CacheService.RemoveValueAsync(keyValuePair.Key));
     }
 
     [Test]

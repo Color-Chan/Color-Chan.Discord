@@ -113,6 +113,7 @@ public class SlashCommandAttribute : Attribute
         "The acknowledge parameter was removed in v6. Use `Defer = InteractionDeferMode.ChannelMessage` instead. See https://discord-library.colorchan.com/articles/migration/v6.html",
         true
     )]
+    // ReSharper disable once UnusedParameter.Global - kept so old code gets the migration hint.
     public SlashCommandAttribute(string name, string description, bool defaultPermission, bool acknowledge) : this(name, description, defaultPermission)
     {
         throw new NotSupportedException("The acknowledge parameter was removed in v6, use Defer instead.");
