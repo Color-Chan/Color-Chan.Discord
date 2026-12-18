@@ -63,6 +63,12 @@ public interface IDiscordComponent
     public List<IDiscordSelectOption>? SelectOptions { get; init; }
 
     /// <summary>
+    ///     The users, roles or channels pre-selected in a user, role, mentionable or channel select. The number of
+    ///     default values must be within <see cref="MinValues" /> and <see cref="MaxValues" />.
+    /// </summary>
+    List<IDiscordSelectDefaultValue>? DefaultValues { get; init; }
+
+    /// <summary>
     ///     Custom placeholder text if nothing is selected, max 100 characters.
     /// </summary>
     public string? Placeholder { get; init; }
@@ -169,16 +175,18 @@ public interface IDiscordComponent
     DiscordComponentValue? Value { get; init; }
 
     /// <summary>
-    ///     The values the user selected, in a modal submit interaction.
+    ///     The values the user selected, in a modal submit interaction: the option values of a string select or
+    ///     checkbox group, or the snowflake ids picked in a user or role select.
     /// </summary>
     IReadOnlyList<string>? Values { get; init; }
 
     /// <summary>
-    ///     The value pre-selected when the modal opens: an RGB integer for color pickers.
+    ///     The value pre-selected when the modal opens: an RGB integer for color pickers or a boolean for checkboxes.
     /// </summary>
     /// <remarks>
-    ///     Create it with <see cref="DiscordComponentValue.FromColor" /> and read it with
-    ///     <see cref="DiscordComponentValue.AsColor" />.
+    ///     Create it with <see cref="DiscordComponentValue.FromColor" /> or
+    ///     <see cref="DiscordComponentValue.FromBoolean" /> and read it with <see cref="DiscordComponentValue.AsColor" />
+    ///     or <see cref="DiscordComponentValue.AsBoolean" />.
     /// </remarks>
     DiscordComponentValue? Default { get; init; }
 

@@ -64,6 +64,10 @@ public record DiscordComponentData
     [JsonPropertyName("options")]
     public IEnumerable<DiscordSelectOptionData>? SelectOptions { get; init; }
 
+    /// <inheritdoc cref="IDiscordComponent.DefaultValues" />
+    [JsonPropertyName("default_values")]
+    public IEnumerable<DiscordSelectDefaultValueData>? DefaultValues { get; init; }
+
     /// <inheritdoc cref="IDiscordComponent.Placeholder" />
     [JsonPropertyName("placeholder")]
     public string? Placeholder { get; init; }
