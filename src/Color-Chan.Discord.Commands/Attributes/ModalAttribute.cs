@@ -32,7 +32,8 @@ public class ModalAttribute : Attribute
     /// </summary>
     /// <remarks>
     ///     <see cref="InteractionDeferMode.UpdateMessage" /> is only valid when the modal was opened from a component,
-    ///     since only then there is a message to update.
+    ///     since only then there is a message to update. For a modal opened from a slash command the interaction is not
+    ///     deferred and a warning is logged.
     /// </remarks>
     public InteractionDeferMode Defer { get; init; }
 

@@ -55,23 +55,43 @@ public class ModalSubmitRequestHandler(
         return Result<IModalInfo>.FromSuccess(modal);
     }
 
+    /// <summary>
+    ///     A modal that was not opened from a component has no message to update, so
+    ///     <see cref="InteractionDeferMode.UpdateMessage" /> is skipped for it and the interaction is not deferred.
+    /// </summary>
     /// <inheritdoc />
-    protected override InteractionDeferSettings GetDeferSettings(IModalInfo target)
+    protected override InteractionDeferSettings GetDeferSettings(IModalInfo target, IModalContext context)
     {
+        if (target.Defer.Mode == InteractionDeferMode.UpdateMessage && context.Message is null)
+        {
+            Logger.LogWarning("Interaction: {Id} : Modal {CustomId} defers with {Mode}, but it was not opened from a message. The interaction is not deferred", context.InteractionId, target.CustomId, target.Defer.Mode);
+            return default;
+        }
+
         return target.Defer;
     }
 
     /// <summary>
-    ///     Executes the modal handler. A modal can not be answered with another modal, so a returned modal is handled as
-    ///     a failure.
+    ///     Executes the modal handler. A modal can not be answered with another modal, and a modal that was not opened
+    ///     from a component has no message to update, so those responses are handled as a failure.
     /// </summary>
     /// <inheritdoc />
     protected override async Task<Result<IDiscordInteractionResponse>> ExecuteAsync(IModalInfo target, IModalContext context, IServiceProvider serviceProvider)
     {
         var result = await modalService.ExecuteModalInteractionAsync(target, context, serviceProvider).ConfigureAwait(false);
-        if (result.IsSuccessful && result.Entity?.Type == DiscordInteractionCallbackType.Modal)
+        if (!result.IsSuccessful || result.Entity is null)
+        {
+            return result;
+        }
+
+        if (result.Entity.Type == DiscordInteractionCallbackType.Modal)
         {
             return Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult($"Modal {target.CustomId} returned a modal, but a modal submit can not be answered with another modal."));
+        }
+
+        if (context.Message is null && result.Entity.Type is DiscordInteractionCallbackType.UpdateMessage or DiscordInteractionCallbackType.DeferredUpdateMessage)
+        {
+            return Result<IDiscordInteractionResponse>.FromError(default, new ErrorResult($"Modal {target.CustomId} returned an update response, but it was not opened from a message."));
         }
 
         return result;

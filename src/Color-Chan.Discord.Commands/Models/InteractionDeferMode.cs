@@ -28,7 +28,7 @@ public enum InteractionDeferMode
     ///     the component is attached to.
     /// </summary>
     /// <remarks>
-    ///     Only valid for component interactions.
+    ///     Only valid for component interactions and for modals that were opened from a component.
     /// </remarks>
     UpdateMessage = 2
 }

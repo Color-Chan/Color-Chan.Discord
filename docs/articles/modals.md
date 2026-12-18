@@ -100,7 +100,8 @@ arguments, within 100 characters.
 
 - `InteractionDeferMode.ChannelMessage` shows a loading message. Your method must then return a response.
 - `InteractionDeferMode.UpdateMessage` only works when the modal was opened from a component. It updates the message
-  that has the component.
+  that has the component. For a modal opened from a slash command the interaction is not deferred and a warning is
+  logged. Returning an update response from such a modal is handled as a failure.
 
 When a modal opened from a component returns no response, the interaction is acknowledged without changing the message.
 When a modal opened from a slash command returns no response, the interaction is handled as a failure.

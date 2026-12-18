@@ -51,7 +51,7 @@ public class MessageComponentRequestHandler(
     }
 
     /// <inheritdoc />
-    protected override InteractionDeferSettings GetDeferSettings(IComponentInfo target)
+    protected override InteractionDeferSettings GetDeferSettings(IComponentInfo target, IComponentContext context)
     {
         return target.Defer;
     }

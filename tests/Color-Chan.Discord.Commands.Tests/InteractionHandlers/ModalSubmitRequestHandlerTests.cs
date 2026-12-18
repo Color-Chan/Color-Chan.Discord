@@ -192,6 +192,38 @@ public class ModalSubmitRequestHandlerTests
     }
 
     [Test]
+    public async Task Should_not_defer_update_when_modal_is_not_opened_from_a_message()
+    {
+        // Arrange
+        _modalInfoMock.Setup(x => x.Defer).Returns(new InteractionDeferSettings(InteractionDeferMode.UpdateMessage));
+        var expected = new InteractionResponseBuilder().WithContent("Thanks!").Build();
+        SetUpResult(Result<IDiscordInteractionResponse>.FromSuccess(expected));
+
+        // Act
+        var response = await CreateHandler().HandleInteractionAsync(CreateInteraction("feedback"));
+
+        // Assert
+        response.Acknowledged.ShouldBeFalse();
+        response.Response.ShouldBe(expected);
+        _restApplicationMock.Verify(x => x.CreateInteractionResponseAsync(It.IsAny<ulong>(), It.IsAny<string>(), It.IsAny<DiscordInteractionResponseData>()), Times.Never);
+    }
+
+    [Test]
+    public async Task Should_fail_when_modal_not_opened_from_a_message_returns_update_response()
+    {
+        // Arrange
+        SetUpResult(Result<IDiscordInteractionResponse>.FromSuccess(new DiscordInteractionResponse { Type = DiscordInteractionCallbackType.UpdateMessage }));
+        var handler = CreateHandler(new ModalInteractionConfiguration { SendDefaultErrorMessage = true });
+
+        // Act
+        var response = await handler.HandleInteractionAsync(CreateInteraction("feedback"));
+
+        // Assert
+        response.Acknowledged.ShouldBeFalse();
+        response.Response!.Type.ShouldBe(DiscordInteractionCallbackType.ChannelMessageWithSource);
+    }
+
+    [Test]
     public async Task Should_send_default_error_message_when_channel_message_defer_returns_no_response()
     {
         // Arrange
