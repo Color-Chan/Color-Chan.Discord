@@ -153,4 +153,40 @@ public class ActionRowComponentBuilderTests
         // Act & Assert
         Should.Throw<ArgumentException>(() => builder.Build());
     }
+
+    [Test]
+    public void Should_throw_when_action_row_only_contains_menu_action_items()
+    {
+        // Arrange
+        var builder = new ActionRowComponentBuilder()
+            .WithSubComponent(new MenuActionItemComponentBuilder().WithCustomId("a").WithLabel("A"));
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.Build()).Message.ShouldContain("MenuActionItem");
+    }
+
+    [Test]
+    public void Should_throw_when_action_row_only_contains_a_text_display()
+    {
+        // Arrange
+        var builder = new ActionRowComponentBuilder()
+            .WithSubComponent(new TextDisplayComponentBuilder().WithContent("text"));
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.Build()).Message.ShouldContain("TextDisplay");
+    }
+
+    [Test]
+    public void Should_build_action_row_with_text_input()
+    {
+        // Arrange
+        var builder = new ActionRowComponentBuilder()
+            .WithSubComponent(new TextInputComponentBuilder().WithCustomId("name").WithStyle(DiscordTextInputStyle.Short));
+
+        // Act
+        var component = builder.Build();
+
+        // Assert
+        component.ChildComponents.ShouldNotBeNull().Single().Type.ShouldBe(DiscordComponentType.TextInput);
+    }
 }
