@@ -16,7 +16,7 @@ public class OverflowMenuComponentBuilderTests
     {
         var itemBuilder = new Mock<IComponentBuilder>();
         itemBuilder.Setup(builder => builder.Build())
-                   .Returns(new DiscordComponent { Type = DiscordComponentType.MenuActionItem, CustomId = customId, Label = customId });
+            .Returns(new DiscordComponent { Type = DiscordComponentType.MenuActionItem, CustomId = customId, Label = customId });
         return itemBuilder.Object;
     }
 
@@ -36,9 +36,9 @@ public class OverflowMenuComponentBuilderTests
     {
         // Arrange
         var builder = new OverflowMenuComponentBuilder()
-                      .WithId(3)
-                      .WithGroup(new OverflowMenuGroupBuilder().WithLabel("Manage").WithItem(CreateItem("edit")))
-                      .WithGroup(new OverflowMenuGroupBuilder().WithItem(CreateItem("delete")));
+            .WithId(3)
+            .WithGroup(new OverflowMenuGroupBuilder().WithLabel("Manage").WithItem(CreateItem("edit")))
+            .WithGroup(new OverflowMenuGroupBuilder().WithItem(CreateItem("delete")));
 
         // Act
         var component = builder.Build();
@@ -126,8 +126,8 @@ public class OverflowMenuComponentBuilderTests
     {
         // Arrange
         var builder = new OverflowMenuComponentBuilder()
-                      .WithGroup(CreateGroup(5, "a"))
-                      .WithGroup(CreateGroup(3, "b"));
+            .WithGroup(CreateGroup(5, "a"))
+            .WithGroup(CreateGroup(3, "b"));
 
         // Act
         var component = builder.Build();
@@ -141,8 +141,8 @@ public class OverflowMenuComponentBuilderTests
     {
         // Arrange
         var builder = new OverflowMenuComponentBuilder()
-                      .WithGroup(CreateGroup(5, "a"))
-                      .WithGroup(CreateGroup(4, "b"));
+            .WithGroup(CreateGroup(5, "a"))
+            .WithGroup(CreateGroup(4, "b"));
 
         // Act & Assert
         Should.Throw<ArgumentException>(() => builder.Build());
@@ -153,8 +153,8 @@ public class OverflowMenuComponentBuilderTests
     {
         // Arrange
         var builder = new OverflowMenuComponentBuilder()
-                      .WithGroup(CreateGroup(1))
-                      .WithGroup(new OverflowMenuGroupBuilder());
+            .WithGroup(CreateGroup(1))
+            .WithGroup(new OverflowMenuGroupBuilder());
 
         // Act & Assert
         Should.Throw<ArgumentException>(() => builder.Build());

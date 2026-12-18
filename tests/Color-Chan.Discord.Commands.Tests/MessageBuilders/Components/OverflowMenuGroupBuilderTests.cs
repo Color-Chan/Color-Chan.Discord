@@ -24,9 +24,9 @@ public class OverflowMenuGroupBuilderTests
     {
         // Arrange
         var builder = new OverflowMenuGroupBuilder()
-                      .WithLabel("Actions")
-                      .WithItem(CreateItem("edit"))
-                      .WithItem(CreateItem("delete"));
+            .WithLabel("Actions")
+            .WithItem(CreateItem("edit"))
+            .WithItem(CreateItem("delete"));
 
         // Act
         var group = builder.Build();
@@ -134,8 +134,8 @@ public class OverflowMenuGroupBuilderTests
     {
         // Arrange
         var builder = new OverflowMenuGroupBuilder()
-                      .WithItem(CreateItem("edit"))
-                      .WithItem(CreateItem("other", type));
+            .WithItem(CreateItem("edit"))
+            .WithItem(CreateItem("other", type));
 
         // Act & Assert
         Should.Throw<ArgumentException>(() => builder.Build());

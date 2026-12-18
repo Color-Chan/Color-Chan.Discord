@@ -22,15 +22,15 @@ public class ActionRowComponentBuilderTests
     {
         var itemBuilder = new Mock<IComponentBuilder>();
         itemBuilder.Setup(builder => builder.Build())
-                   .Returns(new DiscordComponent { Type = DiscordComponentType.MenuActionItem, CustomId = customId, Label = customId });
+            .Returns(new DiscordComponent { Type = DiscordComponentType.MenuActionItem, CustomId = customId, Label = customId });
         return new OverflowMenuComponentBuilder().WithGroup(new OverflowMenuGroupBuilder().WithItem(itemBuilder.Object));
     }
 
     private static StringSelectComponentBuilder CreateStringSelect()
     {
         return new StringSelectComponentBuilder()
-               .WithCustomId("select")
-               .WithOptions([new DiscordSelectOption("A", "a"), new DiscordSelectOption("B", "b")]);
+            .WithCustomId("select")
+            .WithOptions([new DiscordSelectOption("A", "a"), new DiscordSelectOption("B", "b")]);
     }
 
     [Test]
@@ -38,9 +38,9 @@ public class ActionRowComponentBuilderTests
     {
         // Arrange
         var builder = new ActionRowComponentBuilder()
-                      .WithSubComponent(CreateButton("one"))
-                      .WithSubComponent(CreateOverflowMenu("menu"))
-                      .WithSubComponent(CreateButton("two"));
+            .WithSubComponent(CreateButton("one"))
+            .WithSubComponent(CreateOverflowMenu("menu"))
+            .WithSubComponent(CreateButton("two"));
 
         // Act
         var component = builder.Build();
@@ -48,8 +48,8 @@ public class ActionRowComponentBuilderTests
         // Assert
         component.Type.ShouldBe(DiscordComponentType.ActionRow);
         component.ChildComponents.ShouldNotBeNull()
-                 .Select(child => child.Type)
-                 .ShouldBe([DiscordComponentType.Button, DiscordComponentType.OverflowMenu, DiscordComponentType.Button]);
+            .Select(child => child.Type)
+            .ShouldBe([DiscordComponentType.Button, DiscordComponentType.OverflowMenu, DiscordComponentType.Button]);
     }
 
     [TestCase(5, 0)]
@@ -115,8 +115,8 @@ public class ActionRowComponentBuilderTests
     {
         // Arrange
         var builder = new ActionRowComponentBuilder()
-                      .WithSubComponent(CreateStringSelect())
-                      .WithSubComponent(CreateOverflowMenu("menu"));
+            .WithSubComponent(CreateStringSelect())
+            .WithSubComponent(CreateOverflowMenu("menu"));
 
         // Act & Assert
         Should.Throw<ArgumentOutOfRangeException>(() => builder.Build());
@@ -127,8 +127,8 @@ public class ActionRowComponentBuilderTests
     {
         // Arrange
         var builder = new ActionRowComponentBuilder()
-                      .WithSubComponent(CreateButton("button"))
-                      .WithSubComponent(CreateStringSelect());
+            .WithSubComponent(CreateButton("button"))
+            .WithSubComponent(CreateStringSelect());
 
         // Act & Assert
         Should.Throw<ArgumentOutOfRangeException>(() => builder.Build());
@@ -139,8 +139,8 @@ public class ActionRowComponentBuilderTests
     {
         // Arrange
         var builder = new ActionRowComponentBuilder()
-                      .WithSubComponent(CreateStringSelect())
-                      .WithSubComponent(CreateStringSelect());
+            .WithSubComponent(CreateStringSelect())
+            .WithSubComponent(CreateStringSelect());
 
         // Act & Assert
         Should.Throw<ArgumentOutOfRangeException>(() => builder.Build());
@@ -151,8 +151,8 @@ public class ActionRowComponentBuilderTests
     {
         // Arrange
         var builder = new ActionRowComponentBuilder()
-                      .WithSubComponent(CreateButton("button"))
-                      .WithSubComponent(new TextDisplayComponentBuilder().WithContent("text"));
+            .WithSubComponent(CreateButton("button"))
+            .WithSubComponent(new TextDisplayComponentBuilder().WithContent("text"));
 
         // Act & Assert
         Should.Throw<ArgumentException>(() => builder.Build());

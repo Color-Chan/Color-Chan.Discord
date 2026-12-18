@@ -50,9 +50,9 @@ public class ActionRowComponentBuilder : BaseLayoutComponentBuilder<ActionRowCom
 
         // Buttons and overflow menus can be mixed, every other component type has to be alone in the action row.
         var types = subComponents
-                    .Select(subComponent => IsButtonLike(subComponent.Type) ? DiscordComponentType.Button : subComponent.Type)
-                    .Distinct()
-                    .Count();
+            .Select(subComponent => IsButtonLike(subComponent.Type) ? DiscordComponentType.Button : subComponent.Type)
+            .Distinct()
+            .Count();
         if (types > 1)
         {
             throw new ArgumentException("An action row can only mix buttons and overflow menus, other components can not be combined with a different type of component", nameof(SubComponentBuilders));

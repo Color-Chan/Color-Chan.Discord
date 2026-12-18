@@ -20,7 +20,7 @@ public class SectionComponentBuilder : BaseLayoutComponentBuilder<SectionCompone
         SubComponentBuilders.Add(subComponentBuilder);
         return this;
     }
-    
+
     /// <summary>
     ///     Adds a component accessory to the section component.
     /// </summary>
