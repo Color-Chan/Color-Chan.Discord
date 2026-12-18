@@ -157,9 +157,13 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     ///     The updated <see cref="StringSelectComponentBuilder" />.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when the string select already has 25 options.</exception>
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the label or value is empty or longer than 100 characters, or the description is longer than 100
+    ///     characters.
+    /// </exception>
     public StringSelectComponentBuilder AddOption(IDiscordSelectOption option)
     {
-        ArgumentNullException.ThrowIfNull(option);
+        ValidateOption(option, nameof(option));
         if (_options.Count >= MaxOptionCount)
         {
             throw new ArgumentOutOfRangeException(nameof(option), $"A string select can not have more than {MaxOptionCount} options.");
@@ -192,6 +196,10 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     ///     The updated <see cref="StringSelectComponentBuilder" />.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when more than 25 options are given.</exception>
+    /// <exception cref="ArgumentException">
+    ///     Thrown when an option is null, has an empty label or value, or has a label, value or description longer than
+    ///     100 characters.
+    /// </exception>
     public StringSelectComponentBuilder WithOptions(IEnumerable<IDiscordSelectOption> options)
     {
         ArgumentNullException.ThrowIfNull(options);
@@ -201,9 +209,26 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
             throw new ArgumentOutOfRangeException(nameof(options), $"A string select can not have more than {MaxOptionCount} options.");
         }
 
+        foreach (var option in optionList)
+        {
+            ValidateOption(option, nameof(options));
+        }
+
         _options.Clear();
         _options.AddRange(optionList);
         return this;
+    }
+
+    private static void ValidateOption(IDiscordSelectOption? option, string paramName)
+    {
+        if (option is null)
+            throw new ArgumentNullException(paramName, "An option can not be null.");
+        if (string.IsNullOrEmpty(option.Label) || option.Label.Length > SelectOptionBuilder.MaxLabelLength)
+            throw new ArgumentException($"The option label must be 1-{SelectOptionBuilder.MaxLabelLength} characters.", paramName);
+        if (string.IsNullOrEmpty(option.Value) || option.Value.Length > SelectOptionBuilder.MaxValueLength)
+            throw new ArgumentException($"The option value must be 1-{SelectOptionBuilder.MaxValueLength} characters.", paramName);
+        if (option.Description?.Length > SelectOptionBuilder.MaxDescriptionLength)
+            throw new ArgumentException($"The option description can not be longer than {SelectOptionBuilder.MaxDescriptionLength} characters.", paramName);
     }
 
     /// <inheritdoc />

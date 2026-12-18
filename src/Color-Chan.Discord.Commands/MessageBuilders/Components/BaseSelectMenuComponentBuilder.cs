@@ -80,7 +80,9 @@ public abstract class BaseSelectMenuComponentBuilder<T> : BaseComponentBuilder<T
     /// </summary>
     /// <remarks>
     ///     0 is not allowed when the select menu is explicitly required with <see cref="WithRequired" />.
-    ///     In a message 0 is always allowed, there <c>required</c> is not used.
+    ///     In a message 0 is always allowed, there <c>required</c> is not used. In a modal, 0 also needs
+    ///     <c>WithRequired(false)</c>, because Discord's default for required is true there. The builder can not tell
+    ///     whether it is used in a message or a modal, so it does not check this.
     /// </remarks>
     /// <param name="minValues">The minimum number of values, 0-25.</param>
     /// <returns>

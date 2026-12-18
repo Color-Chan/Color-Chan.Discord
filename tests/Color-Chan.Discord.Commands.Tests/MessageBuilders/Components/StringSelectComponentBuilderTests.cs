@@ -357,4 +357,59 @@ public class StringSelectComponentBuilderTests
         // Assert
         component.ChildComponents.ShouldNotBeNull().Single().Type.ShouldBe(DiscordComponentType.StringSelect);
     }
+
+    [TestCase("", "value")]
+    [TestCase("label", "")]
+    public void Should_throw_when_adding_option_with_empty_label_or_value(string label, string value)
+    {
+        // Arrange
+        var builder = new StringSelectComponentBuilder();
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.AddOption(new DiscordSelectOption(label, value)));
+    }
+
+    [Test]
+    public void Should_throw_when_adding_option_with_too_long_label()
+    {
+        // Arrange
+        var builder = new StringSelectComponentBuilder();
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.AddOption(new DiscordSelectOption(new string('a', 101), "value")));
+    }
+
+    [Test]
+    public void Should_throw_when_adding_option_with_too_long_description()
+    {
+        // Arrange
+        var builder = new StringSelectComponentBuilder();
+        var option = new DiscordSelectOption("label", "value") { Description = new string('a', 101) };
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.AddOption(option));
+    }
+
+    [Test]
+    public void Should_throw_when_options_contain_null()
+    {
+        // Arrange
+        var builder = new StringSelectComponentBuilder();
+        // A new array holds null elements until they are set.
+        var options = new IDiscordSelectOption[1];
+
+        // Act & Assert
+        Should.Throw<ArgumentNullException>(() => builder.WithOptions(options));
+    }
+
+    [Test]
+    public void Should_throw_when_options_contain_too_long_value()
+    {
+        // Arrange
+        var builder = new StringSelectComponentBuilder();
+        IDiscordSelectOption[] options = [new DiscordSelectOption("label", new string('a', 101))];
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.WithOptions(options));
+    }
 }
