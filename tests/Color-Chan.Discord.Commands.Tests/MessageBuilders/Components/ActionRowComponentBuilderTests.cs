@@ -2,9 +2,7 @@ using System;
 using System.Linq;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;
 using Color_Chan.Discord.Core.Common.API.DataModels;
-using Color_Chan.Discord.Rest.Models;
 using Color_Chan.Discord.Rest.Models.Select;
-using Moq;
 using NUnit.Framework;
 using Shouldly;
 
@@ -20,10 +18,8 @@ public class ActionRowComponentBuilderTests
 
     private static OverflowMenuComponentBuilder CreateOverflowMenu(string customId)
     {
-        var itemBuilder = new Mock<IComponentBuilder>();
-        itemBuilder.Setup(builder => builder.Build())
-            .Returns(new DiscordComponent { Type = DiscordComponentType.MenuActionItem, CustomId = customId, Label = customId });
-        return new OverflowMenuComponentBuilder().WithGroup(new OverflowMenuGroupBuilder().WithItem(itemBuilder.Object));
+        var itemBuilder = new MenuActionItemComponentBuilder().WithCustomId(customId).WithLabel(customId);
+        return new OverflowMenuComponentBuilder().WithGroup(new OverflowMenuGroupBuilder().WithItem(itemBuilder));
     }
 
     private static StringSelectComponentBuilder CreateStringSelect()

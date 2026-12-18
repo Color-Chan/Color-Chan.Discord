@@ -2,8 +2,6 @@ using System;
 using System.Linq;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;
 using Color_Chan.Discord.Core.Common.API.DataModels;
-using Color_Chan.Discord.Rest.Models;
-using Moq;
 using NUnit.Framework;
 using Shouldly;
 
@@ -12,12 +10,9 @@ namespace Color_Chan.Discord.Commands.Tests.MessageBuilders.Components;
 [TestFixture]
 public class OverflowMenuComponentBuilderTests
 {
-    private static IComponentBuilder CreateItem(string customId)
+    private static MenuActionItemComponentBuilder CreateItem(string customId)
     {
-        var itemBuilder = new Mock<IComponentBuilder>();
-        itemBuilder.Setup(builder => builder.Build())
-            .Returns(new DiscordComponent { Type = DiscordComponentType.MenuActionItem, CustomId = customId, Label = customId });
-        return itemBuilder.Object;
+        return new MenuActionItemComponentBuilder().WithCustomId(customId).WithLabel(customId);
     }
 
     private static OverflowMenuGroupBuilder CreateGroup(int itemCount, string prefix = "item")
