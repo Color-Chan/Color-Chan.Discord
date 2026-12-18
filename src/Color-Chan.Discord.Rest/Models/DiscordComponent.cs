@@ -44,6 +44,7 @@ public record DiscordComponent : IDiscordComponent
         Media = data.Media is not null ? new DiscordUnfurledMediaItem { Url = data.Media.Url } : null;
         Accessory = data.Accessory is not null ? new DiscordComponent(data.Accessory) : null;
         SelectOptions = data.SelectOptions?.Select(selectData => new DiscordSelectOption(selectData)).Cast<IDiscordSelectOption>().ToList();
+        DefaultValues = data.DefaultValues?.Select(valueData => new DiscordSelectDefaultValue(valueData)).Cast<IDiscordSelectDefaultValue>().ToList();
         Items = data.Items?.Select(itemData => new MediaGalleryItem(itemData)).Cast<IMediaGalleryItem>().ToList();
         AccentColor = data.AccentColor;
         Spacing = data.Spacing;
@@ -84,6 +85,9 @@ public record DiscordComponent : IDiscordComponent
 
     /// <inheritdoc />
     public List<IDiscordSelectOption>? SelectOptions { get; init; }
+
+    /// <inheritdoc />
+    public List<IDiscordSelectDefaultValue>? DefaultValues { get; init; }
 
     /// <inheritdoc />
     public string? Placeholder { get; init; }
@@ -173,6 +177,7 @@ public record DiscordComponent : IDiscordComponent
             ChildComponents = ChildComponents?.Select(x => x.ToDataModel()),
             CustomId = CustomId,
             SelectOptions = SelectOptions?.Select(x => x.ToDataModel()),
+            DefaultValues = DefaultValues?.Select(x => x.ToDataModel()),
             Placeholder = Placeholder,
             MaxValues = MaxValues,
             MinValues = MinValues,

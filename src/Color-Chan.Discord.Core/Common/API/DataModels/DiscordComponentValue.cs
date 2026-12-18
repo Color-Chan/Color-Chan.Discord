@@ -57,6 +57,18 @@ public readonly struct DiscordComponentValue
     }
 
     /// <summary>
+    ///     Creates a boolean value, for example to check a checkbox by default.
+    /// </summary>
+    /// <param name="value">The boolean value.</param>
+    /// <returns>
+    ///     The <see cref="DiscordComponentValue" /> holding the boolean.
+    /// </returns>
+    public static DiscordComponentValue FromBoolean(bool value)
+    {
+        return new DiscordComponentValue(JsonSerializer.SerializeToElement(value));
+    }
+
+    /// <summary>
     ///     Reads the value as a string, as sent by text inputs and radio groups.
     /// </summary>
     /// <returns>The string, or null when the value is not a string.</returns>

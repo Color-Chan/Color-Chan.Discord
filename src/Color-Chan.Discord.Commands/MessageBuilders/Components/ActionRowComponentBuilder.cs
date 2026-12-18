@@ -33,7 +33,11 @@ public class ActionRowComponentBuilder : BaseLayoutComponentBuilder<ActionRowCom
         foreach (var discordComponent in subComponents)
         {
             if (subComponents.Count > MaxSelectComponentCount &&
-                discordComponent.Type is DiscordComponentType.StringSelect or DiscordComponentType.UserSelect or DiscordComponentType.RoleSelect or DiscordComponentType.MentionableSelect)
+                discordComponent.Type is DiscordComponentType.StringSelect
+                    or DiscordComponentType.UserSelect
+                    or DiscordComponentType.RoleSelect
+                    or DiscordComponentType.MentionableSelect
+                    or DiscordComponentType.ChannelSelect)
             {
                 throw new ArgumentOutOfRangeException(nameof(SubComponentBuilders), $"An action row can not have more than {MaxSelectComponentCount} select components");
             }

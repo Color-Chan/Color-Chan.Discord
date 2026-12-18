@@ -7,7 +7,9 @@ The modal types live in these namespaces:
 
 - `Color_Chan.Discord.Commands.MessageBuilders`: `ModalBuilder`
 - `Color_Chan.Discord.Commands.MessageBuilders.Components`: `LabelComponentBuilder`, `TextInputComponentBuilder`,
-  `ColorPickerComponentBuilder`, `TextDisplayComponentBuilder`
+  `ColorPickerComponentBuilder`, `StringSelectComponentBuilder`, `SelectOptionBuilder`, `UserSelectComponentBuilder`,
+  `RoleSelectComponentBuilder`, `RadioGroupComponentBuilder`, `CheckboxGroupComponentBuilder`, `GroupOptionBuilder`,
+  `CheckboxComponentBuilder`, `TextDisplayComponentBuilder`
 - `Color_Chan.Discord.Commands.Attributes`: `ModalAttribute`
 - `Color_Chan.Discord.Commands.Modules`: `ModalInteractionModule`
 
@@ -110,6 +112,97 @@ the modal has no color picker with that custom id.
 
 See the `samples/ColorPicker` project for a full example that changes the color of a role.
 
+## Selects
+
+String, user and role selects go inside a label, like a text input. Set how many values the user must pick with
+`WithMinValues` and `WithMaxValues`. Both default to 1.
+
+```csharp
+var size = new StringSelectComponentBuilder()
+           .WithCustomId("size")
+           .WithPlaceholder("Pick a size")
+           .AddOption(new SelectOptionBuilder().WithLabel("Small").WithValue("small"))
+           .AddOption(new SelectOptionBuilder().WithLabel("Large").WithValue("large").WithDefault(true))
+           .Build();
+
+var roles = new RoleSelectComponentBuilder()
+            .WithCustomId("roles")
+            .WithMaxValues(3)
+            .AddDefaultRole(roleId)
+            .Build();
+
+var users = new UserSelectComponentBuilder()
+            .WithCustomId("reviewers")
+            .WithMinValues(0)
+            .WithRequired(false)
+            .Build();
+```
+
+`AddDefaultRole` and `AddDefaultUser` pre-select a role or user. The number of defaults must be within the minimum and
+maximum number of values. In a modal, `WithMinValues(0)` also needs `WithRequired(false)`, because Discord makes a
+component in a modal required by default.
+
+Read the selected values in the modal handler:
+
+```csharp
+IReadOnlyList<string>? sizes = Context.GetStringSelectValues("size");     // the option values
+IReadOnlyList<ulong>? roleIds = Context.GetRoleSelectValues("roles");     // the role IDs
+IReadOnlyList<ulong>? userIds = Context.GetUserSelectValues("reviewers"); // the user IDs
+```
+
+Each getter returns an empty list when an optional select was left empty, and `null` when the modal has no component
+with that custom id. Discord also sends the selected users, members and roles in `Context.Data.Resolved`.
+
+The same select builders also work in a message. Put the select in an `ActionRowComponentBuilder` (one select per
+row) and handle it with a `[Component]` method. There the picked values are in `Context.Data.Values`, and the resolved
+users and roles in `Context.Data.Resolved`. `WithDisabled` only works in a message, and `WithRequired` only in a
+modal.
+
+## Radio groups and checkboxes
+
+These components can only be used in a modal, inside a label.
+
+- A **radio group** lets the user pick one option from 2 to 10 options.
+- A **checkbox group** lets the user check any number of 1 to 10 options. Limit it with `WithMinValues` and
+  `WithMaxValues`.
+- A **checkbox** is a single checkbox. It can not be required. To make the user check a box, use a checkbox group with
+  one option.
+
+Both groups take their options from `GroupOptionBuilder`. A group option has a value, a label, an optional description
+and can be checked by default. It has no emoji.
+
+```csharp
+var plan = new RadioGroupComponentBuilder()
+           .WithCustomId("plan")
+           .AddOption(new GroupOptionBuilder().WithLabel("Monthly").WithValue("monthly").WithDefault(true))
+           .AddOption(new GroupOptionBuilder().WithLabel("Yearly").WithValue("yearly").WithDescription("Save 20%"))
+           .Build();
+
+var topics = new CheckboxGroupComponentBuilder()
+             .WithCustomId("topics")
+             .AddOption(new GroupOptionBuilder().WithLabel("Releases").WithValue("releases"))
+             .AddOption(new GroupOptionBuilder().WithLabel("Events").WithValue("events"))
+             .WithMinValues(0)
+             .WithRequired(false)
+             .Build();
+
+var newsletter = new CheckboxComponentBuilder()
+                 .WithCustomId("newsletter")
+                 .WithDefault(true)
+                 .Build();
+```
+
+Read them in the modal handler:
+
+```csharp
+string? plan = Context.GetRadioGroupValue("plan");                        // the picked option value
+IReadOnlyList<string>? topics = Context.GetCheckboxGroupValues("topics"); // the checked option values
+bool? newsletter = Context.GetCheckboxValue("newsletter");                // whether the box is checked
+```
+
+`GetRadioGroupValue` returns `null` when an optional radio group was left empty. `GetCheckboxGroupValues` returns an
+empty list when nothing was checked. All three return `null` when the modal has no component with that custom id.
+
 ## Custom id arguments
 
 As with components, you can add arguments to the custom id of a modal. They are split off with `;` and added to
@@ -159,4 +252,5 @@ var config = new ColorChanConfigurations
 Discord has deprecated text inputs in action rows in favour of labels. Use `LabelComponentBuilder` for new modals.
 `GetTextInputValue` still finds text inputs inside action rows, so older modals keep working.
 
-See the `samples/Modals` project for a full example, including a button that opens a modal.
+See the `samples/Modals` project for a full example, including a button that opens a modal, a `/survey modal` command
+that uses every component on this page, and a user select in a message.

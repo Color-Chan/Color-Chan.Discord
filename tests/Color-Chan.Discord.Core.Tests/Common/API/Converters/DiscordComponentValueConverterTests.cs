@@ -201,6 +201,35 @@ public class DiscordComponentValueConverterTests
         serializedWithoutDefault.ShouldNotContain("\"default\"");
     }
 
+    [TestCase(true, """{"value":true}""")]
+    [TestCase(false, """{"value":false}""")]
+    public void Should_write_boolean_created_with_from_boolean(bool value, string expected)
+    {
+        // Arrange
+        var holder = new ValueHolder { Value = DiscordComponentValue.FromBoolean(value) };
+
+        // Act
+        var serialized = JsonSerializer.Serialize(holder);
+
+        // Assert
+        serialized.ShouldBe(expected);
+        holder.Value.ShouldNotBeNull().AsBoolean().ShouldBe(value);
+    }
+
+    [Test]
+    public void Should_read_checkbox_from_modal_submit()
+    {
+        // Arrange
+        const string json = """{ "type": 23, "id": 2, "custom_id": "terms", "value": true }""";
+
+        // Act
+        var component = JsonSerializer.Deserialize<DiscordComponentData>(json);
+
+        // Assert
+        component.ShouldNotBeNull().Type.ShouldBe(DiscordComponentType.Checkbox);
+        component.Value.ShouldNotBeNull().AsBoolean().ShouldBe(true);
+    }
+
     private static DiscordComponentValue? Deserialize(string json)
     {
         return JsonSerializer.Deserialize<ValueHolder>(json)!.Value;

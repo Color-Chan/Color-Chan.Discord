@@ -87,6 +87,22 @@ public enum DiscordComponentType
     Label = 18,
 
     /// <summary>
+    ///     Lets the user pick one option from a list in a modal. Can only be used inside a <see cref="Label" />.
+    /// </summary>
+    RadioGroup = 21,
+
+    /// <summary>
+    ///     Lets the user pick any number of options from a list in a modal. Can only be used inside a
+    ///     <see cref="Label" />.
+    /// </summary>
+    CheckboxGroup = 22,
+
+    /// <summary>
+    ///     A single checkbox in a modal. Can only be used inside a <see cref="Label" />.
+    /// </summary>
+    Checkbox = 23,
+
+    /// <summary>
     ///     Lets the user pick a color in a modal. Can only be used inside a <see cref="Label" />.
     /// </summary>
     ColorPicker = 28
