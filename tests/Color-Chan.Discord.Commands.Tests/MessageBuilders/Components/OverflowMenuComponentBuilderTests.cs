@@ -62,7 +62,7 @@ public class OverflowMenuComponentBuilderTests
         data.Type.ShouldBe(DiscordComponentType.OverflowMenu);
         var group = data.Groups.ShouldNotBeNull().Single();
         group.Label.ShouldBe("Manage");
-        group.Components.Single().CustomId.ShouldBe("edit");
+        group.Components.ShouldNotBeNull().Single().CustomId.ShouldBe("edit");
     }
 
     [Test]

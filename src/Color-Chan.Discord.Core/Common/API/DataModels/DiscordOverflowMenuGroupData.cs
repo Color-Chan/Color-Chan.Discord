@@ -13,5 +13,5 @@ public record DiscordOverflowMenuGroupData
 
     /// <inheritdoc cref="IDiscordOverflowMenuGroup.Components" />
     [JsonPropertyName("components")]
-    public IEnumerable<DiscordComponentData> Components { get; init; } = [];
+    public IEnumerable<DiscordComponentData>? Components { get; init; }
 }

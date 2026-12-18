@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -20,10 +19,10 @@ public record DiscordCollapsibleItem : IDiscordCollapsibleItem
     ///     Initializes a new <see cref="DiscordCollapsibleItem" /> from its data model.
     /// </summary>
     /// <param name="data">The data needed to create the <see cref="DiscordCollapsibleItem" />.</param>
-    /// <exception cref="ArgumentException">Thrown when the data model has no label.</exception>
     public DiscordCollapsibleItem(DiscordComponentItemData data)
     {
-        Label = data.Label ?? throw new ArgumentException("A collapsible item must have a label.", nameof(data));
+        // Don't throw on received data, a partial payload should not make the whole interaction fail to parse.
+        Label = data.Label ?? string.Empty;
         Description = data.Description;
         Expanded = data.Expanded;
         Components = data.Components?.Select(componentData => new DiscordComponent(componentData)).Cast<IDiscordComponent>().ToList() ?? [];

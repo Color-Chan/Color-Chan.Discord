@@ -22,7 +22,8 @@ public record DiscordOverflowMenuGroup : IDiscordOverflowMenuGroup
     public DiscordOverflowMenuGroup(DiscordOverflowMenuGroupData data)
     {
         Label = data.Label;
-        Components = data.Components.Select(componentData => new DiscordComponent(componentData)).Cast<IDiscordComponent>().ToList();
+        // System.Text.Json writes an explicit null over the default, so guard against it on received data.
+        Components = data.Components?.Select(componentData => new DiscordComponent(componentData)).Cast<IDiscordComponent>().ToList() ?? [];
     }
 
     /// <inheritdoc />

@@ -146,10 +146,44 @@ public class DiscordComponentTests
         // Assert
         var group = data.Groups.ShouldNotBeNull().Single();
         group.Label.ShouldBe("Moderation");
-        var item = group.Components.Single();
+        var item = group.Components.ShouldNotBeNull().Single();
         item.Type.ShouldBe(DiscordComponentType.MenuActionItem);
         item.CustomId.ShouldBe("ban");
         item.Style.ShouldBe((int)DiscordMenuActionItemStyle.Danger);
+    }
+
+    [Test]
+    public void Should_not_throw_on_a_received_collapsible_item_without_label()
+    {
+        // Arrange
+        var data = new DiscordComponentData
+        {
+            Type = DiscordComponentType.Collapsible,
+            Items = [new DiscordComponentItemData { Components = [new DiscordComponentData { Type = DiscordComponentType.TextDisplay }] }]
+        };
+
+        // Act
+        var component = new DiscordComponent(data);
+
+        // Assert
+        component.CollapsibleItems.ShouldNotBeNull().Single().Label.ShouldBeEmpty();
+    }
+
+    [Test]
+    public void Should_not_throw_on_a_received_overflow_menu_group_without_components()
+    {
+        // Arrange
+        var data = new DiscordComponentData
+        {
+            Type = DiscordComponentType.OverflowMenu,
+            Groups = [new DiscordOverflowMenuGroupData { Label = "Empty", Components = null }]
+        };
+
+        // Act
+        var component = new DiscordComponent(data);
+
+        // Assert
+        component.Groups.ShouldNotBeNull().Single().Components.ShouldBeEmpty();
     }
 
     [Test]

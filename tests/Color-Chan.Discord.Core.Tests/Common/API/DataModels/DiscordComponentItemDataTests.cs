@@ -130,10 +130,10 @@ public class DiscordComponentItemDataTests
         var groups = component.ShouldNotBeNull().Groups.ShouldNotBeNull().ToList();
         groups.Count.ShouldBe(2);
         groups[0].Label.ShouldBe("Moderation");
-        var items = groups[0].Components.ToList();
+        var items = groups[0].Components.ShouldNotBeNull().ToList();
         items[0].CustomId.ShouldBe("kick");
         items[1].MenuActionItemStyle.ShouldBe(DiscordMenuActionItemStyle.Danger);
         groups[1].Label.ShouldBeNull();
-        groups[1].Components.Single().Url.ShouldBe("https://example.com");
+        groups[1].Components.ShouldNotBeNull().Single().Url.ShouldBe("https://example.com");
     }
 }
