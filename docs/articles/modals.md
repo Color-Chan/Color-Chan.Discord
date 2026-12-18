@@ -7,14 +7,14 @@ The modal types live in these namespaces:
 
 - `Color_Chan.Discord.Commands.MessageBuilders`: `ModalBuilder`
 - `Color_Chan.Discord.Commands.MessageBuilders.Components`: `LabelComponentBuilder`, `TextInputComponentBuilder`,
-  `TextDisplayComponentBuilder`
+  `ColorPickerComponentBuilder`, `TextDisplayComponentBuilder`
 - `Color_Chan.Discord.Commands.Attributes`: `ModalAttribute`
 - `Color_Chan.Discord.Commands.Modules`: `ModalInteractionModule`
 
 ## Opening a modal
 
-Return the modal from a slash command or a component. A modal holds 1 to 5 top-level components: labels with a text
-input, and text displays.
+Return the modal from a slash command or a component. A modal holds 1 to 5 top-level components: labels with an input
+component, and text displays.
 
 ```csharp
 public class FeedbackCommands : SlashCommandModule
@@ -74,6 +74,41 @@ Modal handlers are registered by `RegisterSlashCommandsAsync`, together with you
 modal handlers can not use the same custom id.
 
 A modal submit can not be answered with another modal. Returning one is handled as a failed interaction.
+
+## Color picker
+
+A color picker lets the user pick a color. Like a text input, it goes inside a label. `WithDefaultColor` pre-selects a
+color, for example the current color of a role. Discord does not support transparency, so the alpha channel is ignored.
+
+```csharp
+var colorPicker = new ColorPickerComponentBuilder()
+                  .WithCustomId("role_color")
+                  .WithDefaultColor(role.Color)
+                  .Build();
+
+var modal = new ModalBuilder()
+            .WithCustomId($"recolor;{role.Id}")
+            .WithTitle("Change role color")
+            .WithComponent(new LabelComponentBuilder().WithLabel("New color").WithComponent(colorPicker).Build())
+            .Build();
+```
+
+Read the picked color with `Context.GetColorPickerValue`. It returns a `System.Drawing.Color`, so you can pass it
+straight to a role update:
+
+```csharp
+[Modal("recolor")]
+public async Task<Result<IDiscordInteractionResponse>> RecolorAsync()
+{
+    var color = Context.GetColorPickerValue("role_color");
+    // ...
+}
+```
+
+`GetColorPickerValue` returns `null` when an optional color picker (`WithRequired(false)`) was left empty, and when
+the modal has no color picker with that custom id.
+
+See the `samples/ColorPicker` project for a full example that changes the color of a role.
 
 ## Custom id arguments
 

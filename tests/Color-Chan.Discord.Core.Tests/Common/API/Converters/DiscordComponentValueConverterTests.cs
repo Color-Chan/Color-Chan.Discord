@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -128,6 +129,76 @@ public class DiscordComponentValueConverterTests
         value.AsString().ShouldBeNull();
         value.AsBoolean().ShouldBeNull();
         value.AsInt32().ShouldBeNull();
+        value.AsColor().ShouldBeNull();
+    }
+
+    [Test]
+    public void Should_read_color_value()
+    {
+        // Act
+        var value = Deserialize("""{ "value": 16711680 }""");
+
+        // Assert
+        var color = value.ShouldNotBeNull().AsColor().ShouldNotBeNull();
+        color.ToArgb().ShouldBe(Color.Red.ToArgb());
+        color.A.ShouldBe((byte)255);
+    }
+
+    [TestCase("\"text\"")]
+    [TestCase("-1")]
+    [TestCase("16777216")]
+    public void Should_return_null_color_for_non_rgb_value(string json)
+    {
+        // Act
+        var value = Deserialize($$"""{ "value": {{json}} }""");
+
+        // Assert
+        value.ShouldNotBeNull().AsColor().ShouldBeNull();
+    }
+
+    [Test]
+    public void Should_write_color_created_with_from_color_as_rgb_integer()
+    {
+        // Arrange
+        var holder = new ValueHolder { Value = DiscordComponentValue.FromColor(Color.FromArgb(128, 255, 0, 0)) };
+
+        // Act
+        var serialized = JsonSerializer.Serialize(holder);
+
+        // Assert
+        serialized.ShouldBe("""{"value":16711680}""");
+    }
+
+    [Test]
+    public void Should_read_color_picker_from_modal_submit()
+    {
+        // Arrange
+        const string json = """{ "type": 28, "id": 2, "custom_id": "color", "value": 255 }""";
+
+        // Act
+        var component = JsonSerializer.Deserialize<DiscordComponentData>(json);
+
+        // Assert
+        component.ShouldNotBeNull().Type.ShouldBe(DiscordComponentType.ColorPicker);
+        component.Value.ShouldNotBeNull().AsColor().ShouldNotBeNull().ToArgb().ShouldBe(Color.Blue.ToArgb());
+    }
+
+    [Test]
+    public void Should_write_color_picker_default_and_skip_it_when_unset()
+    {
+        // Arrange
+        var options = new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull };
+        var withDefault = new DiscordComponentData { Type = DiscordComponentType.ColorPicker, CustomId = "color", Default = DiscordComponentValue.FromColor(Color.Lime) };
+        var withoutDefault = withDefault with { Default = null };
+
+        // Act
+        var serializedWithDefault = JsonSerializer.Serialize(withDefault, options);
+        var serializedWithoutDefault = JsonSerializer.Serialize(withoutDefault, options);
+
+        // Assert
+        serializedWithDefault.ShouldContain("\"type\":28");
+        serializedWithDefault.ShouldContain("\"default\":65280");
+        serializedWithoutDefault.ShouldNotContain("\"default\"");
     }
 
     private static DiscordComponentValue? Deserialize(string json)

@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.Converters;
@@ -9,14 +10,18 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 ///     group), a boolean (checkbox) or an integer (color picker).
 /// </summary>
 /// <remarks>
-///     Use <see cref="AsString" />, <see cref="AsBoolean" /> or <see cref="AsInt32" /> to read the value as the type
-///     of the component. <see cref="Raw" /> gives access to value shapes that have no typed accessor yet.
+///     Use <see cref="AsString" />, <see cref="AsBoolean" />, <see cref="AsInt32" /> or <see cref="AsColor" /> to read
+///     the value as the type of the component. <see cref="Raw" /> gives access to value shapes that have no typed
+///     accessor yet.
 ///     A default instance holds no value: its <see cref="Raw" /> is <see cref="JsonValueKind.Undefined" />, it is
 ///     written as JSON null and <see cref="ToString" /> returns an empty string.
 /// </remarks>
 [JsonConverter(typeof(DiscordComponentValueConverter))]
 public readonly struct DiscordComponentValue
 {
+    private const int MaxRgbValue = 0xFFFFFF;
+    private const int OpaqueAlpha = unchecked((int)0xFF000000);
+
     /// <summary>
     ///     Initializes a new instance of <see cref="DiscordComponentValue" />.
     /// </summary>
@@ -39,6 +44,16 @@ public readonly struct DiscordComponentValue
     public static DiscordComponentValue FromString(string value)
     {
         return new DiscordComponentValue(JsonSerializer.SerializeToElement(value));
+    }
+
+    /// <summary>
+    ///     Creates an RGB integer value, for example to pre-select a color in a color picker.
+    /// </summary>
+    /// <param name="color">The color. Its alpha channel is ignored, Discord does not support transparency.</param>
+    /// <returns>The <see cref="DiscordComponentValue" /> holding the RGB integer.</returns>
+    public static DiscordComponentValue FromColor(Color color)
+    {
+        return new DiscordComponentValue(JsonSerializer.SerializeToElement(color.ToArgb() & MaxRgbValue));
     }
 
     /// <summary>
@@ -71,6 +86,21 @@ public readonly struct DiscordComponentValue
     public int? AsInt32()
     {
         return Raw.ValueKind == JsonValueKind.Number && Raw.TryGetInt32(out var value) ? value : null;
+    }
+
+    /// <summary>
+    ///     Reads the value as an opaque color, as sent by color pickers.
+    /// </summary>
+    /// <returns>The color, or null when the value is not an RGB integer between 0 and 16777215.</returns>
+    public Color? AsColor()
+    {
+        var rgb = AsInt32();
+        if (rgb is null or < 0 or > MaxRgbValue)
+        {
+            return null;
+        }
+
+        return Color.FromArgb(OpaqueAlpha | rgb.Value);
     }
 
     /// <inheritdoc />
