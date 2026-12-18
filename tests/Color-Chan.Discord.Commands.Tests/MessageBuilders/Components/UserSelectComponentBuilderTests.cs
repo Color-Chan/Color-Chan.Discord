@@ -201,6 +201,16 @@ public class UserSelectComponentBuilderTests
     }
 
     [Test]
+    public void Should_throw_for_duplicate_default_user()
+    {
+        // Arrange
+        var builder = new UserSelectComponentBuilder().AddDefaultUser(1);
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.AddDefaultUser(1));
+    }
+
+    [Test]
     public void Should_throw_when_custom_id_is_not_set()
     {
         // Act & Assert

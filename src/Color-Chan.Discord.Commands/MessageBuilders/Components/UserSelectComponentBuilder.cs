@@ -27,6 +27,7 @@ public class UserSelectComponentBuilder : BaseSelectMenuComponentBuilder<UserSel
     ///     The updated <see cref="UserSelectComponentBuilder" />.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when there already are 25 default values.</exception>
+    /// <exception cref="ArgumentException">Thrown when the user already is a default value.</exception>
     public UserSelectComponentBuilder AddDefaultUser(ulong userId)
     {
         AddDefaultValue(userId, DiscordSelectDefaultValueType.User);

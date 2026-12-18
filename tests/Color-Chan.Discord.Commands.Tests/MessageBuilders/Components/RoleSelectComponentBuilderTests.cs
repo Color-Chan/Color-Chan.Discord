@@ -85,6 +85,16 @@ public class RoleSelectComponentBuilderTests
     }
 
     [Test]
+    public void Should_throw_for_duplicate_default_role()
+    {
+        // Arrange
+        var builder = new RoleSelectComponentBuilder().AddDefaultRole(1);
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.AddDefaultRole(1));
+    }
+
+    [Test]
     public void Should_throw_when_default_roles_exceed_max_values()
     {
         // Arrange

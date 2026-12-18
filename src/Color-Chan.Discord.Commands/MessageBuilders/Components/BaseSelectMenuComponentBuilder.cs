@@ -157,11 +157,17 @@ public abstract class BaseSelectMenuComponentBuilder<T> : BaseComponentBuilder<T
     /// <param name="id">The ID of the user, role or channel.</param>
     /// <param name="type">The type of the entity <paramref name="id" /> points to.</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when there already are 25 default values.</exception>
+    /// <exception cref="ArgumentException">Thrown when the same ID and type already is a default value.</exception>
     protected void AddDefaultValue(ulong id, DiscordSelectDefaultValueType type)
     {
         if (_defaultValues.Count >= MaxDefaultValues)
         {
             throw new ArgumentOutOfRangeException(nameof(id), $"A select menu can not have more than {MaxDefaultValues} default values.");
+        }
+
+        if (_defaultValues.Exists(value => value.Id == id && value.Type == type))
+        {
+            throw new ArgumentException($"The {type} with ID {id} already is a default value.", nameof(id));
         }
 
         _defaultValues.Add(new DiscordSelectDefaultValue(id, type));

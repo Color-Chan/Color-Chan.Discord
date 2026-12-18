@@ -27,6 +27,7 @@ public class RoleSelectComponentBuilder : BaseSelectMenuComponentBuilder<RoleSel
     ///     The updated <see cref="RoleSelectComponentBuilder" />.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when there already are 25 default values.</exception>
+    /// <exception cref="ArgumentException">Thrown when the role already is a default value.</exception>
     public RoleSelectComponentBuilder AddDefaultRole(ulong roleId)
     {
         AddDefaultValue(roleId, DiscordSelectDefaultValueType.Role);
