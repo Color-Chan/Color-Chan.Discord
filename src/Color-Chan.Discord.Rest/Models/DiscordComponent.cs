@@ -55,6 +55,7 @@ public record DiscordComponent : IDiscordComponent
         Required = data.Required;
         Value = data.Value;
         Values = data.Values;
+        Default = data.Default;
     }
 
     /// <inheritdoc />
@@ -148,6 +149,9 @@ public record DiscordComponent : IDiscordComponent
     public IReadOnlyList<string>? Values { get; init; }
 
     /// <inheritdoc />
+    public DiscordComponentValue? Default { get; init; }
+
+    /// <inheritdoc />
     public DiscordComponentData ToDataModel()
     {
         return new DiscordComponentData
@@ -165,6 +169,7 @@ public record DiscordComponent : IDiscordComponent
             Required = Required,
             Value = Value,
             Values = Values,
+            Default = Default,
             ChildComponents = ChildComponents?.Select(x => x.ToDataModel()),
             CustomId = CustomId,
             SelectOptions = SelectOptions?.Select(x => x.ToDataModel()),

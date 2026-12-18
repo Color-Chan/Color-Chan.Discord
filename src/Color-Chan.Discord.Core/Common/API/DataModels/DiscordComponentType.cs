@@ -84,5 +84,10 @@ public enum DiscordComponentType
     /// <summary>
     ///     Container that gives a modal component a label and an optional description.
     /// </summary>
-    Label = 18
+    Label = 18,
+
+    /// <summary>
+    ///     Lets the user pick a color in a modal. Can only be used inside a <see cref="Label" />.
+    /// </summary>
+    ColorPicker = 28
 }

@@ -143,4 +143,8 @@ public record DiscordComponentData
     /// <inheritdoc cref="IDiscordComponent.Values" />
     [JsonPropertyName("values")]
     public IReadOnlyList<string>? Values { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.Default" />
+    [JsonPropertyName("default")]
+    public DiscordComponentValue? Default { get; init; }
 }

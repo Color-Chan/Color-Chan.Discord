@@ -174,6 +174,15 @@ public interface IDiscordComponent
     IReadOnlyList<string>? Values { get; init; }
 
     /// <summary>
+    ///     The value pre-selected when the modal opens: an RGB integer for color pickers.
+    /// </summary>
+    /// <remarks>
+    ///     Create it with <see cref="DiscordComponentValue.FromColor" /> and read it with
+    ///     <see cref="DiscordComponentValue.AsColor" />.
+    /// </remarks>
+    DiscordComponentValue? Default { get; init; }
+
+    /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.
     /// </summary>
     /// <returns>
