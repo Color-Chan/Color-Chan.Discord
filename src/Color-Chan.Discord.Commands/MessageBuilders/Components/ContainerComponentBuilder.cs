@@ -59,10 +59,11 @@ public class ContainerComponentBuilder : BaseLayoutComponentBuilder<ContainerCom
                     DiscordComponentType.Section or
                     DiscordComponentType.MediaGallery or
                     DiscordComponentType.Separator or
-                    DiscordComponentType.File)
+                    DiscordComponentType.File or
+                    DiscordComponentType.Collapsible)
             ))
         {
-            throw new InvalidEnumArgumentException("Container components can only contain ActionRow, TextDisplay, Section, MediaGallery, Separator, or File components.");
+            throw new InvalidEnumArgumentException("Container components can only contain ActionRow, TextDisplay, Section, MediaGallery, Separator, File, or Collapsible components.");
         }
 
         return new DiscordComponent

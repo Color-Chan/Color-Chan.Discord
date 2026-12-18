@@ -124,4 +124,39 @@ public class ExampleCommands : SlashCommandModule
 
         return Task.FromResult(FromSuccess(responseBuilder.Build()));
     }
+
+    [SlashCommand("collapsible", "Send a collapsible example.")]
+    public Task<Result<IDiscordInteractionResponse>> CollapsibleExample()
+    {
+        var collapsibleBuilder = new CollapsibleComponentBuilder()
+            .WithItem(
+                new CollapsibleItemBuilder()
+                    .WithLabel("What is Color-Chan?")
+                    .WithDescription("A short introduction")
+                    .WithExpanded(true)
+                    .WithComponent(new TextDisplayComponentBuilder().WithContent("Color-Chan is a bot that lets users pick their own color role."))
+            )
+            .WithItem(
+                new CollapsibleItemBuilder()
+                    .WithLabel("How do I get started?")
+                    .WithComponent(new TextDisplayComponentBuilder().WithContent("Click the button below to open the website."))
+                    .WithComponent(new SeparatorComponentBuilder())
+                    .WithComponent(
+                        new ActionRowComponentBuilder()
+                            .WithSubComponent(
+                                new ButtonComponentBuilder()
+                                    .WithLabel("Website")
+                                    .WithStyle(DiscordButtonStyle.Link)
+                                    .WithUrl("https://colorchan.com/")
+                            )
+                    )
+            );
+
+        var responseBuilder = new InteractionResponseBuilder()
+            .WithMessageFlag(DiscordMessageFlags.IsComponentV2)
+            .WithComponent(new TextDisplayComponentBuilder().WithContent("# Frequently asked questions").Build())
+            .WithComponent(collapsibleBuilder.Build());
+
+        return Task.FromResult(FromSuccess(responseBuilder.Build()));
+    }
 }
