@@ -249,7 +249,8 @@ _Pvt_Extensions
 /CleanArchitecture.ndproj
 update.bat
 
-samples/ComponentsV2/appsettings.Development.json
+# Development app settings (may contain bot tokens and keys)
+appsettings.Development.json
 
 # Claude Code runtime files
 .claude/scheduled_tasks.lock
