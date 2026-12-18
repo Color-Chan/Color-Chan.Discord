@@ -65,7 +65,7 @@ public interface IDiscordComponent
     /// <summary>
     ///     The choices in the select, max 25.
     /// </summary>
-    public List<IDiscordSelectOption>? SelectOptions { get; init; }
+    List<IDiscordSelectOption>? SelectOptions { get; init; }
 
     /// <summary>
     ///     The users, roles or channels pre-selected in a user, role, mentionable or channel select. The number of
@@ -76,17 +76,17 @@ public interface IDiscordComponent
     /// <summary>
     ///     Custom placeholder text if nothing is selected, max 100 characters.
     /// </summary>
-    public string? Placeholder { get; init; }
+    string? Placeholder { get; init; }
 
     /// <summary>
     ///     The minimum number of items that must be chosen; default 1, min 0, max 25.
     /// </summary>
-    public int? MinValues { get; init; }
+    int? MinValues { get; init; }
 
     /// <summary>
     ///     The maximum number of items that can be chosen; default 1, max 25.
     /// </summary>
-    public int? MaxValues { get; init; }
+    int? MaxValues { get; init; }
 
     /// <summary>
     ///     Identifier for a purchasable SKU, only available when using premium-style buttons.

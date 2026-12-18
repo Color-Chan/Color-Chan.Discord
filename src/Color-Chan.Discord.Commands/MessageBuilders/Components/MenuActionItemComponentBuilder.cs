@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Rest.Models;
@@ -158,21 +158,33 @@ public class MenuActionItemComponentBuilder : BaseComponentBuilder<MenuActionIte
     public IDiscordComponent Build()
     {
         if (string.IsNullOrEmpty(_label))
+        {
             throw new ArgumentException("Label must be set.");
+        }
 
         if (_style == DiscordMenuActionItemStyle.Link)
         {
             if (string.IsNullOrEmpty(_url))
+            {
                 throw new ArgumentException("URL must be set for link menu action items.");
+            }
+
             if (_customId is not null)
+            {
                 throw new ArgumentException("Link menu action items can not have a custom ID.");
+            }
         }
         else
         {
             if (string.IsNullOrEmpty(_customId))
+            {
                 throw new ArgumentException("Custom ID must be set for non-link menu action items.");
+            }
+
             if (_url is not null)
+            {
                 throw new ArgumentException("Only link menu action items can have a URL.");
+            }
         }
 
         return new DiscordComponent

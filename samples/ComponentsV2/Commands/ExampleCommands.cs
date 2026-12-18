@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.MessageBuilders;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;

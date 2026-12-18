@@ -1,4 +1,4 @@
-namespace Color_Chan.Discord.Core.Common.API.DataModels;
+﻿namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     The style of a <see cref="DiscordComponentType.MenuActionItem" />.

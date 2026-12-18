@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -51,11 +51,15 @@ public class OverflowMenuComponentBuilder : BaseComponentBuilder<OverflowMenuCom
     public IDiscordComponent Build()
     {
         if (_groupBuilders.Count == 0)
+        {
             throw new ArgumentException("An overflow menu must have at least one group.");
+        }
 
         var groups = _groupBuilders.Select(groupBuilder => groupBuilder.Build()).ToList();
         if (groups.Sum(group => group.Components.Count()) > MaxTotalItemCount)
+        {
             throw new ArgumentException($"An overflow menu can not have more than {MaxTotalItemCount} items across all groups.");
+        }
 
         return new DiscordComponent
         {

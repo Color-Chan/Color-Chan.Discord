@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Linq;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;
@@ -213,7 +213,7 @@ public class CollapsibleItemBuilderTests
     public void Should_map_to_data_model()
     {
         // Arrange
-        IDiscordCollapsibleItem item = new CollapsibleItemBuilder()
+        var item = new CollapsibleItemBuilder()
             .WithLabel("FAQ")
             .WithDescription("Questions")
             .WithExpanded(false)

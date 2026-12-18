@@ -1,4 +1,4 @@
-# Collapsibles and overflow menus
+﻿# Collapsibles and overflow menus
 
 Collapsibles and overflow menus are message components. Like the other components v2 layouts, they only work in a
 message sent with the `DiscordMessageFlags.IsComponentV2` flag.

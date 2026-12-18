@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.Models;
 

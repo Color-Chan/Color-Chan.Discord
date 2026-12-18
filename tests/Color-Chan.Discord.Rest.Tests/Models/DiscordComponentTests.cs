@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Rest.Models;

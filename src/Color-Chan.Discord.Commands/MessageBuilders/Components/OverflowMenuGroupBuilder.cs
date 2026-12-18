@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -73,11 +73,15 @@ public class OverflowMenuGroupBuilder
     public IDiscordOverflowMenuGroup Build()
     {
         if (_itemBuilders.Count == 0)
+        {
             throw new ArgumentException("An overflow menu group must have at least one item.");
+        }
 
         var items = _itemBuilders.Select(itemBuilder => itemBuilder.Build()).ToList();
         if (items.Any(item => item.Type != DiscordComponentType.MenuActionItem))
+        {
             throw new ArgumentException("An overflow menu group can only contain menu action items.");
+        }
 
         return new DiscordOverflowMenuGroup
         {
