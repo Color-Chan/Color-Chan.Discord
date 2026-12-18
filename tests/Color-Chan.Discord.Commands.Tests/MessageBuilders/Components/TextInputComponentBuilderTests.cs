@@ -105,4 +105,51 @@ public class TextInputComponentBuilderTests
         // Act & Assert
         Should.Throw<ArgumentException>(() => builder.Build());
     }
+
+    [Test]
+    public void Should_throw_when_value_is_longer_than_max_length()
+    {
+        // Arrange
+        var builder = new TextInputComponentBuilder()
+            .WithCustomId("name")
+            .WithStyle(DiscordTextInputStyle.Short)
+            .WithMaxLength(10)
+            .WithValue(new string('a', 11));
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.Build());
+    }
+
+    [Test]
+    public void Should_throw_when_value_is_shorter_than_min_length()
+    {
+        // Arrange
+        var builder = new TextInputComponentBuilder()
+            .WithCustomId("name")
+            .WithStyle(DiscordTextInputStyle.Short)
+            .WithMinLength(5)
+            .WithValue("abc");
+
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => builder.Build());
+    }
+
+    [TestCase(5)]
+    [TestCase(10)]
+    public void Should_build_when_value_length_is_within_bounds(int length)
+    {
+        // Arrange
+        var builder = new TextInputComponentBuilder()
+            .WithCustomId("name")
+            .WithStyle(DiscordTextInputStyle.Short)
+            .WithMinLength(5)
+            .WithMaxLength(10)
+            .WithValue(new string('a', length));
+
+        // Act
+        var component = builder.Build();
+
+        // Assert
+        component.Value.ShouldNotBeNull().AsString()!.Length.ShouldBe(length);
+    }
 }
