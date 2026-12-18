@@ -79,7 +79,8 @@ public abstract class BaseSelectMenuComponentBuilder<T> : BaseComponentBuilder<T
     ///     Sets the minimum number of values that must be selected. Discord's default is 1.
     /// </summary>
     /// <remarks>
-    ///     0 is only allowed when the select menu is explicitly not required, see <see cref="WithRequired" />.
+    ///     0 is not allowed when the select menu is explicitly required with <see cref="WithRequired" />.
+    ///     In a message 0 is always allowed, there <c>required</c> is not used.
     /// </remarks>
     /// <param name="minValues">The minimum number of values, 0-25.</param>
     /// <returns>
@@ -173,7 +174,7 @@ public abstract class BaseSelectMenuComponentBuilder<T> : BaseComponentBuilder<T
     /// </returns>
     /// <exception cref="ArgumentException">
     ///     Thrown when the custom ID is not set, when the minimum number of values is larger than the maximum,
-    ///     when the minimum is 0 while the select menu is not explicitly optional,
+    ///     when the minimum is 0 while the select menu is explicitly required,
     ///     or when the number of default values is outside the minimum and maximum number of values.
     /// </exception>
     protected IDiscordComponent BuildSelectMenu(DiscordComponentType type)
@@ -190,9 +191,9 @@ public abstract class BaseSelectMenuComponentBuilder<T> : BaseComponentBuilder<T
             throw new ArgumentException($"The minimum number of values ({effectiveMinValues}) can not be larger than the maximum number of values ({effectiveMaxValues}).");
         }
 
-        if (_minValues == 0 && _required != false)
+        if (_minValues == 0 && _required == true)
         {
-            throw new ArgumentException("The minimum number of values can only be 0 when the select menu is not required.");
+            throw new ArgumentException("The minimum number of values can not be 0 when the select menu is required.");
         }
 
         if (_defaultValues.Count > 0 && _defaultValues.Count < effectiveMinValues)

@@ -134,7 +134,6 @@ public class UserSelectComponentBuilderTests
         // Act
         var component = new UserSelectComponentBuilder()
             .WithCustomId("users")
-            .WithRequired(false)
             .WithMinValues(minValues)
             .WithMaxValues(25)
             .Build();
@@ -229,13 +228,25 @@ public class UserSelectComponentBuilderTests
     }
 
     [Test]
-    public void Should_throw_when_min_values_is_zero_and_required_is_not_set()
+    public void Should_allow_zero_min_values_when_required_is_not_set()
     {
-        // Arrange
-        var builder = new UserSelectComponentBuilder().WithCustomId("users").WithMinValues(0);
+        // Act
+        var component = new UserSelectComponentBuilder().WithCustomId("users").WithMinValues(0).Build();
 
-        // Act & Assert
-        Should.Throw<ArgumentException>(() => builder.Build());
+        // Assert
+        component.MinValues.ShouldBe(0);
+        component.Required.ShouldBeNull();
+    }
+
+    [Test]
+    public void Should_allow_zero_min_values_when_not_required()
+    {
+        // Act
+        var component = new UserSelectComponentBuilder().WithCustomId("users").WithMinValues(0).WithRequired(false).Build();
+
+        // Assert
+        component.MinValues.ShouldBe(0);
+        component.Required.ShouldBe(false);
     }
 
     [Test]

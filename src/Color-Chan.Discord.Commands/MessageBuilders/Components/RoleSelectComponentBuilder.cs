@@ -36,7 +36,7 @@ public class RoleSelectComponentBuilder : BaseSelectMenuComponentBuilder<RoleSel
     /// <inheritdoc />
     /// <exception cref="ArgumentException">
     ///     Thrown when the custom ID is not set, when the minimum number of values is larger than the maximum,
-    ///     when the minimum is 0 while the role select is not explicitly optional,
+    ///     when the minimum is 0 while the role select is explicitly required,
     ///     or when the number of default roles is outside the minimum and maximum number of values.
     /// </exception>
     public IDiscordComponent Build()
