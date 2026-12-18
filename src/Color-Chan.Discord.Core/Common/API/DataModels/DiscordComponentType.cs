@@ -103,6 +103,24 @@ public enum DiscordComponentType
     Checkbox = 23,
 
     /// <summary>
+    ///     Groups components into items the user can expand and collapse. Can be used at the top level of a message or
+    ///     inside a <see cref="Container" />. Expanding or collapsing an item does not send an interaction.
+    /// </summary>
+    Collapsible = 24,
+
+    /// <summary>
+    ///     A button that opens a menu of <see cref="MenuActionItem" />s, which can be grouped. Can only be used inside an
+    ///     <see cref="ActionRow" /> or as the accessory of a <see cref="Section" />.
+    /// </summary>
+    OverflowMenu = 25,
+
+    /// <summary>
+    ///     An action in an <see cref="OverflowMenu" />. Clicking a non-link item sends an interaction, like a
+    ///     <see cref="Button" />.
+    /// </summary>
+    MenuActionItem = 26,
+
+    /// <summary>
     ///     Lets the user pick a color in a modal. Can only be used inside a <see cref="Label" />.
     /// </summary>
     ColorPicker = 28

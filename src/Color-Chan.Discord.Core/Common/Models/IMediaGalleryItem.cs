@@ -12,22 +12,22 @@ public interface IMediaGalleryItem
     ///     A url or attachment.
     /// </summary>
     IDiscordUnfurledMediaItem Media { get; init; }
-    
+
     /// <summary>
     ///     Alt text for the media.
     /// </summary>
     string? Description { get; init; }
-    
+
     /// <summary>
     ///     Whether the media should be a spoiler (or blurred out). Defaults to false.
     /// </summary>
     bool? Spoiler { get; init; }
-    
+
     /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.
     /// </summary>
     /// <returns>
-    ///     The converted <see cref="MediaGalleryItemData" />.
+    ///     The converted <see cref="DiscordComponentItemData" />.
     /// </returns>
-    MediaGalleryItemData ToDataModel();
+    DiscordComponentItemData ToDataModel();
 }

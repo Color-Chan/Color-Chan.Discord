@@ -55,7 +55,7 @@ public class MediaGalleryComponentBuilder : BaseComponentBuilder<MediaGalleryCom
         {
             Id = Id,
             Type = DiscordComponentType.MediaGallery,
-            Items = Items
+            MediaGalleryItems = Items
         };
     }
 }
