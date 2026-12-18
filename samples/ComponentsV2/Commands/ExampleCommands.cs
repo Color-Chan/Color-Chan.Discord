@@ -159,4 +159,75 @@ public class ExampleCommands : SlashCommandModule
 
         return Task.FromResult(FromSuccess(responseBuilder.Build()));
     }
+
+    [SlashCommand("overflow", "Send an overflow menu example.")]
+    public Task<Result<IDiscordInteractionResponse>> OverflowMenuExample()
+    {
+        // An overflow menu as the accessory of a section.
+        var sectionBuilder = new SectionComponentBuilder()
+            .WithSubComponent(new TextDisplayComponentBuilder().WithContent("# Release notes V1.0.0"))
+            .WithSubComponent(new TextDisplayComponentBuilder().WithContent("Use the menu on the right to manage this post."))
+            .WithAccessory(
+                new OverflowMenuComponentBuilder()
+                    .WithGroup(
+                        new OverflowMenuGroupBuilder()
+                            .WithLabel("Manage")
+                            .WithItem(CreateMenuAction("edit", "Edit", "Change the release notes"))
+                            .WithItem(CreateMenuAction("delete", "Delete", "This can not be undone", DiscordMenuActionItemStyle.Danger))
+                    )
+                    .WithGroup(
+                        new OverflowMenuGroupBuilder()
+                            .WithItem(
+                                new MenuActionItemComponentBuilder()
+                                    .WithLabel("Open website")
+                                    .WithStyle(DiscordMenuActionItemStyle.Link)
+                                    .WithUrl("https://colorchan.com/")
+                            )
+                    )
+            );
+
+        // Buttons and overflow menus can be mixed in an action row, up to 5 combined.
+        var actionRowBuilder = new ActionRowComponentBuilder()
+            .WithSubComponent(
+                new ButtonComponentBuilder()
+                    .WithLabel("Click Me!")
+                    .WithStyle(DiscordButtonStyle.Primary)
+                    .WithCustomId($"{ExampleButtonComponent.ButtonId};1")
+            )
+            .WithSubComponent(
+                new OverflowMenuComponentBuilder()
+                    .WithGroup(
+                        new OverflowMenuGroupBuilder()
+                            .WithItem(CreateMenuAction("pin", "Pin"))
+                            .WithItem(CreateMenuAction("share", "Share"))
+                    )
+            );
+
+        var responseBuilder = new InteractionResponseBuilder()
+            .WithMessageFlag(DiscordMessageFlags.IsComponentV2)
+            .WithComponent(sectionBuilder.Build())
+            .WithComponent(actionRowBuilder.Build());
+
+        return Task.FromResult(FromSuccess(responseBuilder.Build()));
+    }
+
+    private static MenuActionItemComponentBuilder CreateMenuAction(
+        string action,
+        string label,
+        string? description = null,
+        DiscordMenuActionItemStyle style = DiscordMenuActionItemStyle.Default
+    )
+    {
+        var builder = new MenuActionItemComponentBuilder()
+            .WithCustomId($"{ExampleMenuActionComponent.MenuActionId};{action}")
+            .WithLabel(label)
+            .WithStyle(style);
+
+        if (description is not null)
+        {
+            builder.WithDescription(description);
+        }
+
+        return builder;
+    }
 }
