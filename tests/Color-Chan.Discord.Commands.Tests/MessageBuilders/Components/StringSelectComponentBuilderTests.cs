@@ -279,13 +279,17 @@ public class StringSelectComponentBuilderTests
     }
 
     [Test]
-    public void Should_throw_for_zero_min_values_when_required_is_not_set()
+    public void Should_allow_zero_min_values_when_required_is_not_set()
     {
         // Arrange
         var builder = CreateValidBuilder().WithMinValues(0);
 
-        // Act & Assert
-        Should.Throw<ArgumentException>(() => builder.Build());
+        // Act
+        var component = builder.Build();
+
+        // Assert
+        component.MinValues.ShouldBe(0);
+        component.Required.ShouldBeNull();
     }
 
     [Test]

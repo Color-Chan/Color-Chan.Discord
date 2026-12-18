@@ -79,7 +79,10 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     /// <summary>
     ///     Sets the minimum number of options that must be selected. Discord's default is 1.
     /// </summary>
-    /// <param name="minValues">The minimum number of selected options, 0-25. 0 is only allowed when the select is not required.</param>
+    /// <param name="minValues">The minimum number of selected options, 
+    ///     0-25. 0 lets the user clear their selection. In a modal, 0 also needs <c>WithRequired(false)</c>,
+    ///     because Discord's default for required is true there.
+    /// </param>
     /// <returns>
     ///     The updated <see cref="StringSelectComponentBuilder" />.
     /// </returns>
@@ -223,8 +226,8 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
             throw new ArgumentException($"The minimum number of values ({effectiveMin}) can not be larger than the maximum number of values ({effectiveMax}).");
         if (effectiveMax > _options.Count)
             throw new ArgumentException($"The maximum number of values ({effectiveMax}) can not be larger than the number of options ({_options.Count}).");
-        if (effectiveMin == 0 && _required != false)
-            throw new ArgumentException("The minimum number of values can only be 0 when the string select is not required.");
+        if (effectiveMin == 0 && _required == true)
+            throw new ArgumentException("The minimum number of values can not be 0 when the string select is required.");
 
         var defaultCount = _options.Count(option => option.Default == true);
         if (defaultCount > effectiveMax)
