@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord Media Gallery Item Data API model.
-///     Docs: https://discord.com/developers/docs/components/reference#media-gallery-media-gallery-item-structure
+///     Docs: https://docs.discord.com/developers/components/reference#media-gallery-media-gallery-item-structure
 /// </summary>
 public interface IMediaGalleryItem
 {

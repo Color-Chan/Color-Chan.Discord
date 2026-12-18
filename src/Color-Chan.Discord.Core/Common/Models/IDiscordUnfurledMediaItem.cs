@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord Unfurled Media Item Data API model.
-///     Docs: https://discord.com/developers/docs/components/reference#unfurled-media-item-structure
+///     Docs: https://docs.discord.com/developers/components/reference#unfurled-media-item
 /// </summary>
 public interface IDiscordUnfurledMediaItem
 {

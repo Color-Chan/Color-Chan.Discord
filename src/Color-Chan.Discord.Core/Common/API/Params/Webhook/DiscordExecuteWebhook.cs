@@ -7,7 +7,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Webhook;
 
 /// <summary>
 ///     Represents a discord Execute Webhook API request model.
-///     Docs: https://discord.com/developers/docs/resources/webhook#webhook-object-jsonform-params
+///     Docs: https://docs.discord.com/developers/resources/webhook#execute-webhook
 /// </summary>
 public record DiscordExecuteWebhook
 {

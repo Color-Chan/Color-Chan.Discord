@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Reaction Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#reaction-object-reaction-structure
+///     Docs: https://docs.discord.com/developers/resources/message#reaction-object
 /// </summary>
 public interface IDiscordReaction
 {

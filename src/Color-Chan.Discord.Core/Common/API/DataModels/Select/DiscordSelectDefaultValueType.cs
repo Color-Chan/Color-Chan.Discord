@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels.Select;
 
 /// <summary>
 ///     The type of the entity a select default value points to.
-///     Docs: https://discord.com/developers/docs/components/reference#user-select-select-default-value-structure
+///     Docs: https://docs.discord.com/developers/components/reference#user-select-select-default-value-structure
 /// </summary>
 [JsonConverter(typeof(JsonStringEnumConverter<DiscordSelectDefaultValueType>))]
 public enum DiscordSelectDefaultValueType

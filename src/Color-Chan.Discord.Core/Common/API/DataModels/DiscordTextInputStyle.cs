@@ -2,7 +2,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord text input style API model.
-///     Docs: https://discord.com/developers/docs/components/reference#text-input-text-input-styles
+///     Docs: https://docs.discord.com/developers/components/reference#text-input-text-input-styles
 /// </summary>
 public enum DiscordTextInputStyle
 {

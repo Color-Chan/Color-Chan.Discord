@@ -2,7 +2,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord Attachment Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#attachment-object-attachment-structure
+///     Docs: https://docs.discord.com/developers/resources/message#attachment-object
 /// </summary>
 public interface IDiscordAttachment
 {

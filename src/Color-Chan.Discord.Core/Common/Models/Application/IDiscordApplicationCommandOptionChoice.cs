@@ -3,7 +3,7 @@
 /// <summary>
 ///     Represents a discord Application Command Option Choice Structure API model.
 ///     Docs:
-///     https://discord.com/developers/docs/interactions/application-commands#application-command-object-application-command-option-choice-structure
+///     https://docs.discord.com/developers/interactions/application-commands#application-command-object-application-command-option-choice-structure
 /// </summary>
 public interface IDiscordApplicationCommandOptionChoice
 {

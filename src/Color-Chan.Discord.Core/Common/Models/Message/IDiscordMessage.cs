@@ -10,7 +10,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Message;
 
 /// <summary>
 ///     Represents a discord Message Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#message-object-message-structure
+///     Docs: https://docs.discord.com/developers/resources/message#message-object
 /// </summary>
 public interface IDiscordMessage
 {

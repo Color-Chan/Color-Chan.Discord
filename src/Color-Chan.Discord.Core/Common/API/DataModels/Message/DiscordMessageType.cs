@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Message Types API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#message-object-message-types
+///     Docs: https://docs.discord.com/developers/resources/message#message-object-message-types
 /// </summary>
 public enum DiscordMessageType
 {

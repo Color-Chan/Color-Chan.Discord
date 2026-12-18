@@ -12,7 +12,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Interaction;
 ///     and is the same for Slash Commands and other future interaction types (such as Message Components).
 ///     Represents a discord Interaction Structure API model.
 ///     Docs:
-///     https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-interaction-structure
+///     https://docs.discord.com/developers/interactions/receiving-and-responding#interaction-object-interaction-structure
 /// </summary>
 public interface IDiscordInteraction
 {

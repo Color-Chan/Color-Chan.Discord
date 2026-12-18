@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Entitlement;
 
 /// <summary>
 ///     Represents a Discord entitlement.
-///     Docs: https://discord.com/developers/docs/game-sdk/store#data-models-entitlement-struct
+///     Docs: https://docs.discord.com/developers/resources/entitlement#entitlement-object
 /// </summary>
 public interface IDiscordEntitlement
 {

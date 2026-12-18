@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord component types API model.
-///     Docs: https://discord.com/developers/docs/components/reference#component-object-component-types
+///     Docs: https://docs.discord.com/developers/components/reference#component-object-component-types
 /// </summary>
 public enum DiscordComponentType
 {

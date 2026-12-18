@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord Session start limit Structure API model.
-///     Docs: https://discord.com/developers/docs/topics/gateway#session-start-limit-object-session-start-limit-structure
+///     Docs: https://docs.discord.com/developers/events/gateway#session-start-limit-object
 /// </summary>
 public record DiscordSessionStartLimitData
 {

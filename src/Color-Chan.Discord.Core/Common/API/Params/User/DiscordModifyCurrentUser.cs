@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.User;
 
 /// <summary>
 ///     Represents a Modify Current User parameter model.
-///     Docs: https://discord.com/developers/docs/resources/user#connection-object-json-params
+///     Docs: https://docs.discord.com/developers/resources/user#modify-current-user
 /// </summary>
 public class DiscordModifyCurrentUser
 {

@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Interaction Types API model.
-///     Docs: https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-interaction-type
+///     Docs: https://docs.discord.com/developers/interactions/receiving-and-responding#interaction-object-interaction-type
 /// </summary>
 public enum DiscordInteractionRequestType : byte
 {

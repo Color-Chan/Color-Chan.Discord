@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord Allowed Mentions Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#allowed-mentions-object-allowed-mentions-structure
+///     Docs: https://docs.discord.com/developers/resources/message#allowed-mentions-object
 /// </summary>
 public interface IDiscordAllowedMentions
 {

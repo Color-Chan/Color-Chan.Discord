@@ -3,7 +3,7 @@
 /// <summary>
 ///     Represents a discord Application Command Permission Type API model.
 ///     Docs:
-///     https://discord.com/developers/docs/interactions/application-commands#application-command-permissions-object-application-command-permission-type
+///     https://docs.discord.com/developers/interactions/application-commands#application-command-permissions-object-application-command-permission-type
 /// </summary>
 public enum DiscordPermissionTargetType
 {

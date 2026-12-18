@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord Sticker Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/sticker#sticker-object-sticker-structure
+///     Docs: https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-structure
 /// </summary>
 public record DiscordStickerData
 {

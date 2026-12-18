@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Button Structure API model.
-///     Docs: https://discord.com/developers/docs/interactions/message-components#button-object-button-structure
+///     Docs: https://docs.discord.com/developers/components/reference#button-button-styles
 /// </summary>
 public enum DiscordButtonStyle
 {

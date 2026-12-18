@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Select;
 /// <summary>
 ///     Represents a discord Select Default Value Structure API model. It pre-selects a user, role or channel in a
 ///     user, role, mentionable or channel select.
-///     Docs: https://discord.com/developers/docs/components/reference#user-select-select-default-value-structure
+///     Docs: https://docs.discord.com/developers/components/reference#user-select-select-default-value-structure
 /// </summary>
 public interface IDiscordSelectDefaultValue
 {

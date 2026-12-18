@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Message;
 
 /// <summary>
 ///     Represents a discord Message Activity Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#message-object-message-activity-structure
+///     Docs: https://docs.discord.com/developers/resources/message#message-object-message-activity-structure
 /// </summary>
 public interface IDiscordMessageActivity
 {

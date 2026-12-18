@@ -69,7 +69,7 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-Color-Chan.Discord is a powerful Discord library made to communicate with the [Discord API](https://discord.com/developers/docs).
+Color-Chan.Discord is a powerful Discord library made to communicate with the [Discord API](https://docs.discord.com/developers).
 
 ### Features
 

@@ -7,7 +7,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Guild;
 
 /// <summary>
 ///     Represents a discord Modify Guild API request model.
-///     Docs: https://discord.com/developers/docs/resources/guild#modify-guild
+///     Docs: https://docs.discord.com/developers/resources/guild#modify-guild
 /// </summary>
 public class DiscordModifyGuild
 {

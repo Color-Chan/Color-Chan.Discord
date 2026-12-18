@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Channel;
 
 /// <summary>
 ///     Represents a discord Bulk Delete Messages API request model.
-///     Docs: https://discord.com/developers/docs/resources/channel#bulk-delete-messages-json-params
+///     Docs: https://docs.discord.com/developers/resources/message#bulk-delete-messages
 /// </summary>
 public class DiscordBulkDeleteMessages
 {

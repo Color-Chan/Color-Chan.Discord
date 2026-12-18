@@ -3,7 +3,7 @@
 /// <summary>
 ///     Represents a discord Interaction Callback types API model.
 ///     Docs:
-///     https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object-interaction-callback-type
+///     https://docs.discord.com/developers/interactions/receiving-and-responding#interaction-response-object-interaction-callback-type
 /// </summary>
 public enum DiscordInteractionCallbackType
 {
