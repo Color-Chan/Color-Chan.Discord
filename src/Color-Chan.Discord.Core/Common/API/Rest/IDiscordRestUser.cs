@@ -11,7 +11,7 @@ namespace Color_Chan.Discord.Core.Common.API.Rest;
 // Todo: Implement missing API methods
 /// <summary>
 ///     Contains all the API calls mentioned in the user documentation.
-///     Docs: https://discord.com/developers/docs/resources/user
+///     Docs: https://docs.discord.com/developers/resources/user
 /// </summary>
 public interface IDiscordRestUser
 {

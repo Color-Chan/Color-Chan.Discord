@@ -2,7 +2,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels.Entitlement;
 
 /// <summary>
 ///     The type of entitlement.
-///     Docs: https://discord.com/developers/docs/game-sdk/store#data-models-entitlementtype-enum
+///     Docs: https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-types
 /// </summary>
 public enum DiscordEntitlementType
 {

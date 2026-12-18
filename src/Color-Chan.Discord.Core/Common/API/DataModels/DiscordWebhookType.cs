@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Webhook Types API model.
-///     Docs: https://discord.com/developers/docs/resources/webhook#webhook-object-webhook-types
+///     Docs: https://docs.discord.com/developers/resources/webhook#webhook-object-webhook-types
 /// </summary>
 public enum DiscordWebhookType
 {

@@ -6,7 +6,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord Voice State Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/voice#voice-state-object-voice-state-structure
+///     Docs: https://docs.discord.com/developers/resources/voice#voice-state-object-voice-state-structure
 /// </summary>
 public record DiscordVoiceState
 {

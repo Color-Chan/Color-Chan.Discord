@@ -6,7 +6,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Guild;
 
 /// <summary>
 ///     Represents a discord Guild Member Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/guild#guild-member-object-guild-member-structure
+///     Docs: https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-structure
 /// </summary>
 public interface IDiscordGuildMember
 {

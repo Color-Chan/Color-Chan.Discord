@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord emoji structure API model.
-///     Docs: https://discord.com/developers/docs/resources/emoji#emoji-object-emoji-structure
+///     Docs: https://docs.discord.com/developers/resources/emoji#emoji-object-emoji-structure
 /// </summary>
 public interface IDiscordEmoji
 {

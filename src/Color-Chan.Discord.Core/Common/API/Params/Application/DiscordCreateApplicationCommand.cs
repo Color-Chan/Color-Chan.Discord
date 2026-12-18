@@ -6,7 +6,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Application;
 
 /// <summary>
 ///     Represents a discord Create Global Application Command API request model.
-///     Docs: https://discord.com/developers/docs/interactions/application-commands#endpoints-json-params
+///     Docs: https://docs.discord.com/developers/interactions/application-commands#create-global-application-command
 /// </summary>
 public record DiscordCreateApplicationCommand
 {

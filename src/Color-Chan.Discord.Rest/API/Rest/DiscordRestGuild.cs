@@ -34,9 +34,9 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
         return ApiResultConverters.ConvertResult(result);
     }
 
-    // Todo: Create guild channel: https://discord.com/developers/docs/resources/guild#create-guild-channel
+    // Todo: Create guild channel: https://docs.discord.com/developers/resources/guild#create-guild-channel
 
-    // Todo: Modify Guild Channel Positions: https://discord.com/developers/docs/resources/guild#modify-guild-channel-positions
+    // Todo: Modify Guild Channel Positions: https://docs.discord.com/developers/resources/guild#modify-guild-channel-positions
 
     #endregion
 

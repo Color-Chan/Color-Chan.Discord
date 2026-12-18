@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Message Activity Types API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#message-object-message-activity-types
+///     Docs: https://docs.discord.com/developers/resources/message#message-object-message-activity-types
 /// </summary>
 public enum DiscordMessageActivityType : byte
 {

@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Select;
 /// <summary>
 ///     Represents a discord Select Option Structure API model.
 ///     Docs:
-///     https://discord.com/developers/docs/interactions/message-components#select-menu-object-select-option-structure
+///     https://docs.discord.com/developers/components/reference#string-select-select-option-structure
 /// </summary>
 public interface IDiscordSelectOption
 {

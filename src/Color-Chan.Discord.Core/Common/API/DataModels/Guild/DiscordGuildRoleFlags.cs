@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels.Guild;
 
 /// <summary>
 ///     Represents a discord Guild Role Flags API model.
-///     Docs: https://discord.com/developers/docs/topics/permissions#role-object-role-flags
+///     Docs: https://docs.discord.com/developers/topics/permissions#role-object-role-flags
 /// </summary>
 [Flags]
 public enum DiscordGuildRoleFlags

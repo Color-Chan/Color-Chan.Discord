@@ -9,7 +9,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Channel;
 
 /// <summary>
 ///     Represents a discord Create Message API request model.
-///     Docs: https://discord.com/developers/docs/resources/message#get-channel-message
+///     Docs: https://docs.discord.com/developers/resources/message#create-message
 /// </summary>
 public class DiscordCreateChannelMessage
 {

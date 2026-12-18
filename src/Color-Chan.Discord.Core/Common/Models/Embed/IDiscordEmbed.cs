@@ -7,7 +7,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Embed;
 
 /// <summary>
 ///     Represents a discord Embed Object API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#embed-object
+///     Docs: https://docs.discord.com/developers/resources/message#embed-object
 /// </summary>
 public interface IDiscordEmbed
 {

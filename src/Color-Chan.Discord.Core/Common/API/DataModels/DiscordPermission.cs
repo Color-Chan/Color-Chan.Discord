@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord Bitwise Permission Flags API model.
-///     Docs: https://discord.com/developers/docs/topics/permissions#permissions-bitwise-permission-flags
+///     Docs: https://docs.discord.com/developers/topics/permissions#permissions-bitwise-permission-flags
 /// </summary>
 [Flags]
 public enum DiscordPermission : ulong
@@ -347,7 +347,7 @@ public enum DiscordPermission : ulong
 	/// </summary>
 	/// <remarks>
 	///     See Permissions for Timed Out Members to understand how permissions are temporarily modified for timed out users.
-	///     https://discord.com/developers/docs/topics/permissions#permissions-for-timed-out-members
+	///     https://docs.discord.com/developers/topics/permissions#permissions-for-timed-out-members
 	/// </remarks>
 	ModerateMembers = (ulong)1 << 40
 }

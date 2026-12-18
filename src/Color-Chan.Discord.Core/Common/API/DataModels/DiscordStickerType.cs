@@ -2,7 +2,7 @@
 
 /// <summary>
 ///     Represents a discord Sticker Types API model.
-///     Docs: https://discord.com/developers/docs/resources/sticker#sticker-object-sticker-types
+///     Docs: https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types
 /// </summary>
 public enum DiscordStickerType
 {

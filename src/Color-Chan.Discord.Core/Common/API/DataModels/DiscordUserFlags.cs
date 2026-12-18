@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord User Flags API model.
-///     Docs: https://discord.com/developers/docs/resources/user#user-object-user-flags
+///     Docs: https://docs.discord.com/developers/resources/user#user-object-user-flags
 /// </summary>
 [Flags]
 public enum DiscordUserFlags

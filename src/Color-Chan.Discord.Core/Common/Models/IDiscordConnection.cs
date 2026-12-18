@@ -2,7 +2,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord Connection API model.
-///     Docs: https://discord.com/developers/docs/resources/user#connection-object
+///     Docs: https://docs.discord.com/developers/resources/user#connection-object
 /// </summary>
 public interface IDiscordConnection
 {

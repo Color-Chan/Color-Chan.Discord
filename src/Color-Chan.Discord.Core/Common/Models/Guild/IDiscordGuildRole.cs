@@ -7,7 +7,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Guild;
 
 /// <summary>
 ///     Represents a discord Role Structure API model.
-///     Docs: https://discord.com/developers/docs/topics/permissions#role-object-role-structure
+///     Docs: https://docs.discord.com/developers/topics/permissions#role-object-role-structure
 /// </summary>
 public interface IDiscordGuildRole
 {

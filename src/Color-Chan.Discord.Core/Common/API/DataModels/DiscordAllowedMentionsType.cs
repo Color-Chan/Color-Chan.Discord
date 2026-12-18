@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord Allowed Mention Types API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#allowed-mentions-object-allowed-mention-types
+///     Docs: https://docs.discord.com/developers/resources/message#allowed-mentions-object-allowed-mention-types
 /// </summary>
 public enum DiscordAllowedMentionsType
 {

@@ -4,7 +4,7 @@ namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
 /// <summary>
 ///     Represents a discord Gateway bot API model.
-///     Docs: https://discord.com/developers/docs/topics/gateway#stage-instance-delete-json-response
+///     Docs: https://docs.discord.com/developers/events/gateway#get-gateway-bot
 /// </summary>
 public record DiscordGatewayBotData
 {

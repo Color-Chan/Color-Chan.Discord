@@ -7,7 +7,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord components API model.
-///     Docs: https://discord.com/developers/docs/interactions/message-components#component-object
+///     Docs: https://docs.discord.com/developers/components/reference#component-object
 /// </summary>
 public interface IDiscordComponent
 {

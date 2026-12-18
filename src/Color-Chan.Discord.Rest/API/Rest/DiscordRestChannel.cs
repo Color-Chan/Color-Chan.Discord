@@ -36,7 +36,7 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
         return ConvertResult(result);
     }
 
-    // Todo: Implement Modify Channel: https://discord.com/developers/docs/resources/channel#modify-channel
+    // Todo: Implement Modify Channel: https://docs.discord.com/developers/resources/channel#modify-channel
 
     /// <inheritdoc />
     public virtual async Task<Result<IDiscordChannel>> DeleteOrCloseAsync(ulong channelId, CancellationToken ct = default)
@@ -157,7 +157,7 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
         return await HttpClient.DeleteAsync(endpoint, ct: ct).ConfigureAwait(false);
     }
 
-    // Todo: Implement Get Reactions: https://discord.com/developers/docs/resources/channel#get-reactions
+    // Todo: Implement Get Reactions: https://docs.discord.com/developers/resources/message#get-reactions
 
     /// <inheritdoc />
     public virtual async Task<Result> DeleteAllReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default)

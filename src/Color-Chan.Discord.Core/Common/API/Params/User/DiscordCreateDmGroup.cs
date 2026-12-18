@@ -5,7 +5,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.User;
 
 /// <summary>
 ///     Represents a discord Create DM group parameter model.
-///     Docs: https://discord.com/developers/docs/resources/user#create-group-dm
+///     Docs: https://docs.discord.com/developers/resources/user#create-group-dm
 /// </summary>
 public class DiscordCreateDmGroup
 {

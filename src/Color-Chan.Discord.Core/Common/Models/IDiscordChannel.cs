@@ -6,7 +6,7 @@ namespace Color_Chan.Discord.Core.Common.Models;
 
 /// <summary>
 ///     Represents a discord Channel Structure API model.
-///     Docs: https://discord.com/developers/docs/resources/channel#channel-object-channel-structure
+///     Docs: https://docs.discord.com/developers/resources/channel#channel-object-channel-structure
 /// </summary>
 public interface IDiscordChannel
 {
