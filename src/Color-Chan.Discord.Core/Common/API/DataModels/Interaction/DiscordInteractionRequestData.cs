@@ -43,4 +43,8 @@ public record DiscordInteractionRequestData
     /// <inheritdoc cref="IDiscordInteractionRequest.TargetId" />
     [JsonPropertyName("target_id")]
     public ulong? TargetId { get; init; }
+
+    /// <inheritdoc cref="IDiscordInteractionRequest.Components" />
+    [JsonPropertyName("components")]
+    public IEnumerable<DiscordComponentData>? Components { get; init; }
 }

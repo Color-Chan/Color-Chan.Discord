@@ -1,0 +1,28 @@
+{
+  "type": 9,
+  "data": {
+    "components": [
+      {
+        "type": 10,
+        "content": "Tell us what you think."
+      },
+      {
+        "type": 18,
+        "label": "Feedback",
+        "description": "What do you think of the bot?",
+        "component": {
+          "type": 4,
+          "custom_id": "feedback_text",
+          "style": 2,
+          "placeholder": "Type here",
+          "min_length": 1,
+          "max_length": 1000,
+          "required": true,
+          "value": "It is great"
+        }
+      }
+    ],
+    "custom_id": "feedback",
+    "title": "Feedback"
+  }
+}

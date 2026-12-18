@@ -21,7 +21,7 @@ public interface IDiscordComponent
     ///     The id must be unique within the message and is generated sequentially if left empty. Generation of ids won't use another id that exists in the message if you have one defined for another component.
     /// </remarks>
     int? Id { get; init; }
-    
+
     /// <summary>
     ///     The component type.
     /// </summary>
@@ -76,22 +76,22 @@ public interface IDiscordComponent
     ///     The maximum number of items that can be chosen; default 1, max 25.
     /// </summary>
     public int? MaxValues { get; init; }
-    
+
     /// <summary>
     ///     Identifier for a purchasable SKU, only available when using premium-style buttons.
     /// </summary>
     ulong? SkuId { get; init; }
-    
+
     /// <summary>
     ///     Text that will be displayed similar to a message.
     /// </summary>
     string? Content { get; init; }
-    
+
     /// <summary>
     ///     A thumbnail or a button component, with a future possibility of adding more compatible components.
     /// </summary>
     IDiscordComponent? Accessory { get; init; }
-    
+
     /// <summary>
     ///     A description of the component.
     /// </summary>
@@ -101,7 +101,7 @@ public interface IDiscordComponent
     ///     Whether the component should be treated as a spoiler.
     /// </summary>
     bool? Spoiler { get; init; }
-    
+
     /// <summary>
     ///     The items in the media gallery, such as images or videos.
     /// </summary>
@@ -111,17 +111,17 @@ public interface IDiscordComponent
     ///     A list of child components.
     /// </summary>
     IEnumerable<IDiscordComponent>? ChildComponents { get; init; }
-    
+
     /// <summary>
     ///     A url or attachment for the component, such as a thumbnail or image.
     /// </summary>
     IDiscordUnfurledMediaItem? Media { get; init; }
-    
+
     /// <summary>
     ///     Color for the accent on container components.
     /// </summary>
     Color? AccentColor { get; init; }
-    
+
     /// <summary>
     ///     For separator components, size of separator padding—1 for small padding, 2 for large padding. Defaults to 1.
     /// </summary>
@@ -131,6 +131,47 @@ public interface IDiscordComponent
     ///     For separator components, whether  a visual divider should be displayed in the component. Defaults to true.
     /// </summary>
     bool? Divider { get; init; }
+
+    /// <summary>
+    ///     The style of a text input.
+    /// </summary>
+    DiscordTextInputStyle? TextInputStyle { get; init; }
+
+    /// <summary>
+    ///     The single child component of a label, such as a text input.
+    /// </summary>
+    IDiscordComponent? Component { get; init; }
+
+    /// <summary>
+    ///     The minimum input length of a text input, min 0, max 4000.
+    /// </summary>
+    int? MinLength { get; init; }
+
+    /// <summary>
+    ///     The maximum input length of a text input, min 1, max 4000.
+    /// </summary>
+    int? MaxLength { get; init; }
+
+    /// <summary>
+    ///     Whether the component must be filled in before a modal can be submitted. Defaults to true.
+    /// </summary>
+    bool? Required { get; init; }
+
+    /// <summary>
+    ///     The value of the component. When sending a modal this pre-fills a text input, max 4000 characters.
+    ///     In a modal submit interaction this is what the user entered.
+    /// </summary>
+    /// <remarks>
+    ///     Discord sends the value in the shape of the component: a string for text inputs, a boolean for checkboxes
+    ///     or an integer for color pickers. Read it with <see cref="DiscordComponentValue.AsString" />,
+    ///     <see cref="DiscordComponentValue.AsBoolean" /> or <see cref="DiscordComponentValue.AsInt32" />.
+    /// </remarks>
+    DiscordComponentValue? Value { get; init; }
+
+    /// <summary>
+    ///     The values the user selected, in a modal submit interaction.
+    /// </summary>
+    IReadOnlyList<string>? Values { get; init; }
 
     /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.

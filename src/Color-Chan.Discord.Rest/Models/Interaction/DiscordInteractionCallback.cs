@@ -31,6 +31,8 @@ public record DiscordInteractionCallback : IDiscordInteractionCallback
         AllowedMentions = data.AllowedMentions is not null ? new DiscordAllowedMentions(data.AllowedMentions) : null;
         Flags = data.Flags;
         Components = data.Components?.Select(x => new DiscordComponent(x));
+        CustomId = data.CustomId;
+        Title = data.Title;
     }
 
     /// <inheritdoc />
@@ -52,6 +54,12 @@ public record DiscordInteractionCallback : IDiscordInteractionCallback
     public IEnumerable<IDiscordComponent>? Components { get; init; }
 
     /// <inheritdoc />
+    public string? CustomId { get; init; }
+
+    /// <inheritdoc />
+    public string? Title { get; init; }
+
+    /// <inheritdoc />
     public DiscordInteractionCallbackData ToDataModel()
     {
         return new DiscordInteractionCallbackData
@@ -61,7 +69,9 @@ public record DiscordInteractionCallback : IDiscordInteractionCallback
             Components = Components?.Select(x => x.ToDataModel()),
             Flags = Flags,
             AllowedMentions = AllowedMentions?.ToDataModel(),
-            IsTts = IsTts
+            IsTts = IsTts,
+            CustomId = CustomId,
+            Title = Title
         };
     }
 }

@@ -53,7 +53,7 @@ public class ApplicationCommandRequestHandler(
     }
 
     /// <inheritdoc />
-    protected override InteractionDeferSettings GetDeferSettings(Invocation target)
+    protected override InteractionDeferSettings GetDeferSettings(Invocation target, ISlashCommandContext context)
     {
         return target.Command.Defer;
     }

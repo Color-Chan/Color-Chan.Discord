@@ -55,4 +55,9 @@ public interface IDiscordInteractionRequest
     ///     Id the of user or message targeted by a user or message command.
     /// </summary>
     public ulong? TargetId { get; init; }
+
+    /// <summary>
+    ///     For modal submits, the submitted components with the values the user entered.
+    /// </summary>
+    public IEnumerable<IDiscordComponent>? Components { get; init; }
 }

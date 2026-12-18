@@ -53,6 +53,7 @@ public static class ServiceCollectionExtensions
     /// <param name="restOptions">
     ///     The options that will be used for Color.Chan.Discord.Rest
     /// </param>
+    /// <param name="modalInteractionConfig">The configurations needed for the modal submit interactions.</param>
     /// <returns>
     ///     The updated <see cref="IServiceCollection" />.
     /// </returns>
@@ -66,13 +67,15 @@ public static class ServiceCollectionExtensions
         Action<CacheConfiguration>? defaultCacheConfig = null,
         Action<RedisCacheOptions>? redisCacheOptions = null,
         Action<ComponentInteractionConfiguration>? componentInteractionConfig = null,
-        Action<RestConfiguration>? restOptions = null
+        Action<RestConfiguration>? restOptions = null,
+        Action<ModalInteractionConfiguration>? modalInteractionConfig = null
     )
     {
-        if (botToken == null) throw new ArgumentNullException(nameof(botToken));
+        if (botToken == null)
+            throw new ArgumentNullException(nameof(botToken));
 
         services.AddColorChanDiscordRest(botToken, defaultCacheConfig, redisCacheOptions, restOptions);
-        services.AddColorChanDiscordCommand(slashCommandConfigs, defaultCacheConfig, redisCacheOptions, componentInteractionConfig);
+        services.AddColorChanDiscordCommand(slashCommandConfigs, defaultCacheConfig, redisCacheOptions, componentInteractionConfig, modalInteractionConfig);
 
         services.AddSingleton(_ => new DiscordTokens(botToken, publicBotToken, applicationId));
         services.TryAddTransient<IDiscordInteractionAuthService, DiscordInteractionAuthService>();
@@ -114,7 +117,8 @@ public static class ServiceCollectionExtensions
             configurations.DefaultCacheConfig,
             configurations.RedisCacheOptions,
             configurations.ComponentInteractionConfig,
-            configurations.RestOptions
+            configurations.RestOptions,
+            configurations.ModalInteractionConfig
         );
     }
 }

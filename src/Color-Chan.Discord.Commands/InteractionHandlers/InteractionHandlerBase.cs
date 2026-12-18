@@ -59,7 +59,7 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
         }
 
         var target = targetResult.Entity;
-        var defer = GetDeferSettings(target);
+        var defer = GetDeferSettings(target, context);
         var deferResponse = defer.ToDeferResponse();
         var acknowledged = deferResponse is not null && await _services.Acknowledger.AcknowledgeAsync(interaction, deferResponse).ConfigureAwait(false);
 
@@ -102,8 +102,9 @@ public abstract class InteractionHandlerBase<TContext, TTarget> : IInteractionHa
     ///     Gets how the interaction is deferred before it is executed.
     /// </summary>
     /// <param name="target">The target that will be executed.</param>
-    /// <returns>The <see cref="InteractionDeferSettings" /> of the target.</returns>
-    protected abstract InteractionDeferSettings GetDeferSettings(TTarget target);
+    /// <param name="context">The context of the interaction.</param>
+    /// <returns>The <see cref="InteractionDeferSettings" /> to defer the interaction with.</returns>
+    protected abstract InteractionDeferSettings GetDeferSettings(TTarget target, TContext context);
 
     /// <summary>
     ///     Executes the target. This is the innermost step of the pipelines.

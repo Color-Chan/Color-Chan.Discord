@@ -46,6 +46,20 @@ internal static class InteractionDeferSettingsFactory
         return Create(attribute.Defer, attribute.Ephemeral, method);
     }
 
+    /// <summary>
+    ///     Creates the <see cref="InteractionDeferSettings" /> of a modal handler.
+    /// </summary>
+    /// <param name="attribute">The <see cref="ModalAttribute" /> of the modal handler.</param>
+    /// <param name="method">The modal handler method.</param>
+    /// <returns>The validated <see cref="InteractionDeferSettings" />.</returns>
+    /// <exception cref="InvalidInteractionDeferException">
+    ///     Thrown when the modal handler is ephemeral without <see cref="InteractionDeferMode.ChannelMessage" />.
+    /// </exception>
+    public static InteractionDeferSettings ForModal(ModalAttribute attribute, MethodInfo method)
+    {
+        return Create(attribute.Defer, attribute.Ephemeral, method);
+    }
+
     private static InteractionDeferSettings Create(InteractionDeferMode mode, bool ephemeral, MethodInfo method)
     {
         if (ephemeral && mode != InteractionDeferMode.ChannelMessage)

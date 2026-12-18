@@ -32,6 +32,7 @@ public static class ServiceCollectionExtensions
     ///     Leave this null if you want to use a local cache.
     /// </param>
     /// <param name="componentInteractionConfig">The configurations options for the component interactions.</param>
+    /// <param name="modalInteractionConfig">The configurations options for the modal submit interactions.</param>
     /// <returns>
     ///     The updated <see cref="IServiceCollection" />.
     /// </returns>
@@ -40,7 +41,8 @@ public static class ServiceCollectionExtensions
         Action<SlashCommandConfiguration>? slashCommandConfigs = null,
         Action<CacheConfiguration>? defaultCacheConfig = null,
         Action<RedisCacheOptions>? redisCacheOptions = null,
-        Action<ComponentInteractionConfiguration>? componentInteractionConfig = null
+        Action<ComponentInteractionConfiguration>? componentInteractionConfig = null,
+        Action<ModalInteractionConfiguration>? modalInteractionConfig = null
     )
     {
         services.TryAddTransient<IInteractionRequirementBuildService, InteractionRequirementBuildService>();
@@ -63,10 +65,13 @@ public static class ServiceCollectionExtensions
         services.TryAddTransient<IComponentBuildService, ComponentBuildService>();
         services.TryAddSingleton<IComponentService, ComponentService>();
         services.TryAddSingleton<ISlashCommandService, SlashCommandService>();
+        services.TryAddTransient<IModalBuildService, ModalBuildService>();
+        services.TryAddSingleton<IModalService, ModalService>();
 
         // The defaults live on the configuration classes themselves.
         services.Configure(slashCommandConfigs ?? (_ => { }));
         services.Configure(componentInteractionConfig ?? (_ => { }));
+        services.Configure(modalInteractionConfig ?? (_ => { }));
 
         services.AddColorChanCache(defaultCacheConfig, redisCacheOptions);
 

@@ -79,5 +79,10 @@ public enum DiscordComponentType
     /// <summary>
     ///     Container that visually groups a set of components.
     /// </summary>
-    Container = 17
+    Container = 17,
+
+    /// <summary>
+    ///     Container that gives a modal component a label and an optional description.
+    /// </summary>
+    Label = 18
 }

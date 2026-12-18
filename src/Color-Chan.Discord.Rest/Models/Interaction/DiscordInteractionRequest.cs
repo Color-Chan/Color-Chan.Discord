@@ -3,6 +3,7 @@ using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
 
 namespace Color_Chan.Discord.Rest.Models.Interaction;
@@ -25,6 +26,7 @@ public record DiscordInteractionRequest : IDiscordInteractionRequest
         ComponentType = data.ComponentType;
         Values = data.Values;
         TargetId = data.TargetId;
+        Components = data.Components?.Select(componentData => new DiscordComponent(componentData)).ToList();
     }
 
     /// <inheritdoc />
@@ -53,4 +55,7 @@ public record DiscordInteractionRequest : IDiscordInteractionRequest
 
     /// <inheritdoc />
     public ulong? TargetId { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<IDiscordComponent>? Components { get; init; }
 }
