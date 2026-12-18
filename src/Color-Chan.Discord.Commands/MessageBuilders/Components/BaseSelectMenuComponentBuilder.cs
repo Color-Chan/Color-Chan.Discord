@@ -216,7 +216,7 @@ public abstract class BaseSelectMenuComponentBuilder<T> : BaseComponentBuilder<T
             MaxValues = _maxValues,
             Required = _required,
             Disabled = _disabled,
-            DefaultValues = _defaultValues.Count > 0 ? [.._defaultValues] : null
+            DefaultValues = _defaultValues.Count > 0 ? [.. _defaultValues] : null
         };
     }
 }

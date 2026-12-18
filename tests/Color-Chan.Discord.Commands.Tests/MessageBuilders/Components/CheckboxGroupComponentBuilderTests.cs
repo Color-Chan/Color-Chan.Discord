@@ -19,9 +19,10 @@ public class CheckboxGroupComponentBuilderTests
     {
         return Enumerable.Range(0, count)
             .Select(index => (IDiscordSelectOption)new DiscordSelectOption($"Option {index}", $"option-{index}")
-            {
-                Default = index < defaultCount ? true : null
-            })
+                {
+                    Default = index < defaultCount ? true : null
+                }
+            )
             .ToArray();
     }
 

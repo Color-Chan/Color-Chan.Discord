@@ -61,9 +61,11 @@ public class RoleSelectComponentBuilderTests
         // Assert
         json.ShouldContain("\"type\":6");
         json.ShouldContain("\"custom_id\":\"roles\"");
-        json.ShouldContain("""
-                           "default_values":[{"id":"123","type":"role"}]
-                           """);
+        json.ShouldContain(
+            """
+            "default_values":[{"id":"123","type":"role"}]
+            """
+        );
         json.ShouldNotContain("min_values");
         json.ShouldNotContain("disabled");
     }
