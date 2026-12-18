@@ -286,7 +286,7 @@ public class ModalSubmitRequestHandlerTests
                         new DiscordComponentData
                         {
                             Type = DiscordComponentType.Label,
-                            Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "feedback_text", Value = "It is great" }
+                            Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "feedback_text", Value = DiscordComponentValue.FromString("It is great") }
                         }
                     ]
                 },

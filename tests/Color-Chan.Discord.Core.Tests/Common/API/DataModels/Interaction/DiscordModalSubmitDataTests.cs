@@ -54,6 +54,36 @@ public class DiscordModalSubmitDataTests
                                                      "custom_id": "color",
                                                      "values": ["red", "blue"]
                                                    }
+                                                 },
+                                                 {
+                                                   "type": 18,
+                                                   "id": 8,
+                                                   "component": {
+                                                     "type": 23,
+                                                     "id": 9,
+                                                     "custom_id": "agree",
+                                                     "value": true
+                                                   }
+                                                 },
+                                                 {
+                                                   "type": 18,
+                                                   "id": 10,
+                                                   "component": {
+                                                     "type": 28,
+                                                     "id": 11,
+                                                     "custom_id": "favorite_color",
+                                                     "value": 16711680
+                                                   }
+                                                 },
+                                                 {
+                                                   "type": 18,
+                                                   "id": 12,
+                                                   "component": {
+                                                     "type": 28,
+                                                     "id": 13,
+                                                     "custom_id": "optional_color",
+                                                     "value": null
+                                                   }
                                                  }
                                                ]
                                              },
@@ -76,7 +106,7 @@ public class DiscordModalSubmitDataTests
         var textInput = interaction.Data.Components!.ElementAt(1).Component!;
         textInput.Type.ShouldBe(DiscordComponentType.TextInput);
         textInput.CustomId.ShouldBe("feedback_text");
-        textInput.Value.ShouldBe("It is great");
+        textInput.Value.ShouldNotBeNull().AsString().ShouldBe("It is great");
     }
 
     [Test]
@@ -88,7 +118,7 @@ public class DiscordModalSubmitDataTests
         // Assert
         var textInput = interaction.Data!.Components!.ElementAt(2).ChildComponents!.Single();
         textInput.CustomId.ShouldBe("legacy_text");
-        textInput.Value.ShouldBe("");
+        textInput.Value.ShouldNotBeNull().AsString().ShouldBe("");
     }
 
     [Test]
@@ -99,6 +129,19 @@ public class DiscordModalSubmitDataTests
 
         // Assert
         interaction.Data!.Components!.ElementAt(3).Component!.Values.ShouldBe(new[] { "red", "blue" });
+    }
+
+    [Test]
+    public void Should_deserialize_non_string_values()
+    {
+        // Act
+        var interaction = JsonSerializer.Deserialize<DiscordInteractionData>(ModalSubmitJson, _jsonOptions)!;
+
+        // Assert
+        var components = interaction.Data!.Components!.ToList();
+        components[4].Component!.Value.ShouldNotBeNull().AsBoolean().ShouldBe(true);
+        components[5].Component!.Value.ShouldNotBeNull().AsInt32().ShouldBe(16711680);
+        components[6].Component!.Value.ShouldBeNull();
     }
 
     [Test]

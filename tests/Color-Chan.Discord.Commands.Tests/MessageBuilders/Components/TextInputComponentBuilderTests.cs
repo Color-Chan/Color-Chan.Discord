@@ -33,7 +33,7 @@ public class TextInputComponentBuilderTests
         component.MinLength.ShouldBe(1);
         component.MaxLength.ShouldBe(20);
         component.Required.ShouldBe(false);
-        component.Value.ShouldBe("value");
+        component.Value.ShouldNotBeNull().AsString().ShouldBe("value");
         component.Placeholder.ShouldBe("placeholder");
     }
 

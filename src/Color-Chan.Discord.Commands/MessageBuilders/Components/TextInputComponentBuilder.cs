@@ -23,7 +23,7 @@ public class TextInputComponentBuilder : BaseComponentBuilder<TextInputComponent
     private string? _placeholder;
     private bool? _required;
     private DiscordTextInputStyle? _style;
-    private string? _value;
+    private DiscordComponentValue? _value;
 
     /// <summary>
     ///     Sets the custom ID of the text input, used to read the submitted value.
@@ -124,7 +124,7 @@ public class TextInputComponentBuilder : BaseComponentBuilder<TextInputComponent
             throw new ArgumentOutOfRangeException(nameof(value), $"{nameof(value)} can not be longer than {MaxInputLength} characters.");
         }
 
-        _value = value;
+        _value = DiscordComponentValue.FromString(value);
         return this;
     }
 

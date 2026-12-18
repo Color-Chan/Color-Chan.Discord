@@ -27,6 +27,6 @@ public class ModalContext : InteractionContext, IModalContext
     /// <inheritdoc />
     public string? GetTextInputValue(string customId)
     {
-        return Data.Components.FindByCustomId(customId)?.Value;
+        return Data.Components.FindByCustomId(customId)?.Value?.AsString();
     }
 }

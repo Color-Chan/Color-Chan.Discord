@@ -158,10 +158,15 @@ public interface IDiscordComponent
     bool? Required { get; init; }
 
     /// <summary>
-    ///     The value of a text input. When sending a modal this pre-fills the input, max 4000 characters.
-    ///     In a modal submit interaction this is the text the user entered.
+    ///     The value of the component. When sending a modal this pre-fills a text input, max 4000 characters.
+    ///     In a modal submit interaction this is what the user entered.
     /// </summary>
-    string? Value { get; init; }
+    /// <remarks>
+    ///     Discord sends the value in the shape of the component: a string for text inputs, a boolean for checkboxes
+    ///     or an integer for color pickers. Read it with <see cref="DiscordComponentValue.AsString" />,
+    ///     <see cref="DiscordComponentValue.AsBoolean" /> or <see cref="DiscordComponentValue.AsInt32" />.
+    /// </remarks>
+    DiscordComponentValue? Value { get; init; }
 
     /// <summary>
     ///     The values the user selected, in a modal submit interaction.

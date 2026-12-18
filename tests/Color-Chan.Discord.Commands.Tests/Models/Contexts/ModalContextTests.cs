@@ -19,7 +19,7 @@ public class ModalContextTests
             new DiscordComponentData
             {
                 Type = DiscordComponentType.Label,
-                Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = "Color-Chan" }
+                Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = DiscordComponentValue.FromString("Color-Chan") }
             }
         );
 
@@ -38,7 +38,7 @@ public class ModalContextTests
             new DiscordComponentData
             {
                 Type = DiscordComponentType.ActionRow,
-                ChildComponents = [new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = "Color-Chan" }]
+                ChildComponents = [new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = DiscordComponentValue.FromString("Color-Chan") }]
             }
         );
 
@@ -57,7 +57,7 @@ public class ModalContextTests
             new DiscordComponentData
             {
                 Type = DiscordComponentType.Label,
-                Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = "" }
+                Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = DiscordComponentValue.FromString("") }
             }
         );
 
@@ -76,7 +76,7 @@ public class ModalContextTests
             new DiscordComponentData
             {
                 Type = DiscordComponentType.Label,
-                Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = "Color-Chan" }
+                Component = new DiscordComponentData { Type = DiscordComponentType.TextInput, CustomId = "name", Value = DiscordComponentValue.FromString("Color-Chan") }
             }
         );
 

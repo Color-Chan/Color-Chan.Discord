@@ -142,7 +142,7 @@ public record DiscordComponent : IDiscordComponent
     public bool? Required { get; init; }
 
     /// <inheritdoc />
-    public string? Value { get; init; }
+    public DiscordComponentValue? Value { get; init; }
 
     /// <inheritdoc />
     public IReadOnlyList<string>? Values { get; init; }

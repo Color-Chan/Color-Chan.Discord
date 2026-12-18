@@ -138,7 +138,7 @@ public record DiscordComponentData
 
     /// <inheritdoc cref="IDiscordComponent.Value" />
     [JsonPropertyName("value")]
-    public string? Value { get; init; }
+    public DiscordComponentValue? Value { get; init; }
 
     /// <inheritdoc cref="IDiscordComponent.Values" />
     [JsonPropertyName("values")]
