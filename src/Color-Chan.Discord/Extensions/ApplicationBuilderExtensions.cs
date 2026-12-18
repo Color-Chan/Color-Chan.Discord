@@ -20,10 +20,11 @@ public static class ApplicationBuilderExtensions
         // Enables the ability to read the raw body data in a api controller.
         // This is needed for the authentication.
         app.Use((context, next) =>
-        {
-            context.Request.EnableBuffering();
-            return next();
-        });
+            {
+                context.Request.EnableBuffering();
+                return next();
+            }
+        );
 
         return app;
     }

@@ -38,9 +38,18 @@ public class DiscordPermissionExtensionsTests
     [TestCase(DiscordPermission.Administrator | DiscordPermission.BanMembers | DiscordPermission.Stream)]
     [TestCase(DiscordPermission.ChangeNickname | DiscordPermission.PrioritySpeaker)]
     [TestCase(DiscordPermission.KickMembers | DiscordPermission.ManageGuild | DiscordPermission.ViewGuildInsights | DiscordPermission.AttachFiles)]
-    [TestCase(DiscordPermission.KickMembers | DiscordPermission.ManageGuild | DiscordPermission.ViewGuildInsights |
-              DiscordPermission.ChangeNickname | DiscordPermission.Administrator | DiscordPermission.BanMembers |
-              DiscordPermission.ManageGuild | DiscordPermission.ViewAuditLog | DiscordPermission.ManageEmojisAndStickers | DiscordPermission.SendMessages)]
+    [TestCase(
+        DiscordPermission.KickMembers |
+        DiscordPermission.ManageGuild |
+        DiscordPermission.ViewGuildInsights |
+        DiscordPermission.ChangeNickname |
+        DiscordPermission.Administrator |
+        DiscordPermission.BanMembers |
+        DiscordPermission.ManageGuild |
+        DiscordPermission.ViewAuditLog |
+        DiscordPermission.ManageEmojisAndStickers |
+        DiscordPermission.SendMessages
+    )]
     public void HasChannelPermissions_should_detect_channel_perm(DiscordPermission permission)
     {
         // Act

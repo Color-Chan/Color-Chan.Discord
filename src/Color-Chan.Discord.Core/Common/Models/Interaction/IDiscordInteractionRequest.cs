@@ -49,15 +49,15 @@ public interface IDiscordInteractionRequest
     /// <summary>
     ///     The values of the select menu options the user selected.
     /// </summary>
-    public IReadOnlyList<string>? Values { get; init; }
+    IReadOnlyList<string>? Values { get; init; }
 
     /// <summary>
     ///     Id the of user or message targeted by a user or message command.
     /// </summary>
-    public ulong? TargetId { get; init; }
+    ulong? TargetId { get; init; }
 
     /// <summary>
     ///     For modal submits, the submitted components with the values the user entered.
     /// </summary>
-    public IEnumerable<IDiscordComponent>? Components { get; init; }
+    IEnumerable<IDiscordComponent>? Components { get; init; }
 }

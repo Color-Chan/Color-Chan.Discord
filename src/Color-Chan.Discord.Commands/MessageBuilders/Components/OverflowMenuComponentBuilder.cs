@@ -22,27 +22,6 @@ public class OverflowMenuComponentBuilder : BaseComponentBuilder<OverflowMenuCom
 
     private readonly List<OverflowMenuGroupBuilder> _groupBuilders = [];
 
-    /// <summary>
-    ///     Adds a group of menu action items to the overflow menu.
-    /// </summary>
-    /// <param name="groupBuilder">The builder of the group.</param>
-    /// <returns>
-    ///     The updated <see cref="OverflowMenuComponentBuilder" />.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">Thrown when the group builder is null.</exception>
-    /// <exception cref="ArgumentOutOfRangeException">Thrown when the overflow menu already has 8 groups.</exception>
-    public OverflowMenuComponentBuilder WithGroup(OverflowMenuGroupBuilder groupBuilder)
-    {
-        ArgumentNullException.ThrowIfNull(groupBuilder);
-        if (_groupBuilders.Count >= MaxGroupCount)
-        {
-            throw new ArgumentOutOfRangeException(nameof(groupBuilder), $"An overflow menu can not have more than {MaxGroupCount} groups.");
-        }
-
-        _groupBuilders.Add(groupBuilder);
-        return this;
-    }
-
     /// <inheritdoc />
     /// <exception cref="ArgumentException">
     ///     Thrown when the overflow menu has no groups, when a group is invalid, or when the groups have more than 8 items
@@ -67,5 +46,26 @@ public class OverflowMenuComponentBuilder : BaseComponentBuilder<OverflowMenuCom
             Type = DiscordComponentType.OverflowMenu,
             Groups = groups
         };
+    }
+
+    /// <summary>
+    ///     Adds a group of menu action items to the overflow menu.
+    /// </summary>
+    /// <param name="groupBuilder">The builder of the group.</param>
+    /// <returns>
+    ///     The updated <see cref="OverflowMenuComponentBuilder" />.
+    /// </returns>
+    /// <exception cref="ArgumentNullException">Thrown when the group builder is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the overflow menu already has 8 groups.</exception>
+    public OverflowMenuComponentBuilder WithGroup(OverflowMenuGroupBuilder groupBuilder)
+    {
+        ArgumentNullException.ThrowIfNull(groupBuilder);
+        if (_groupBuilders.Count >= MaxGroupCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(groupBuilder), $"An overflow menu can not have more than {MaxGroupCount} groups.");
+        }
+
+        _groupBuilders.Add(groupBuilder);
+        return this;
     }
 }

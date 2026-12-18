@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Linq;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;
 using Color_Chan.Discord.Core.Common.API.DataModels;
-using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Rest.Models;
 using Moq;
 using NUnit.Framework;

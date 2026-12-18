@@ -7,25 +7,18 @@ using Color_Chan.Discord.Rest.Models;
 namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 
 /// <summary>
-///     The <see cref="IComponentBuilder"/> for <see cref="DiscordComponentType.ActionRow"/>s.
+///     The <see cref="IComponentBuilder" /> for <see cref="DiscordComponentType.ActionRow" />s.
 /// </summary>
 public class ActionRowComponentBuilder : BaseLayoutComponentBuilder<ActionRowComponentBuilder>, IComponentBuilder
 {
     private const int MaxSelectComponentCount = 1;
     private const int MaxButtonComponents = 5;
 
-    /// <inheritdoc />
-    public override ActionRowComponentBuilder WithSubComponent(IComponentBuilder subComponentBuilder)
-    {
-        SubComponentBuilders.Add(subComponentBuilder);
-        return this;
-    }
-
     /// <summary>
-    ///     Builds the <see cref="IDiscordComponent"/> from the current state of the builder.
+    ///     Builds the <see cref="IDiscordComponent" /> from the current state of the builder.
     /// </summary>
     /// <returns>
-    ///     The build <see cref="IDiscordComponent"/> <see cref="DiscordComponentType.ActionRow"/> component.
+    ///     The build <see cref="IDiscordComponent" /> <see cref="DiscordComponentType.ActionRow" /> component.
     /// </returns>
     /// <remarks>
     ///     An action row holds up to 5 buttons and overflow menus combined, or a single select menu.
@@ -74,8 +67,15 @@ public class ActionRowComponentBuilder : BaseLayoutComponentBuilder<ActionRowCom
         {
             Id = Id,
             Type = DiscordComponentType.ActionRow,
-            ChildComponents = subComponents,
+            ChildComponents = subComponents
         };
+    }
+
+    /// <inheritdoc />
+    public override ActionRowComponentBuilder WithSubComponent(IComponentBuilder subComponentBuilder)
+    {
+        SubComponentBuilders.Add(subComponentBuilder);
+        return this;
     }
 
     private static bool IsAllowedInActionRow(DiscordComponentType type)

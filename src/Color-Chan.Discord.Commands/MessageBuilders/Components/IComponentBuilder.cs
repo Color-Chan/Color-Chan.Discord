@@ -8,10 +8,10 @@ namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 public interface IComponentBuilder
 {
     /// <summary>
-    ///     Creates a <see cref="IDiscordComponent"/> from the current state of the builder.
+    ///     Creates a <see cref="IDiscordComponent" /> from the current state of the builder.
     /// </summary>
     /// <returns>
-    ///     The new <see cref="IDiscordComponent"/> instance.
+    ///     The new <see cref="IDiscordComponent" /> instance.
     /// </returns>
     IDiscordComponent Build();
 }

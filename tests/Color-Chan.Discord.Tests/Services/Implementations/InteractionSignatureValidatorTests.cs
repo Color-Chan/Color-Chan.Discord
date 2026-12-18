@@ -64,8 +64,16 @@ public class InteractionSignatureValidatorTests
     private static HttpRequest CreateRequest(bool withSignature, bool withTimestamp)
     {
         var request = new DefaultHttpContext().Request;
-        if (withSignature) request.Headers[InteractionSignatureValidator.SignatureHeader] = "signature";
-        if (withTimestamp) request.Headers[InteractionSignatureValidator.TimeStampHeader] = "timestamp";
+        if (withSignature)
+        {
+            request.Headers[InteractionSignatureValidator.SignatureHeader] = "signature";
+        }
+
+        if (withTimestamp)
+        {
+            request.Headers[InteractionSignatureValidator.TimeStampHeader] = "timestamp";
+        }
+
         return request;
     }
 }

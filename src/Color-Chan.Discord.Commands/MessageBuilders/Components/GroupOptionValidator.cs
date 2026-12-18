@@ -24,13 +24,24 @@ internal static class GroupOptionValidator
     {
         ArgumentNullException.ThrowIfNull(option, paramName);
         if (string.IsNullOrEmpty(option.Value) || option.Value.Length > GroupOptionBuilder.MaxValueLength)
+        {
             throw new ArgumentException($"The option value must be 1-{GroupOptionBuilder.MaxValueLength} characters.", paramName);
+        }
+
         if (string.IsNullOrEmpty(option.Label) || option.Label.Length > GroupOptionBuilder.MaxLabelLength)
+        {
             throw new ArgumentException($"The option label must be 1-{GroupOptionBuilder.MaxLabelLength} characters.", paramName);
+        }
+
         if (option.Description?.Length > GroupOptionBuilder.MaxDescriptionLength)
+        {
             throw new ArgumentException($"The option description can not be longer than {GroupOptionBuilder.MaxDescriptionLength} characters.", paramName);
+        }
+
         if (option.Emoji is not null)
+        {
             throw new ArgumentException("Radio group and checkbox group options do not support emojis.", paramName);
+        }
     }
 
     /// <summary>
@@ -42,6 +53,8 @@ internal static class GroupOptionValidator
     {
         var duplicate = options.GroupBy(option => option.Value).FirstOrDefault(group => group.Count() > 1);
         if (duplicate is not null)
+        {
             throw new ArgumentException($"The option value '{duplicate.Key}' is used more than once, option values must be unique.");
+        }
     }
 }

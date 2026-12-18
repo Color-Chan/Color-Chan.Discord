@@ -20,12 +20,12 @@ public enum DiscordInteractionRequestType : byte
     ///     A Message component request.
     /// </summary>
     MessageComponent = 3,
-    
+
     /// <summary>
     ///     A Message component autocomplete request.
     /// </summary>
     ApplicationCommandAutocomplete = 4,
-    
+
     /// <summary>
     ///     A Modal submit interaction request.
     /// </summary>

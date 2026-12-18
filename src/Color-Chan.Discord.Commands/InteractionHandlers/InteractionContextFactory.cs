@@ -59,7 +59,10 @@ public class InteractionContextFactory : IInteractionContextFactory
 
     private async Task<IDiscordChannel?> GetChannelAsync(IDiscordInteraction interaction, InteractionHandlerConfiguration configuration)
     {
-        if (!configuration.EnableAutoGetChannel || interaction.ChannelId is null) return null;
+        if (!configuration.EnableAutoGetChannel || interaction.ChannelId is null)
+        {
+            return null;
+        }
 
         var channelResult = await _restChannel.GetChannelAsync(interaction.ChannelId.Value).ConfigureAwait(false);
         return channelResult.Entity;
@@ -67,7 +70,10 @@ public class InteractionContextFactory : IInteractionContextFactory
 
     private async Task<IDiscordGuild?> GetGuildAsync(IDiscordInteraction interaction, InteractionHandlerConfiguration configuration)
     {
-        if (!configuration.EnableAutoGetGuild || interaction.GuildId is null) return null;
+        if (!configuration.EnableAutoGetGuild || interaction.GuildId is null)
+        {
+            return null;
+        }
 
         var guildResult = await _restGuild.GetGuildAsync(interaction.GuildId.Value, true).ConfigureAwait(false);
         return guildResult.Entity;

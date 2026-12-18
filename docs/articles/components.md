@@ -58,11 +58,11 @@ An overflow menu holds 1 to 8 groups, each with an optional label and 1 to 8 men
 
 A menu action item needs a label and one of these styles:
 
-| Style                                  | Needs       | Sends an interaction |
-|----------------------------------------|-------------|----------------------|
-| `DiscordMenuActionItemStyle.Default`   | a custom id | Yes                  |
-| `DiscordMenuActionItemStyle.Danger`    | a custom id | Yes                  |
-| `DiscordMenuActionItemStyle.Link`      | a url       | No                   |
+| Style                                | Needs       | Sends an interaction |
+|--------------------------------------|-------------|----------------------|
+| `DiscordMenuActionItemStyle.Default` | a custom id | Yes                  |
+| `DiscordMenuActionItemStyle.Danger`  | a custom id | Yes                  |
+| `DiscordMenuActionItemStyle.Link`    | a url       | No                   |
 
 When no style is set, Discord uses `Default`.
 

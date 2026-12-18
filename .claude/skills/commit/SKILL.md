@@ -8,7 +8,7 @@ Create well-formatted git commits following conventional commit standards.
     1. Stage all changes if nothing has been staged
 2. Generate a conventional commit message
     1. Never add yourself as a co-author
-    2. Commit messages should be in English 
+    2. Commit messages should be in English
     3. Only add a description when absolutely necessary
 3. Create the commit with proper formatting
 

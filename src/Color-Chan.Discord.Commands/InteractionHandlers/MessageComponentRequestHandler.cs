@@ -16,7 +16,7 @@ using Microsoft.Extensions.Options;
 namespace Color_Chan.Discord.Commands.InteractionHandlers;
 
 /// <summary>
-///     This handler is used to handle <see cref="DiscordInteractionRequestType.MessageComponent"/> interactions.
+///     This handler is used to handle <see cref="DiscordInteractionRequestType.MessageComponent" /> interactions.
 /// </summary>
 public class MessageComponentRequestHandler(
     ILogger<MessageComponentRequestHandler> logger,

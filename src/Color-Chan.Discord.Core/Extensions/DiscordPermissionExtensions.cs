@@ -11,14 +11,35 @@ namespace Color_Chan.Discord.Core.Extensions;
 /// </summary>
 public static class DiscordPermissionExtensions
 {
-    private const DiscordPermission ChannelPerms = DiscordPermission.CreateInstantInvite | DiscordPermission.ManageChannels | DiscordPermission.AddReactions | DiscordPermission.PrioritySpeaker |
-                                                   DiscordPermission.Stream | DiscordPermission.ViewChannel | DiscordPermission.SendMessages | DiscordPermission.SendTtsMessages |
-                                                   DiscordPermission.ManageMessages | DiscordPermission.EmbedLinks | DiscordPermission.AttachFiles | DiscordPermission.ReadMessageHistory |
-                                                   DiscordPermission.MentionEveryone | DiscordPermission.UseExternalEmojis | DiscordPermission.Connect | DiscordPermission.Speak |
-                                                   DiscordPermission.MuteMembers | DiscordPermission.DeafenMembers | DiscordPermission.MoveMembers | DiscordPermission.UseVoiceActivity |
-                                                   DiscordPermission.ManageWebhooks | DiscordPermission.UseApplicationCommands | DiscordPermission.RequestToSpeak |
-                                                   DiscordPermission.ManageThreads | DiscordPermission.UsePublicThreads | DiscordPermission.UsePrivateThreads |
-                                                   DiscordPermission.UseExternalStickers | DiscordPermission.UseExternalStickers | DiscordPermission.SendMessagesInThreads |
+    private const DiscordPermission ChannelPerms = DiscordPermission.CreateInstantInvite |
+                                                   DiscordPermission.ManageChannels |
+                                                   DiscordPermission.AddReactions |
+                                                   DiscordPermission.PrioritySpeaker |
+                                                   DiscordPermission.Stream |
+                                                   DiscordPermission.ViewChannel |
+                                                   DiscordPermission.SendMessages |
+                                                   DiscordPermission.SendTtsMessages |
+                                                   DiscordPermission.ManageMessages |
+                                                   DiscordPermission.EmbedLinks |
+                                                   DiscordPermission.AttachFiles |
+                                                   DiscordPermission.ReadMessageHistory |
+                                                   DiscordPermission.MentionEveryone |
+                                                   DiscordPermission.UseExternalEmojis |
+                                                   DiscordPermission.Connect |
+                                                   DiscordPermission.Speak |
+                                                   DiscordPermission.MuteMembers |
+                                                   DiscordPermission.DeafenMembers |
+                                                   DiscordPermission.MoveMembers |
+                                                   DiscordPermission.UseVoiceActivity |
+                                                   DiscordPermission.ManageWebhooks |
+                                                   DiscordPermission.UseApplicationCommands |
+                                                   DiscordPermission.RequestToSpeak |
+                                                   DiscordPermission.ManageThreads |
+                                                   DiscordPermission.UsePublicThreads |
+                                                   DiscordPermission.UsePrivateThreads |
+                                                   DiscordPermission.UseExternalStickers |
+                                                   DiscordPermission.UseExternalStickers |
+                                                   DiscordPermission.SendMessagesInThreads |
                                                    DiscordPermission.UseEmbeddedActivities;
 
     /// <summary>
@@ -130,7 +151,7 @@ public static class DiscordPermissionExtensions
             throw new ArgumentNullException(nameof(permission));
         }
 
-        return ToList(permission.Value);
+        return permission.Value.ToList();
     }
 
     /// <summary>
@@ -143,10 +164,10 @@ public static class DiscordPermissionExtensions
     public static List<DiscordPermission> ToList(this DiscordPermission permission)
     {
         var permissions = Enum.GetValues(typeof(DiscordPermission))
-                              .Cast<Enum>()
-                              .Where(permission.HasFlag)
-                              .Cast<DiscordPermission>()
-                              .ToList();
+            .Cast<Enum>()
+            .Where(permission.HasFlag)
+            .Cast<DiscordPermission>()
+            .ToList();
 
         permissions.Remove(DiscordPermission.None);
         return permissions;

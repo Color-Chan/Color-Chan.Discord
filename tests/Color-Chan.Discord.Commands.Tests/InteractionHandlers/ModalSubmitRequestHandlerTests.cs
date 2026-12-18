@@ -20,6 +20,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
+using Moq.Language.Flow;
 using NUnit.Framework;
 using Shouldly;
 
@@ -240,7 +241,7 @@ public class ModalSubmitRequestHandlerTests
         response.Response.ShouldNotBeNull();
     }
 
-    private Moq.Language.Flow.IReturnsResult<IModalService> SetUpResult(Result<IDiscordInteractionResponse> result)
+    private IReturnsResult<IModalService> SetUpResult(Result<IDiscordInteractionResponse> result)
     {
         return _modalServiceMock
             .Setup(x => x.ExecuteModalInteractionAsync(It.IsAny<IModalInfo>(), It.IsAny<IModalContext>(), It.IsAny<IServiceProvider>()))

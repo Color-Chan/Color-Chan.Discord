@@ -30,6 +30,66 @@ public class CheckboxGroupComponentBuilder : BaseComponentBuilder<CheckboxGroupC
     private int? _minValues;
     private bool? _required;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the custom ID is not set, when there are no options, when the minimum or maximum values are larger
+    ///     than the number of options, when the minimum values is larger than the maximum values, when the minimum values
+    ///     is 0 while the checkbox group is required, when more options are picked by default than the maximum values, or
+    ///     when two options have the same value.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_customId))
+        {
+            throw new ArgumentException("Custom ID must be set.");
+        }
+
+        if (_options.Count < MinOptionCount)
+        {
+            throw new ArgumentException($"A checkbox group must have at least {MinOptionCount} option.");
+        }
+
+        if (_minValues > _maxValues)
+        {
+            throw new ArgumentException("The minimum values can not be larger than the maximum values.");
+        }
+
+        if (_maxValues > _options.Count)
+        {
+            throw new ArgumentException($"The maximum values ({_maxValues}) can not be larger than the number of options ({_options.Count}).");
+        }
+
+        if (_minValues > _options.Count)
+        {
+            throw new ArgumentException($"The minimum values ({_minValues}) can not be larger than the number of options ({_options.Count}).");
+        }
+
+        if (_minValues == 0 && _required != false)
+        {
+            throw new ArgumentException("The minimum values can only be 0 when the checkbox group is not required.");
+        }
+
+        var maxValues = _maxValues ?? _options.Count;
+        var defaultCount = _options.Count(option => option.Default == true);
+        if (defaultCount > maxValues)
+        {
+            throw new ArgumentException($"{defaultCount} options are picked by default, which is more than the maximum values of {maxValues}.");
+        }
+
+        GroupOptionValidator.EnsureUniqueValues(_options);
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.CheckboxGroup,
+            CustomId = _customId,
+            SelectOptions = [.. _options],
+            MinValues = _minValues,
+            MaxValues = _maxValues,
+            Required = _required
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the checkbox group, used to read the picked values.
     /// </summary>
@@ -167,46 +227,5 @@ public class CheckboxGroupComponentBuilder : BaseComponentBuilder<CheckboxGroupC
     {
         _required = required;
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the custom ID is not set, when there are no options, when the minimum or maximum values are larger
-    ///     than the number of options, when the minimum values is larger than the maximum values, when the minimum values
-    ///     is 0 while the checkbox group is required, when more options are picked by default than the maximum values, or
-    ///     when two options have the same value.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_customId))
-            throw new ArgumentException("Custom ID must be set.");
-        if (_options.Count < MinOptionCount)
-            throw new ArgumentException($"A checkbox group must have at least {MinOptionCount} option.");
-        if (_minValues > _maxValues)
-            throw new ArgumentException("The minimum values can not be larger than the maximum values.");
-        if (_maxValues > _options.Count)
-            throw new ArgumentException($"The maximum values ({_maxValues}) can not be larger than the number of options ({_options.Count}).");
-        if (_minValues > _options.Count)
-            throw new ArgumentException($"The minimum values ({_minValues}) can not be larger than the number of options ({_options.Count}).");
-        if (_minValues == 0 && _required != false)
-            throw new ArgumentException("The minimum values can only be 0 when the checkbox group is not required.");
-
-        var maxValues = _maxValues ?? _options.Count;
-        var defaultCount = _options.Count(option => option.Default == true);
-        if (defaultCount > maxValues)
-            throw new ArgumentException($"{defaultCount} options are picked by default, which is more than the maximum values of {maxValues}.");
-
-        GroupOptionValidator.EnsureUniqueValues(_options);
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.CheckboxGroup,
-            CustomId = _customId,
-            SelectOptions = [.. _options],
-            MinValues = _minValues,
-            MaxValues = _maxValues,
-            Required = _required
-        };
     }
 }

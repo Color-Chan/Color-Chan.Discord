@@ -36,8 +36,15 @@ public class InitButtonCommand : SlashCommandModule
     )
     {
         var customId = $"{ArgsButtonComponent.ButtonId};{args}";
-        if (args2 is not null) customId += $";{args2}";
-        if (args3 is not null) customId += $";{args3}";
+        if (args2 is not null)
+        {
+            customId += $";{args2}";
+        }
+
+        if (args3 is not null)
+        {
+            customId += $";{args3}";
+        }
 
         var actionRowBuilder = new ActionRowComponentBuilder()
             .WithSubComponent(

@@ -48,7 +48,10 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
 
     private Result<IDiscordChannel> ConvertResult(Result<DiscordChannelData> result)
     {
-        if (!result.IsSuccessful || result.Entity is null) return Result<IDiscordChannel>.FromError(null, result.ErrorResult);
+        if (!result.IsSuccessful || result.Entity is null)
+        {
+            return Result<IDiscordChannel>.FromError(null, result.ErrorResult);
+        }
 
         return Result<IDiscordChannel>.FromSuccess(new DiscordChannel(result.Entity));
     }
@@ -60,19 +63,39 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
     #region Channel messages
 
     /// <inheritdoc />
-    public virtual async Task<Result<IReadOnlyList<IDiscordMessage>>> GetChannelMessagesAsync(ulong channelId, ulong? around = null, ulong? before = null, ulong? after = null, int limit = 50,
-                                                                                              CancellationToken ct = default)
+    public virtual async Task<Result<IReadOnlyList<IDiscordMessage>>> GetChannelMessagesAsync(
+        ulong channelId,
+        ulong? around = null,
+        ulong? before = null,
+        ulong? after = null,
+        int limit = 50,
+        CancellationToken ct = default
+    )
     {
-        if (limit is < 0 or > 100) throw new ArgumentOutOfRangeException(nameof(limit), "Limit has to be between 1-100");
+        if (limit is < 0 or > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(limit), "Limit has to be between 1-100");
+        }
 
         var queries = new List<KeyValuePair<string, string>>
         {
             new(Constants.Headers.LimitQueryName, limit.ToString())
         };
 
-        if (around is not null) queries.Add(new KeyValuePair<string, string>(Constants.Headers.AroundQueryName, around.ToString()!));
-        if (before is not null) queries.Add(new KeyValuePair<string, string>(Constants.Headers.BeforeQueryName, before.ToString()!));
-        if (after is not null) queries.Add(new KeyValuePair<string, string>(Constants.Headers.AfterQueryName, after.ToString()!));
+        if (around is not null)
+        {
+            queries.Add(new KeyValuePair<string, string>(Constants.Headers.AroundQueryName, around.ToString()!));
+        }
+
+        if (before is not null)
+        {
+            queries.Add(new KeyValuePair<string, string>(Constants.Headers.BeforeQueryName, before.ToString()!));
+        }
+
+        if (after is not null)
+        {
+            queries.Add(new KeyValuePair<string, string>(Constants.Headers.AfterQueryName, after.ToString()!));
+        }
 
         var endpoint = $"channels/{channelId.ToString()}/messages";
         var result = await HttpClient.GetAsync<IReadOnlyList<DiscordMessageData>>(endpoint, queries, ct).ConfigureAwait(false);
@@ -121,13 +144,22 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
     /// <inheritdoc />
     public virtual async Task<Result> BulkDeleteMessageAsync(ulong channelId, IReadOnlyList<ulong> messageIds, string? auditLogReason = null, CancellationToken ct = default)
     {
-        if (messageIds.Count is < 2 or > 100) throw new ArgumentOutOfRangeException(nameof(messageIds), "The amount of message IDs has to be between 2 and 100.");
+        if (messageIds.Count is < 2 or > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(messageIds), "The amount of message IDs has to be between 2 and 100.");
+        }
 
         var endpoint = $"channels/{channelId.ToString()}/messages/bulk-delete";
-        return await HttpClient.PostAsync(endpoint, new DiscordBulkDeleteMessages
-        {
-            MessageIds = messageIds
-        }, auditLogReason, ct).ConfigureAwait(false);
+        return await HttpClient.PostAsync(
+                endpoint,
+                new DiscordBulkDeleteMessages
+                {
+                    MessageIds = messageIds
+                },
+                auditLogReason,
+                ct
+            )
+            .ConfigureAwait(false);
     }
 
     #endregion

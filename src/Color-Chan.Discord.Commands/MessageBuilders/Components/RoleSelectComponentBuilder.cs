@@ -19,6 +19,17 @@ namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 /// </remarks>
 public class RoleSelectComponentBuilder : BaseSelectMenuComponentBuilder<RoleSelectComponentBuilder>, IComponentBuilder
 {
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the custom ID is not set, when the minimum number of values is larger than the maximum,
+    ///     when the minimum is 0 while the role select is explicitly required,
+    ///     or when the number of default roles is outside the minimum and maximum number of values.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        return BuildSelectMenu(DiscordComponentType.RoleSelect);
+    }
+
     /// <summary>
     ///     Adds a role that is selected by default.
     /// </summary>
@@ -32,16 +43,5 @@ public class RoleSelectComponentBuilder : BaseSelectMenuComponentBuilder<RoleSel
     {
         AddDefaultValue(roleId, DiscordSelectDefaultValueType.Role);
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the custom ID is not set, when the minimum number of values is larger than the maximum,
-    ///     when the minimum is 0 while the role select is explicitly required,
-    ///     or when the number of default roles is outside the minimum and maximum number of values.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        return BuildSelectMenu(DiscordComponentType.RoleSelect);
     }
 }

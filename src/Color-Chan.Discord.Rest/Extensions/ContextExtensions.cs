@@ -16,8 +16,12 @@ internal static class ContextExtensions
     internal static string GetEndpoint(this Context context)
     {
         if (context.TryGetValue("endpoint", out var endpointObject))
+        {
             if (endpointObject is string endpoint)
+            {
                 return endpoint;
+            }
+        }
 
         throw new InvalidOperationException("Failed to find `endpoint`");
     }
@@ -33,8 +37,12 @@ internal static class ContextExtensions
     internal static string GetMethod(this Context context)
     {
         if (context.TryGetValue("method", out var endpointObject))
+        {
             if (endpointObject is string endpoint)
+            {
                 return endpoint;
+            }
+        }
 
         throw new InvalidOperationException("Failed to find `method`");
     }

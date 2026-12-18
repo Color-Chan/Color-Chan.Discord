@@ -67,6 +67,7 @@
 
 
 <!-- ABOUT THE PROJECT -->
+
 ## About The Project
 
 Color-Chan.Discord is a powerful Discord library made to communicate with the [Discord API](https://docs.discord.com/developers).
@@ -85,12 +86,11 @@ Color-Chan.Discord is a powerful Discord library made to communicate with the [D
 * [.NET 11](https://dotnet.microsoft.com/download/dotnet/11.0)
 * [ASP.NET](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-11.0)
 
-
 <!-- GETTING STARTED -->
+
 ## Getting Started
 
 To get a local copy up and running follow these simple steps.
-
 
 ### Prerequisites
 
@@ -102,6 +102,7 @@ To get a local copy up and running follow these simple steps.
 #### Nuget
 
 Color-Chan.Discord is available on [NuGet](https://www.nuget.org/packages/Color-Chan.Discord).
+
 * [Color-Chan.Discord](https://www.nuget.org/packages/Color-Chan.Discord)
 
 
@@ -116,14 +117,13 @@ OR
   ```
 
 The induvidial components are also available on NuGet:
+
 * [Color-Chan.Discord.Rest](https://www.nuget.org/packages/Color-Chan.Discord.Rest)
 * [Color-Chan.Discord.Commands](https://www.nuget.org/packages/Color-Chan.Discord.Commands)
 * [Color-Chan.Discord.Core](https://www.nuget.org/packages/Color-Chan.Discord.Core)
 * [Color-Chan.Discord.Caching ](https://www.nuget.org/packages/Color-Chan.Discord.Caching)
 
-
 #### Cloning
-
 
 1. Clone the repo
    ```sh
@@ -138,8 +138,8 @@ The induvidial components are also available on NuGet:
    dotnet build
    ```
 
-
 <!-- USAGE EXAMPLES -->
+
 ## Usage
 
 Create a new ASP.NET project and add the following to Program.cs and Startup.cs.
@@ -224,11 +224,13 @@ You will need to add this URL to you [application](https://discord.com/developer
 [![interactionUrlSetup](https://cdn.colorchan.com/examples/interactionUrlExample.png)](https://discord.com/developers/applications/)
 
 <!-- ROADMAP -->
+
 ## Roadmap
 
 See the [milestones](https://github.com/Color-Chan/Color-Chan.Discord/milestones) for a list of proposed features.
 
 <!-- CONTRIBUTING -->
+
 ## Contributing
 
 Contributions are what make the open source community such an amazing place to be learn, inspire, and create. Any contributions you make are **greatly appreciated**.
@@ -240,6 +242,7 @@ Contributions are what make the open source community such an amazing place to b
 5. Open a Pull Request
 
 <!-- LICENSE -->
+
 ## License
 
 Distributed under the MIT License. See `LICENSE` for more information.
@@ -258,6 +261,7 @@ The versioning will be using the following format: MAJOR.MINOR.PATCH.
 * Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
 
 <!-- ACKNOWLEDGEMENTS -->
+
 ## Acknowledgements
 
 * [Sodium.core](https://github.com/tabrath/libsodium-core)
@@ -269,6 +273,7 @@ The versioning will be using the following format: MAJOR.MINOR.PATCH.
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+
 [contributors-shield]: https://img.shields.io/github/contributors/Color-Chan/Color-Chan.Discord.svg?style=for-the-badge
 [contributors-url]: https://github.com/Color-Chan/Color-Chan.Discord/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/Color-Chan/Color-Chan.Discord.svg?style=for-the-badge

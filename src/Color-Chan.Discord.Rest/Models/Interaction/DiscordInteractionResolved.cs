@@ -48,7 +48,10 @@ public record DiscordInteractionResolved : IDiscordInteractionResolved
         if (data is not null)
         {
             var members = new Dictionary<ulong, IDiscordMessage>();
-            foreach (var (key, value) in data) members.Add(key, new DiscordMessage(value));
+            foreach (var (key, value) in data)
+            {
+                members.Add(key, new DiscordMessage(value));
+            }
 
             return members;
         }
@@ -61,7 +64,10 @@ public record DiscordInteractionResolved : IDiscordInteractionResolved
         if (data is not null)
         {
             var members = new Dictionary<ulong, IDiscordGuildMember>();
-            foreach (var (key, value) in data) members.Add(key, new DiscordGuildMember(value));
+            foreach (var (key, value) in data)
+            {
+                members.Add(key, new DiscordGuildMember(value));
+            }
 
             return members;
         }
@@ -74,7 +80,10 @@ public record DiscordInteractionResolved : IDiscordInteractionResolved
         if (data is not null)
         {
             var users = new Dictionary<ulong, IDiscordUser>();
-            foreach (var (key, value) in data) users.Add(key, new DiscordUser(value));
+            foreach (var (key, value) in data)
+            {
+                users.Add(key, new DiscordUser(value));
+            }
 
             return users;
         }
@@ -87,7 +96,10 @@ public record DiscordInteractionResolved : IDiscordInteractionResolved
         if (data is not null)
         {
             var roles = new Dictionary<ulong, IDiscordGuildRole>();
-            foreach (var (key, value) in data) roles.Add(key, new DiscordGuildRole(value));
+            foreach (var (key, value) in data)
+            {
+                roles.Add(key, new DiscordGuildRole(value));
+            }
 
             return roles;
         }
@@ -100,7 +112,10 @@ public record DiscordInteractionResolved : IDiscordInteractionResolved
         if (data is not null)
         {
             var channels = new Dictionary<ulong, IDiscordChannel>();
-            foreach (var (key, value) in data) channels.Add(key, new DiscordChannel(value));
+            foreach (var (key, value) in data)
+            {
+                channels.Add(key, new DiscordChannel(value));
+            }
 
             return channels;
         }

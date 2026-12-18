@@ -18,7 +18,9 @@ internal static class HttpResponseHeadersExtensions
     {
         id = default;
         if (!headers.TryGetValues("X-RateLimit-Bucket", out var ids))
+        {
             return false;
+        }
 
         id = ids.SingleOrDefault();
         return id is not null;

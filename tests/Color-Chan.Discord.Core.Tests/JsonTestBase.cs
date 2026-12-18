@@ -76,11 +76,22 @@ public class JsonTestBase<TEntity> where TEntity : new()
         var paramsPath = Path.Combine("TestJson/API/Params/", typeof(TEntity).Name);
 
         if (Directory.Exists(dataModelDirPath) && Directory.GetFiles(dataModelDirPath).Any())
+        {
             foreach (var file in Directory.GetFiles(dataModelDirPath))
+            {
                 yield return file;
+            }
+        }
         else if (Directory.Exists(paramsPath) && Directory.GetFiles(paramsPath).Any())
+        {
             foreach (var file in Directory.GetFiles(paramsPath))
+            {
                 yield return file;
-        else Assert.Fail($"Failed to find test JSON files for {typeof(TEntity).Name}");
+            }
+        }
+        else
+        {
+            Assert.Fail($"Failed to find test JSON files for {typeof(TEntity).Name}");
+        }
     }
 }

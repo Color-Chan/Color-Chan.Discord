@@ -41,7 +41,7 @@ public record DiscordEditWebhookMessage
     /// </summary>
     [JsonPropertyName("components")]
     public IEnumerable<DiscordComponentData>? Components { get; set; }
-    
+
     /// <summary>
     ///     Message flags combined as a bitfield (SUPPRESS_EMBEDS and IS_COMPONENTS_V2 only)
     /// </summary>

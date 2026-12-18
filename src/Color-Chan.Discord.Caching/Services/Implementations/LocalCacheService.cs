@@ -37,12 +37,16 @@ public class LocalCacheService : ICacheService
         var cacheLock = _locks.GetOrAdd(key, _ => new SemaphoreSlim(1, 1));
 
         await cacheLock.WaitAsync().ConfigureAwait(false);
-        var data = await _memoryCache.GetOrCreateAsync(key, test =>
-        {
-            test.SetSlidingExpiration(cacheConfig.SlidingExpiration);
-            test.SetAbsoluteExpiration(cacheConfig.AbsoluteExpiration);
-            return getValue();
-        }).ConfigureAwait(false);
+        var data = await _memoryCache.GetOrCreateAsync(
+                key,
+                test =>
+                {
+                    test.SetSlidingExpiration(cacheConfig.SlidingExpiration);
+                    test.SetAbsoluteExpiration(cacheConfig.AbsoluteExpiration);
+                    return getValue();
+                }
+            )
+            .ConfigureAwait(false);
         cacheLock.Release();
 
         return data is null

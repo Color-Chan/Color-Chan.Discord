@@ -13,8 +13,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Shouldly" Version="4.3.0" />
-        <PackageReference Include="NUnit" Version="5.0.0" />
+        <PackageReference Include="Shouldly" Version="4.3.0"/>
+        <PackageReference Include="NUnit" Version="5.0.0"/>
     </ItemGroup>
 
 </Project>

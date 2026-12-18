@@ -40,7 +40,7 @@ public enum DiscordEntitlementType
     ///     Entitlement was claimed by user for free as a Nitro Subscriber.
     /// </summary>
     PremiumPurchase = 7,
-    
+
     /// <summary>
     ///     Entitlement was purchased as an app subscription.
     /// </summary>

@@ -40,7 +40,7 @@ public class DiscordRestApplication : DiscordRestBase, IDiscordRestApplication
         var result = await HttpClient.GetAsync<IReadOnlyList<DiscordEntitlementData>>(endpoint, ct: ct).ConfigureAwait(false);
         return ApiResultConverters.ConvertResult(result);
     }
-    
+
     /// <inheritdoc />
     public virtual async Task<Result<IDiscordEntitlement>> CreateTestEntitlementAsync(
         ulong applicationId,
@@ -52,10 +52,10 @@ public class DiscordRestApplication : DiscordRestBase, IDiscordRestApplication
         var result = await HttpClient
             .PostAsync<DiscordEntitlementData, DiscordCreateTestEntitlement>(endpoint, entitlement, ct: ct)
             .ConfigureAwait(false);
-        
+
         return ApiResultConverters.ConvertResult(result);
     }
-    
+
     /// <inheritdoc />
     public virtual async Task<Result> DeleteTestEntitlementAsync(
         ulong applicationId,

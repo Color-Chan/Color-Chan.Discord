@@ -72,7 +72,10 @@ public class InteractionContextFactoryTests
 
         void MarkStarted()
         {
-            if (Interlocked.Increment(ref started) == 2) bothStarted.SetResult();
+            if (Interlocked.Increment(ref started) == 2)
+            {
+                bothStarted.SetResult();
+            }
         }
     }
 }

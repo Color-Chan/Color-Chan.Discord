@@ -2,13 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Modules;
 using Color_Chan.Discord.Commands.Services.Builders;
-using Color_Chan.Discord.Core.Common.Models.Interaction;
-using Color_Chan.Discord.Core.Results;
 using Microsoft.Extensions.Logging;
 
 namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
@@ -46,7 +43,10 @@ public class ComponentBuildService : IComponentBuildService
                 foreach (var validMethod in GetValidComponentMethods(parentModule))
                 {
                     var componentAttribute = validMethod.GetCustomAttribute<ComponentAttribute>();
-                    if (componentAttribute is null) throw new NullReferenceException(nameof(componentAttribute));
+                    if (componentAttribute is null)
+                    {
+                        throw new NullReferenceException(nameof(componentAttribute));
+                    }
 
                     var componentInfo = new ComponentInfo(
                         componentAttribute.CustomId,

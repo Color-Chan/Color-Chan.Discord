@@ -6,11 +6,13 @@ paths:
 # .NET Rules
 
 ## Conventions
+
 - Use `PascalCase` for class, method, property, and namespace names.
 - Use `camelCase` for local variables and method parameters.
 - Use SOLID principles for class design.
 - Also remember KISS (Keep It Simple, Stupid).
-- DRY (Don't Repeat Yourself) — avoid code duplication by creating reusable methods or classes. But don't over-engineer; avoid creating abstractions that are not needed. Sometimes duplication is better than a bad abstraction.
+- DRY (Don't Repeat Yourself) — avoid code duplication by creating reusable methods or classes. But don't over-engineer; avoid creating abstractions that are not needed. Sometimes duplication is
+  better than a bad abstraction.
 - Composition over inheritance — prefer to compose objects with interfaces rather than relying on inheritance hierarchies.
 
 ## Async

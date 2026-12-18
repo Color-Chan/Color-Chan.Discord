@@ -26,22 +26,22 @@ public interface IDiscordGuildRole
     /// </summary>
     [Obsolete("Use Colors instead.")]
     Color Color { get; init; }
-    
+
     /// <summary>
-    ///     The role's colors.     
+    ///     The role's colors.
     /// </summary>
-    public IDiscordGuildRoleColors Colors { get; init; }
+    IDiscordGuildRoleColors Colors { get; init; }
 
     /// <summary>
     ///     If this role is pinned in the user listing.
     /// </summary>
     bool IsHoisted { get; init; }
-    
+
     /// <summary>
     ///     Role icon hash.
     /// </summary>
     string? Icon { get; init; }
-    
+
     /// <summary>
     ///     Role unicode emoji.
     /// </summary>
@@ -66,12 +66,12 @@ public interface IDiscordGuildRole
     ///     Whether this role is mentionable
     /// </summary>
     bool Mentionable { get; init; }
-    
+
     /// <summary>
     ///     The tags this role has
     /// </summary>
     IDiscordGuildRoleTags? Tags { get; init; }
-    
+
     /// <summary>
     ///     Role can be selected by members in an onboarding prompt
     /// </summary>

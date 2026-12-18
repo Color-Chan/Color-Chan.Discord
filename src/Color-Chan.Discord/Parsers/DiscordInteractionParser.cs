@@ -25,9 +25,16 @@ public class DiscordInteractionParser : IDiscordInteractionParser
     public async Task<DiscordInteractionData> ParseInteractionAsync(Stream body)
     {
         // Convert the JSON body to a DiscordInteractionData object.
-        if (body.CanSeek) body.Seek(0, SeekOrigin.Begin);
+        if (body.CanSeek)
+        {
+            body.Seek(0, SeekOrigin.Begin);
+        }
+
         var interactionData = await JsonSerializer.DeserializeAsync<DiscordInteractionData>(body, _serializerOptions).ConfigureAwait(false);
-        if (interactionData is null) throw new JsonException("Failed to deserialize JSON body to DiscordInteractionData");
+        if (interactionData is null)
+        {
+            throw new JsonException("Failed to deserialize JSON body to DiscordInteractionData");
+        }
 
         return interactionData;
     }

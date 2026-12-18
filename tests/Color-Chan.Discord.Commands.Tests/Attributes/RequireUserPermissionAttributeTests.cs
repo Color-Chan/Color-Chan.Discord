@@ -21,10 +21,12 @@ public class RequireUserPermissionAttributeTests
         var collectionProvider = new ServiceCollection().BuildServiceProvider();
         var context = new SlashCommandContext
         {
-            Member = new DiscordGuildMember(new DiscordGuildMemberData
-            {
-                Permissions = DiscordPermission.Administrator
-            })
+            Member = new DiscordGuildMember(
+                new DiscordGuildMemberData
+                {
+                    Permissions = DiscordPermission.Administrator
+                }
+            )
         };
         var attribute = new RequireUserPermissionAttribute(DiscordPermission.Administrator);
 
@@ -57,14 +59,14 @@ public class RequireUserPermissionAttributeTests
         var collectionProvider = new ServiceCollection().BuildServiceProvider();
         var context = new SlashCommandContext
         {
-            Member = new DiscordGuildMember(new DiscordGuildMemberData
-            {
-                Permissions = DiscordPermission.AddReactions | DiscordPermission.Speak
-            })
+            Member = new DiscordGuildMember(
+                new DiscordGuildMemberData
+                {
+                    Permissions = DiscordPermission.AddReactions | DiscordPermission.Speak
+                }
+            )
         };
-        var attribute = new RequireUserPermissionAttribute(DiscordPermission.Administrator
-                                                           | DiscordPermission.Speak
-                                                           | DiscordPermission.AddReactions);
+        var attribute = new RequireUserPermissionAttribute(DiscordPermission.Administrator | DiscordPermission.Speak | DiscordPermission.AddReactions);
 
         // Act
         var result = await attribute.CheckRequirementAsync(context, collectionProvider);

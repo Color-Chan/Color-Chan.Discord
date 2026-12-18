@@ -4,6 +4,7 @@ using Color_Chan.Discord.Commands.MessageBuilders;
 using Color_Chan.Discord.Commands.MessageBuilders.Components;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+using Color_Chan.Discord.Core.Common.Models;
 using NUnit.Framework;
 using Shouldly;
 
@@ -60,7 +61,9 @@ public class ModalBuilderTests
         // Arrange
         var builder = new ModalBuilder();
         for (var i = 0; i < 5; i++)
+        {
             builder.WithComponent(CreateLabel());
+        }
 
         // Act & Assert
         Should.Throw<ArgumentOutOfRangeException>(() => builder.WithComponent(CreateLabel()));
@@ -86,7 +89,7 @@ public class ModalBuilderTests
         Should.Throw<ArgumentException>(() => builder.Build());
     }
 
-    private static Core.Common.Models.IDiscordComponent CreateLabel()
+    private static IDiscordComponent CreateLabel()
     {
         var textInput = new TextInputComponentBuilder()
             .WithCustomId("text")

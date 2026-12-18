@@ -9,22 +9,22 @@ public interface IDiscordConnection
     /// <summary>
     ///     Id of the connection account.
     /// </summary>
-    public ulong Id { get; set; }
+    ulong Id { get; set; }
 
     /// <summary>
     ///     The username of the connection account.
     /// </summary>
-    public string Name { get; set; }
+    string Name { get; set; }
 
     /// <summary>
     ///     The service of the connection (twitch, youtube).
     /// </summary>
-    public string Type { get; set; }
+    string Type { get; set; }
 
     /// <summary>
     ///     Whether the connection is revoked.
     /// </summary>
-    public bool? Revoked { get; set; }
+    bool? Revoked { get; set; }
 
     // Todo: Add partial integrations.
     // public IReadOnlyList<> integrations { get; set; }
@@ -32,20 +32,20 @@ public interface IDiscordConnection
     /// <summary>
     ///     Whether the connection is verified.
     /// </summary>
-    public bool Verified { get; set; }
+    bool Verified { get; set; }
 
     /// <summary>
     ///     Whether friend sync is enabled for this connection.
     /// </summary>
-    public bool FriendSync { get; set; }
+    bool FriendSync { get; set; }
 
     /// <summary>
     ///     Whether activities related to this connection will be shown in presence updates.
     /// </summary>
-    public bool ShowActivity { get; set; }
+    bool ShowActivity { get; set; }
 
     /// <summary>
     ///     Visibility of this connection.
     /// </summary>
-    public int Visibility { get; set; }
+    int Visibility { get; set; }
 }

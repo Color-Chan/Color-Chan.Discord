@@ -28,36 +28,54 @@ public class DiscordPermissionCalculatorTests
         // Arrange
         var mockRestChannel = new Mock<IDiscordRestChannel>();
         mockRestChannel.Setup(x => x.GetChannelAsync(ulong.MaxValue, default))
-                       .ReturnsAsync(Result<IDiscordChannel>.FromSuccess(new DiscordChannel(new DiscordChannelData
-                       {
-                           PermissionOverwrites = new List<DiscordOverwriteData>
-                           {
-                               new()
-                               {
-                                   TargetId = 1,
-                                   TargetType = DiscordPermissionTargetType.Role,
-                                   Deny = deny
-                               }
-                           }
-                       })));
+            .ReturnsAsync(
+                Result<IDiscordChannel>.FromSuccess(
+                    new DiscordChannel(
+                        new DiscordChannelData
+                        {
+                            PermissionOverwrites = new List<DiscordOverwriteData>
+                            {
+                                new()
+                                {
+                                    TargetId = 1,
+                                    TargetType = DiscordPermissionTargetType.Role,
+                                    Deny = deny
+                                }
+                            }
+                        }
+                    )
+                )
+            );
         var mockRestGuild = new Mock<IDiscordRestGuild>();
         mockRestGuild.Setup(x => x.GetGuildAsync(ulong.MaxValue, false, default))
-                     .ReturnsAsync(Result<IDiscordGuild>.FromSuccess(new DiscordGuild(new DiscordGuildData
-                     {
-                         Roles = new List<DiscordGuildRoleData>
-                         {
-                             new()
-                             {
-                                 Id = 1,
-                                 Permissions = botPerms
-                             }
-                         }
-                     })));
+            .ReturnsAsync(
+                Result<IDiscordGuild>.FromSuccess(
+                    new DiscordGuild(
+                        new DiscordGuildData
+                        {
+                            Roles = new List<DiscordGuildRoleData>
+                            {
+                                new()
+                                {
+                                    Id = 1,
+                                    Permissions = botPerms
+                                }
+                            }
+                        }
+                    )
+                )
+            );
         mockRestGuild.Setup(x => x.GetGuildMemberAsync(ulong.MaxValue, ulong.MaxValue, default))
-                     .ReturnsAsync(Result<IDiscordGuildMember>.FromSuccess(new DiscordGuildMember(new DiscordGuildMemberData
-                     {
-                         Roles = new ulong[] { 1 }
-                     })));
+            .ReturnsAsync(
+                Result<IDiscordGuildMember>.FromSuccess(
+                    new DiscordGuildMember(
+                        new DiscordGuildMemberData
+                        {
+                            Roles = new ulong[] { 1 }
+                        }
+                    )
+                )
+            );
 
         var discordTokens = new DiscordTokens("", "", ulong.MaxValue);
         var calculator = new DiscordPermissionCalculator(mockRestGuild.Object, mockRestChannel.Object, discordTokens);

@@ -23,39 +23,47 @@ public class ValidMockCommandModule4 : SlashCommandModule
     public async Task<Result<IDiscordInteractionResponse>> CommandMethod10Async()
     {
         _logger.LogInformation("Command10 executed");
-        return FromSuccess(new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource
-        });
+        return FromSuccess(
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource
+            }
+        );
     }
 
     [SlashCommand("Command11", "a unit test command.")]
     public async Task<Result<IDiscordInteractionResponse>> CommandMethod11Async()
     {
         _logger.LogInformation("Command11 executed");
-        return FromSuccess(new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource
-        });
+        return FromSuccess(
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource
+            }
+        );
     }
 
     [SlashCommand("Command12", "a unit test command.")]
     public async Task<Result<IDiscordInteractionResponse>> CommandMethod12Async()
     {
         _logger.LogInformation("Command12 executed");
-        return FromSuccess(new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource
-        });
+        return FromSuccess(
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource
+            }
+        );
     }
 
     [SlashCommand("Command13", "a unit test command.")]
     public async Task<Result<IDiscordInteractionResponse>> CommandMethod13Async()
     {
         _logger.LogInformation("Command13 executed");
-        return FromSuccess(new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource
-        });
+        return FromSuccess(
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource
+            }
+        );
     }
 }

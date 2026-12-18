@@ -78,7 +78,9 @@ public class ModalContext : InteractionContext, IModalContext
     {
         var component = Data.Components.FindByCustomId(customId);
         if (component is null)
+        {
             return null;
+        }
 
         return component.Values ?? [];
     }
@@ -87,13 +89,17 @@ public class ModalContext : InteractionContext, IModalContext
     {
         var values = GetValues(customId);
         if (values is null)
+        {
             return null;
+        }
 
         var ids = new List<ulong>(values.Count);
         foreach (var value in values)
         {
             if (ulong.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var id))
+            {
                 ids.Add(id);
+            }
         }
 
         return ids;

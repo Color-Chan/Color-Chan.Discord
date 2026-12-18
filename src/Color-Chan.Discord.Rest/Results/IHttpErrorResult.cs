@@ -11,5 +11,5 @@ public interface IHttpErrorResult : IErrorResult
     /// <summary>
     ///     The <see cref="HttpStatusCode" /> of the response.
     /// </summary>
-    public HttpStatusCode StatusCode { get; }
+    HttpStatusCode StatusCode { get; }
 }

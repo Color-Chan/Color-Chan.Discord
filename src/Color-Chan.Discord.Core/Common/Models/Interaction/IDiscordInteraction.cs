@@ -86,7 +86,7 @@ public interface IDiscordInteraction
     IEnumerable<ulong> EntitlementSkuIds { get; init; }
 
     /// <summary>
-    ///    The entitlements attached to the interaction.
+    ///     The entitlements attached to the interaction.
     /// </summary>
     IEnumerable<IDiscordEntitlement> Entitlements { get; init; }
 

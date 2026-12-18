@@ -16,29 +16,52 @@ public class PropertyErrorDataConverter : JsonConverter<PropertyErrorData>
     /// <inheritdoc />
     public override PropertyErrorData Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        if (reader.TokenType != JsonTokenType.StartObject) throw new JsonException();
-        if (!reader.Read()) throw new JsonException();
+        if (reader.TokenType != JsonTokenType.StartObject)
+        {
+            throw new JsonException();
+        }
+
+        if (!reader.Read())
+        {
+            throw new JsonException();
+        }
 
         List<PropertyErrorInfoData>? errors = null;
         Dictionary<string, PropertyErrorData>? memberErrors = null;
 
         while (reader.TokenType != JsonTokenType.EndObject)
         {
-            if (reader.TokenType != JsonTokenType.PropertyName) throw new JsonException();
+            if (reader.TokenType != JsonTokenType.PropertyName)
+            {
+                throw new JsonException();
+            }
 
             var propertyName = reader.GetString();
 
-            if (propertyName is null) throw new JsonException();
-            if (!reader.Read()) throw new JsonException();
+            if (propertyName is null)
+            {
+                throw new JsonException();
+            }
+
+            if (!reader.Read())
+            {
+                throw new JsonException();
+            }
 
             // Check if the property contains the error info.
             if (propertyName.Equals(StartErrorInfo))
             {
-                if (reader.TokenType != JsonTokenType.StartArray) throw new JsonException();
+                if (reader.TokenType != JsonTokenType.StartArray)
+                {
+                    throw new JsonException();
+                }
 
                 // Deserialize the sub errors.
                 errors = JsonSerializer.Deserialize<List<PropertyErrorInfoData>>(ref reader, options);
-                if (!reader.Read()) throw new JsonException();
+                if (!reader.Read())
+                {
+                    throw new JsonException();
+                }
 
                 continue;
             }
@@ -47,9 +70,15 @@ public class PropertyErrorDataConverter : JsonConverter<PropertyErrorData>
             memberErrors ??= new Dictionary<string, PropertyErrorData>();
 
             var propertyErrorDetails = JsonSerializer.Deserialize<PropertyErrorData>(ref reader, options);
-            if (propertyErrorDetails is null) throw new JsonException();
+            if (propertyErrorDetails is null)
+            {
+                throw new JsonException();
+            }
 
-            if (!reader.Read()) throw new JsonException();
+            if (!reader.Read())
+            {
+                throw new JsonException();
+            }
 
             memberErrors.Add(propertyName, propertyErrorDetails);
         }
@@ -67,11 +96,13 @@ public class PropertyErrorDataConverter : JsonConverter<PropertyErrorData>
         writer.WriteStartObject();
         {
             if (value.SubErrors is not null)
+            {
                 foreach (var (propertyName, memberError) in value.SubErrors)
                 {
                     writer.WritePropertyName(propertyName);
                     JsonSerializer.Serialize(writer, memberError, options);
                 }
+            }
 
             if (value.Errors is not null)
             {

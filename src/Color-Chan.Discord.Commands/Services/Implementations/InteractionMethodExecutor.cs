@@ -143,7 +143,9 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
     {
         var factory = ModuleFactories.GetOrAdd(method.DeclaringType!, CreateModuleFactory);
         if (factory(serviceProvider, null) is not IInteractionModule instance)
+        {
             throw new ModuleCastNullReferenceException($"Failed to cast {method.DeclaringType?.Name} to {nameof(IInteractionModule)}");
+        }
 
         return instance;
     }

@@ -43,7 +43,7 @@ public class DiscordInteractionParserTests
         // Assert
         result.Data.ShouldNotBeNull();
         result.Data!.CustomId.ShouldBe("favourite_colours");
-        result.Data.Values.ShouldBe(new[] { "red", "blue" }, ignoreOrder: true);
+        result.Data.Values.ShouldBe(new[] { "red", "blue" }, true);
     }
 
     [Test]

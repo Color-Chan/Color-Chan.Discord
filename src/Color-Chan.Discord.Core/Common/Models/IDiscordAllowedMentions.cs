@@ -12,22 +12,22 @@ public interface IDiscordAllowedMentions
     /// <summary>
     ///     an array of allowed mention types to parse from the content.
     /// </summary>
-    public IEnumerable<DiscordAllowedMentionsType> Allowed { get; init; }
+    IEnumerable<DiscordAllowedMentionsType> Allowed { get; init; }
 
     /// <summary>
     ///     Array of role_ids to mention (Max size of 100).
     /// </summary>
-    public IEnumerable<ulong> AllowedRoles { get; init; }
+    IEnumerable<ulong> AllowedRoles { get; init; }
 
     /// <summary>
     ///     Array of role_ids to mention (Max size of 100).
     /// </summary>
-    public IEnumerable<ulong> AllowedUsers { get; init; }
+    IEnumerable<ulong> AllowedUsers { get; init; }
 
     /// <summary>
     ///     For replies, whether to mention the author of the message being replied to (default false).
     /// </summary>
-    public bool ShouldReplyMentionsAuthor { get; init; }
+    bool ShouldReplyMentionsAuthor { get; init; }
 
     /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.

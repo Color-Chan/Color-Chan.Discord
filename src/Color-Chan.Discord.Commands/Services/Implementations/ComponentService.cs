@@ -41,7 +41,10 @@ public class ComponentService : IComponentService
         var componentInfos = _componentBuildService.BuildComponentInfos(assemblies);
         foreach (var componentInfo in componentInfos)
         {
-            if (_components.TryAdd(componentInfo.CustomId, componentInfo)) continue;
+            if (_components.TryAdd(componentInfo.CustomId, componentInfo))
+            {
+                continue;
+            }
 
             // The component already existed.
             var registeringException = new Exception($"Failed to register component {componentInfo.CustomId}");
@@ -56,7 +59,10 @@ public class ComponentService : IComponentService
     /// <inheritdoc />
     public async Task<Result<IDiscordInteractionResponse>> ExecuteComponentInteractionAsync(IComponentInfo componentInfo, IComponentContext context, IServiceProvider serviceProvider)
     {
-        if (context.Data.CustomId is null) throw new NullReferenceException(nameof(context.Data.CustomId));
+        if (context.Data.CustomId is null)
+        {
+            throw new NullReferenceException(nameof(context.Data.CustomId));
+        }
 
         _logger.LogInformation("Interaction: {Id} : Executing component {ComponentId}, args: {Args}", context.InteractionId, componentInfo.CustomId, context.Args);
 

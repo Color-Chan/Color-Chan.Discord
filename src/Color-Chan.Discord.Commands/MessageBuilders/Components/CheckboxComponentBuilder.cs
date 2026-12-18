@@ -22,6 +22,24 @@ public class CheckboxComponentBuilder : BaseComponentBuilder<CheckboxComponentBu
     private string? _customId;
     private DiscordComponentValue? _default;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">Thrown when the custom ID is not set.</exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_customId))
+        {
+            throw new ArgumentException("Custom ID must be set.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.Checkbox,
+            CustomId = _customId,
+            Default = _default
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the checkbox, used to read whether it was checked.
     /// </summary>
@@ -52,21 +70,5 @@ public class CheckboxComponentBuilder : BaseComponentBuilder<CheckboxComponentBu
     {
         _default = DiscordComponentValue.FromBoolean(isDefault);
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">Thrown when the custom ID is not set.</exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_customId))
-            throw new ArgumentException("Custom ID must be set.");
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.Checkbox,
-            CustomId = _customId,
-            Default = _default
-        };
     }
 }

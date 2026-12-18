@@ -14,7 +14,9 @@ public class ColorConverter : JsonConverter<Color>
     public override Color Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.Number)
+        {
             throw new JsonException();
+        }
 
         return Color.FromArgb((int)(reader.GetInt32() ^ 0xFF000000));
     }

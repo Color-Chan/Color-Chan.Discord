@@ -42,7 +42,10 @@ public class InteractionSignatureValidator : IInteractionSignatureValidator
             return false;
         }
 
-        if (!_configuration.VerifyInteractions) return true;
+        if (!_configuration.VerifyInteractions)
+        {
+            return true;
+        }
 
         return await _authService.VerifySignatureAsync(signature.ToString(), timeStamp.ToString(), request.Body).ConfigureAwait(false);
     }

@@ -30,13 +30,21 @@ public class SlashCommandGroupAttribute : Attribute
     /// </exception>
     public SlashCommandGroupAttribute(string name, string description, bool defaultPermission = true)
     {
-        if (name.Length is < 1 or > 32) throw new ArgumentException("Command group names must be between 1 and 32 characters.");
+        if (name.Length is < 1 or > 32)
+        {
+            throw new ArgumentException("Command group names must be between 1 and 32 characters.");
+        }
 
         // ReSharper disable once ConditionIsAlwaysTrueOrFalse
-        if (description.Length is < 1 or > 100) throw new ArgumentException("Command group descriptions must be between 1 and 100 characters.");
+        if (description.Length is < 1 or > 100)
+        {
+            throw new ArgumentException("Command group descriptions must be between 1 and 100 characters.");
+        }
 
         if (!CommandGroupNameRegex.IsMatch(name))
+        {
             throw new ArgumentException("Command group names can not contain special characters and whitespaces");
+        }
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Command group name can not be null");
         Description = description ?? throw new ArgumentNullException(nameof(description), "Command group description can not be null");

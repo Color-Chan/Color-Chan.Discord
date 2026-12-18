@@ -70,10 +70,16 @@ public class DiscordInteractionController : ControllerBase
 
         var interaction = new DiscordInteraction(interactionData);
         var response = await _dispatcher.DispatchAsync(interaction).ConfigureAwait(false);
-        if (response is null) return StatusCode(StatusCodes.Status500InternalServerError);
+        if (response is null)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError);
+        }
 
         var sendResult = await _responseSender.SendAsync(interaction, response).ConfigureAwait(false);
-        if (!sendResult.IsSuccessful) return StatusCode(StatusCodes.Status500InternalServerError, sendResult.ErrorResult);
+        if (!sendResult.IsSuccessful)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError, sendResult.ErrorResult);
+        }
 
         // No body means the response was already delivered through the REST API.
         return sendResult.Entity is null ? Ok() : SerializeResult(sendResult.Entity);

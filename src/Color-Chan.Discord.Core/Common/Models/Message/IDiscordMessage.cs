@@ -180,5 +180,5 @@ public interface IDiscordMessage
     /// <remarks>
     ///     Bots cannot send stickers.
     /// </remarks>
-    public IEnumerable<IDiscordMessageStickerItem>? StickerItems { get; set; }
+    IEnumerable<IDiscordMessageStickerItem>? StickerItems { get; set; }
 }

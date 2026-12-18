@@ -15,12 +15,12 @@ public interface IDiscordInteractionCallback
     /// <summary>
     ///     Whether or not the response is TTS.
     /// </summary>
-    public bool? IsTts { get; init; }
+    bool? IsTts { get; init; }
 
     /// <summary>
     ///     The message content.
     /// </summary>
-    public string? Content { get; init; }
+    string? Content { get; init; }
 
     /// <summary>
     ///     A list of embed that will be added tot he response.
@@ -28,12 +28,12 @@ public interface IDiscordInteractionCallback
     /// <remarks>
     ///     Supports up to 10 embeds.
     /// </remarks>
-    public IEnumerable<IDiscordEmbed>? Embeds { get; init; }
+    IEnumerable<IDiscordEmbed>? Embeds { get; init; }
 
     /// <summary>
     ///     Allowed mentions object.
     /// </summary>
-    public IDiscordAllowedMentions? AllowedMentions { get; init; }
+    IDiscordAllowedMentions? AllowedMentions { get; init; }
 
     /// <summary>
     ///     Interaction callback flags.
@@ -41,12 +41,12 @@ public interface IDiscordInteractionCallback
     /// <remarks>
     ///     Only <see cref="DiscordMessageFlags.SuppressEmbeds" /> and <see cref="DiscordMessageFlags.Ephemeral" /> can be set.
     /// </remarks>
-    public DiscordMessageFlags? Flags { get; init; }
+    DiscordMessageFlags? Flags { get; init; }
 
     /// <summary>
     ///     Message components.
     /// </summary>
-    public IEnumerable<IDiscordComponent>? Components { get; init; }
+    IEnumerable<IDiscordComponent>? Components { get; init; }
 
     /// <summary>
     ///     The developer-defined identifier of a modal, 1-100 characters.
@@ -54,7 +54,7 @@ public interface IDiscordInteractionCallback
     /// <remarks>
     ///     Only used for <see cref="DiscordInteractionCallbackType.Modal" /> responses.
     /// </remarks>
-    public string? CustomId { get; init; }
+    string? CustomId { get; init; }
 
     /// <summary>
     ///     The title of a modal, max 45 characters.
@@ -62,7 +62,7 @@ public interface IDiscordInteractionCallback
     /// <remarks>
     ///     Only used for <see cref="DiscordInteractionCallbackType.Modal" /> responses.
     /// </remarks>
-    public string? Title { get; init; }
+    string? Title { get; init; }
 
     /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.

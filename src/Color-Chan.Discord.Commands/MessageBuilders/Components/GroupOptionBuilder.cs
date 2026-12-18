@@ -102,9 +102,14 @@ public class GroupOptionBuilder
     public IDiscordSelectOption Build()
     {
         if (string.IsNullOrEmpty(_value))
+        {
             throw new ArgumentException("Value must be set.");
+        }
+
         if (string.IsNullOrEmpty(_label))
+        {
             throw new ArgumentException("Label must be set.");
+        }
 
         return new DiscordSelectOption(_label, _value)
         {

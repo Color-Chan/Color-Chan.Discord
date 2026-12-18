@@ -36,7 +36,10 @@ internal static class SlashCommandPathResolver
 
             case DiscordApplicationCommandOptionType.SubCommandGroup:
             {
-                if (first.SubOptions is null) throw new NullReferenceException("A sub command group needs to have options");
+                if (first.SubOptions is null)
+                {
+                    throw new NullReferenceException("A sub command group needs to have options");
+                }
 
                 var subCommand = first.SubOptions.FirstOrDefault(x => x.Type == DiscordApplicationCommandOptionType.SubCommand);
                 return subCommand is null

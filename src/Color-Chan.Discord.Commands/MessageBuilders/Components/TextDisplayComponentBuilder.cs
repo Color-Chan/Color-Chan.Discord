@@ -6,12 +6,25 @@ using Color_Chan.Discord.Rest.Models;
 namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 
 /// <summary>
-///     The <see cref="IComponentBuilder"/> for <see cref="DiscordComponentType.TextDisplay"/>s.
+///     The <see cref="IComponentBuilder" /> for <see cref="DiscordComponentType.TextDisplay" />s.
 /// </summary>
 public class TextDisplayComponentBuilder : BaseComponentBuilder<TextDisplayComponentBuilder>, IComponentBuilder
 {
     private string? _content;
-    
+
+    /// <inheritdoc />
+    public IDiscordComponent Build()
+    {
+        ArgumentNullException.ThrowIfNull(_content);
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Content = _content,
+            Type = DiscordComponentType.TextDisplay
+        };
+    }
+
     /// <summary>
     ///     Adds a content to the text display component.
     /// </summary>
@@ -23,18 +36,5 @@ public class TextDisplayComponentBuilder : BaseComponentBuilder<TextDisplayCompo
     {
         _content = content;
         return this;
-    }
-    
-    /// <inheritdoc />
-    public IDiscordComponent Build()
-    {
-        ArgumentNullException.ThrowIfNull(_content);
-        
-        return new DiscordComponent
-        {
-            Id = Id,
-            Content = _content,
-            Type = DiscordComponentType.TextDisplay
-        };
     }
 }

@@ -23,7 +23,7 @@ public interface IDiscordGuildRoleColors
     ///     The tertiary color for the role, this will turn the gradient into a holographic style
     /// </summary>
     Color? Tertiary { get; init; }
-    
+
     /// <summary>
     ///     Converts the model back to a discord data model so that it can be sent to discord.
     /// </summary>

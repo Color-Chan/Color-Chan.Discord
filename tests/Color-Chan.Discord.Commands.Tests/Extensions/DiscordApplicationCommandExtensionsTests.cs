@@ -249,11 +249,13 @@ public class DiscordApplicationCommandExtensionsTests
     public void Should_detect_new_choices()
     {
         // Arrange
-        NewCommands[0].Options!.FirstOrDefault()!.Choices = NewCommands[0].Options!.FirstOrDefault()!.Choices!.Append(new DiscordApplicationCommandOptionChoiceData
-        {
-            Name = "choice5",
-            Value = "choiceValue5"
-        });
+        NewCommands[0].Options!.FirstOrDefault()!.Choices = NewCommands[0].Options!.FirstOrDefault()!.Choices!.Append(
+            new DiscordApplicationCommandOptionChoiceData
+            {
+                Name = "choice5",
+                Value = "choiceValue5"
+            }
+        );
 
         // Act
         var result = NewCommands.GetUpdatedOrNewCommands(ExistingCommands.Select(x => new DiscordApplicationCommand(x)).ToList());

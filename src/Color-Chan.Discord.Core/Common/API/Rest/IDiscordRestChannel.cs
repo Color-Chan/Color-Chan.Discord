@@ -59,8 +59,14 @@ public interface IDiscordRestChannel
     ///     results.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="limit" /> is out of range.</exception>
-    Task<Result<IReadOnlyList<IDiscordMessage>>> GetChannelMessagesAsync(ulong channelId, ulong? around = null, ulong? before = null, ulong? after = null, int limit = 50,
-                                                                         CancellationToken ct = default);
+    Task<Result<IReadOnlyList<IDiscordMessage>>> GetChannelMessagesAsync(
+        ulong channelId,
+        ulong? around = null,
+        ulong? before = null,
+        ulong? after = null,
+        int limit = 50,
+        CancellationToken ct = default
+    );
 
     /// <summary>
     ///     Get a specific message from a channel.

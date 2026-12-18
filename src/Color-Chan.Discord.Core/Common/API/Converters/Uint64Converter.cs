@@ -15,9 +15,12 @@ public class Uint64Converter : JsonConverter<ulong>
         if (reader.TokenType == JsonTokenType.String)
         {
             var ulongString = reader.GetString();
-            if (ulong.TryParse(ulongString, out var number)) return number;
+            if (ulong.TryParse(ulongString, out var number))
+            {
+                return number;
+            }
         }
-            
+
         if (reader.TokenType == JsonTokenType.Number)
         {
             return reader.GetUInt64();

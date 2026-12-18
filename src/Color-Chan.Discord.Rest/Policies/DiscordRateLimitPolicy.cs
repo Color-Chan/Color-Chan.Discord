@@ -36,8 +36,12 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
     }
 
     /// <inheritdoc />
-    protected override async Task<HttpResponseMessage> ImplementationAsync(Func<Context, CancellationToken, Task<HttpResponseMessage>> action, Context context,
-                                                                           CancellationToken cancellationToken, bool continueOnCapturedContext)
+    protected override async Task<HttpResponseMessage> ImplementationAsync(
+        Func<Context, CancellationToken, Task<HttpResponseMessage>> action,
+        Context context,
+        CancellationToken cancellationToken,
+        bool continueOnCapturedContext
+    )
     {
         if (!_restConfig.UseRateLimiting)
         {
@@ -95,7 +99,11 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
             if (updatedBucket.IsGlobal)
             {
                 // Prevent rate limit buckets that have been reset from being added.
-                if (updatedBucket.ResetsAfter <= TimeSpan.Zero) return response;
+                if (updatedBucket.ResetsAfter <= TimeSpan.Zero)
+                {
+                    return response;
+                }
+
                 await _cacheService.CacheValueAsync(DiscordRateLimitBucket.GlobalBucketId, updatedBucket, null, updatedBucket.ResetsAfter).ConfigureAwait(false);
                 return response;
             }
@@ -104,17 +112,23 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
         // An non rate limited global request will never get here!!!!!!
 
         // Only update the existing bucket if the it isn't already reset.
-        if (updatedBucket.ResetsAfter <= TimeSpan.Zero) return response;
+        if (updatedBucket.ResetsAfter <= TimeSpan.Zero)
+        {
+            return response;
+        }
+
         await _cacheService.CacheValueAsync(endpoint, updatedBucket, null, updatedBucket.ResetsAfter).ConfigureAwait(false);
         return response;
     }
 
     private void LogRateLimit(DiscordRateLimitBucket bucket, string endpoint, bool prevented)
     {
-        _logger.LogWarning("A rate limit has been {Type}, Bucket: {Bucket}, Endpoint: {Endpoint}, Resets after: {Time}s",
-                           prevented ? "prevented" : "hit",
-                           bucket.Id,
-                           endpoint,
-                           bucket.ResetsAfter.TotalSeconds.ToString(CultureInfo.InvariantCulture));
+        _logger.LogWarning(
+            "A rate limit has been {Type}, Bucket: {Bucket}, Endpoint: {Endpoint}, Resets after: {Time}s",
+            prevented ? "prevented" : "hit",
+            bucket.Id,
+            endpoint,
+            bucket.ResetsAfter.TotalSeconds.ToString(CultureInfo.InvariantCulture)
+        );
     }
 }

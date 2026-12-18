@@ -15,15 +15,19 @@ public class DistributedCacheServiceTests : CacheServiceTestBase<DistributedCach
     [SetUp]
     public void SetUp()
     {
-        var typeCache = new TypeCacheConfigurationService(new OptionsWrapper<CacheConfiguration>(new CacheConfiguration
-        {
-            AbsoluteExpiration = TimeSpan.FromSeconds(30),
-            SlidingExpiration = TimeSpan.FromSeconds(15)
-        }));
+        var typeCache = new TypeCacheConfigurationService(
+            new OptionsWrapper<CacheConfiguration>(
+                new CacheConfiguration
+                {
+                    AbsoluteExpiration = TimeSpan.FromSeconds(30),
+                    SlidingExpiration = TimeSpan.FromSeconds(15)
+                }
+            )
+        );
 
         var serviceProvider = new ServiceCollection()
-                              .AddDistributedMemoryCache()
-                              .BuildServiceProvider();
+            .AddDistributedMemoryCache()
+            .BuildServiceProvider();
 
         var memCache = serviceProvider.GetRequiredService<IDistributedCache>();
         var jsonOptions = serviceProvider.GetRequiredService<IOptions<JsonSerializerOptions>>();

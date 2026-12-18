@@ -39,7 +39,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public string? GetStringValue()
     {
         if (Type != DiscordApplicationCommandOptionType.String || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a String");
+        }
 
         return Value as string;
     }
@@ -48,7 +50,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public int GetIntValue()
     {
         if (Type != DiscordApplicationCommandOptionType.Integer || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a Integer");
+        }
 
         return (int)Value;
     }
@@ -57,7 +61,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public double GetNumberValue()
     {
         if (Type != DiscordApplicationCommandOptionType.Number || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a Number");
+        }
 
         return (double)Value;
     }
@@ -66,7 +72,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public bool GetBoolValue()
     {
         if (Type != DiscordApplicationCommandOptionType.Boolean || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a Boolean");
+        }
 
         return (bool)Value;
     }
@@ -75,7 +83,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public ulong GetUserValue()
     {
         if (Type != DiscordApplicationCommandOptionType.User || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a User");
+        }
 
         return (ulong)Value;
     }
@@ -84,7 +94,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public ulong GetChannelValue()
     {
         if (Type != DiscordApplicationCommandOptionType.Channel || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a Channel");
+        }
 
         return (ulong)Value;
     }
@@ -93,7 +105,9 @@ public record DiscordInteractionOption : IDiscordInteractionOption
     public ulong GetRoleValue()
     {
         if (Type != DiscordApplicationCommandOptionType.Role || Value is null)
+        {
             throw new InvalidCastException("Can not cast Value if the Type is not a Role");
+        }
 
         return (ulong)Value;
     }
@@ -116,19 +130,31 @@ public record DiscordInteractionOption : IDiscordInteractionOption
                 return jsonValue?.GetDouble();
             case DiscordApplicationCommandOptionType.User:
                 if (ulong.TryParse(jsonValue?.GetString(), out var userId))
+                {
                     return userId;
+                }
+
                 break;
             case DiscordApplicationCommandOptionType.Channel:
                 if (ulong.TryParse(jsonValue?.GetString(), out var channelId))
+                {
                     return channelId;
+                }
+
                 break;
             case DiscordApplicationCommandOptionType.Role:
                 if (ulong.TryParse(jsonValue?.GetString(), out var roleId))
+                {
                     return roleId;
+                }
+
                 break;
             case DiscordApplicationCommandOptionType.Mentionable:
                 if (ulong.TryParse(jsonValue?.GetString(), out var mentionableId))
+                {
                     return mentionableId;
+                }
+
                 break;
             default:
                 throw new ArgumentOutOfRangeException();

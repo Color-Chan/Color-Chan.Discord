@@ -64,7 +64,12 @@ public class ModalSubmitRequestHandler(
     {
         if (target.Defer.Mode == InteractionDeferMode.UpdateMessage && context.Message is null)
         {
-            Logger.LogWarning("Interaction: {Id} : Modal {CustomId} defers with {Mode}, but it was not opened from a message. The interaction is not deferred", context.InteractionId, target.CustomId, target.Defer.Mode);
+            Logger.LogWarning(
+                "Interaction: {Id} : Modal {CustomId} defers with {Mode}, but it was not opened from a message. The interaction is not deferred",
+                context.InteractionId,
+                target.CustomId,
+                target.Defer.Mode
+            );
             return default;
         }
 

@@ -4,11 +4,11 @@
         <TargetFramework>net11.0</TargetFramework>
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
-      <UserSecretsId>83cbda5f-eb93-49b2-8ee5-0ab83422e142</UserSecretsId>
-  </PropertyGroup>
+        <UserSecretsId>83cbda5f-eb93-49b2-8ee5-0ab83422e142</UserSecretsId>
+    </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\src\Color-Chan.Discord\Color-Chan.Discord.csproj" />
+        <ProjectReference Include="..\..\src\Color-Chan.Discord\Color-Chan.Discord.csproj"/>
     </ItemGroup>
 
 </Project>

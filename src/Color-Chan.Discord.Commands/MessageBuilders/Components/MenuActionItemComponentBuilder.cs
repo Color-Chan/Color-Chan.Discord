@@ -29,6 +29,57 @@ public class MenuActionItemComponentBuilder : BaseComponentBuilder<MenuActionIte
     private DiscordMenuActionItemStyle? _style;
     private string? _url;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the label is not set, when a link item has no URL or has a custom ID, or when a non-link item has
+    ///     no custom ID or has a URL.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_label))
+        {
+            throw new ArgumentException("Label must be set.");
+        }
+
+        if (_style == DiscordMenuActionItemStyle.Link)
+        {
+            if (string.IsNullOrEmpty(_url))
+            {
+                throw new ArgumentException("URL must be set for link menu action items.");
+            }
+
+            if (_customId is not null)
+            {
+                throw new ArgumentException("Link menu action items can not have a custom ID.");
+            }
+        }
+        else
+        {
+            if (string.IsNullOrEmpty(_customId))
+            {
+                throw new ArgumentException("Custom ID must be set for non-link menu action items.");
+            }
+
+            if (_url is not null)
+            {
+                throw new ArgumentException("Only link menu action items can have a URL.");
+            }
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.MenuActionItem,
+            MenuActionItemStyle = _style,
+            CustomId = _customId,
+            Label = _label,
+            Description = _description,
+            Url = _url,
+            Emoji = _emoji,
+            Disabled = _disabled
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the menu action item, sent with the interaction when the item is clicked.
     /// </summary>
@@ -148,56 +199,5 @@ public class MenuActionItemComponentBuilder : BaseComponentBuilder<MenuActionIte
     {
         _disabled = disabled;
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the label is not set, when a link item has no URL or has a custom ID, or when a non-link item has
-    ///     no custom ID or has a URL.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_label))
-        {
-            throw new ArgumentException("Label must be set.");
-        }
-
-        if (_style == DiscordMenuActionItemStyle.Link)
-        {
-            if (string.IsNullOrEmpty(_url))
-            {
-                throw new ArgumentException("URL must be set for link menu action items.");
-            }
-
-            if (_customId is not null)
-            {
-                throw new ArgumentException("Link menu action items can not have a custom ID.");
-            }
-        }
-        else
-        {
-            if (string.IsNullOrEmpty(_customId))
-            {
-                throw new ArgumentException("Custom ID must be set for non-link menu action items.");
-            }
-
-            if (_url is not null)
-            {
-                throw new ArgumentException("Only link menu action items can have a URL.");
-            }
-        }
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.MenuActionItem,
-            MenuActionItemStyle = _style,
-            CustomId = _customId,
-            Label = _label,
-            Description = _description,
-            Url = _url,
-            Emoji = _emoji,
-            Disabled = _disabled
-        };
     }
 }

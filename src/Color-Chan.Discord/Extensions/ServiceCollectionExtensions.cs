@@ -72,7 +72,9 @@ public static class ServiceCollectionExtensions
     )
     {
         if (botToken == null)
+        {
             throw new ArgumentNullException(nameof(botToken));
+        }
 
         services.AddColorChanDiscordRest(botToken, defaultCacheConfig, redisCacheOptions, restOptions);
         services.AddColorChanDiscordCommand(slashCommandConfigs, defaultCacheConfig, redisCacheOptions, componentInteractionConfig, modalInteractionConfig);

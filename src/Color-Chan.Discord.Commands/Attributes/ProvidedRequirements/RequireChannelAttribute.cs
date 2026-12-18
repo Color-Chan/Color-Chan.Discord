@@ -39,8 +39,10 @@ public class RequireChannelAttribute : InteractionRequirementAttribute
     /// <inheritdoc />
     public override Task<Result> CheckRequirementAsync(IInteractionContext context, IServiceProvider services)
     {
-        return Task.FromResult(context.ChannelId != _channelId
-                                   ? Result.FromError(new RequireChannelErrorResult($"Channel with ID {_channelId.ToString()} is required to use this command."))
-                                   : Result.FromSuccess());
+        return Task.FromResult(
+            context.ChannelId != _channelId
+                ? Result.FromError(new RequireChannelErrorResult($"Channel with ID {_channelId.ToString()} is required to use this command."))
+                : Result.FromSuccess()
+        );
     }
 }

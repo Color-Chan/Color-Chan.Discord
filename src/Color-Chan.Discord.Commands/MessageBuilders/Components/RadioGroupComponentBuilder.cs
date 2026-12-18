@@ -27,6 +27,40 @@ public class RadioGroupComponentBuilder : BaseComponentBuilder<RadioGroupCompone
     private string? _customId;
     private bool? _required;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the custom ID is not set, when there are fewer than 2 options, when more than one option is picked
+    ///     by default, or when two options have the same value.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_customId))
+        {
+            throw new ArgumentException("Custom ID must be set.");
+        }
+
+        if (_options.Count < MinOptionCount)
+        {
+            throw new ArgumentException($"A radio group must have at least {MinOptionCount} options.");
+        }
+
+        if (_options.Count(option => option.Default == true) > 1)
+        {
+            throw new ArgumentException("A radio group can not have more than one option picked by default.");
+        }
+
+        GroupOptionValidator.EnsureUniqueValues(_options);
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.RadioGroup,
+            CustomId = _customId,
+            SelectOptions = [.. _options],
+            Required = _required
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the radio group, used to read the picked value.
     /// </summary>
@@ -123,31 +157,5 @@ public class RadioGroupComponentBuilder : BaseComponentBuilder<RadioGroupCompone
     {
         _required = required;
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the custom ID is not set, when there are fewer than 2 options, when more than one option is picked
-    ///     by default, or when two options have the same value.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_customId))
-            throw new ArgumentException("Custom ID must be set.");
-        if (_options.Count < MinOptionCount)
-            throw new ArgumentException($"A radio group must have at least {MinOptionCount} options.");
-        if (_options.Count(option => option.Default == true) > 1)
-            throw new ArgumentException("A radio group can not have more than one option picked by default.");
-
-        GroupOptionValidator.EnsureUniqueValues(_options);
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.RadioGroup,
-            CustomId = _customId,
-            SelectOptions = [.. _options],
-            Required = _required
-        };
     }
 }

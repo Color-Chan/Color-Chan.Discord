@@ -14,22 +14,22 @@ public interface ISlashCommandOptionInfo
     /// <summary>
     ///     The name of the option..
     /// </summary>
-    public string Name { get; init; }
+    string Name { get; init; }
 
     /// <summary>
     ///     The description of the option.
     /// </summary>
-    public string Description { get; init; }
+    string Description { get; init; }
 
     /// <summary>
     ///     The type of the parameter.
     /// </summary>
-    public DiscordApplicationCommandOptionType Type { get; init; }
+    DiscordApplicationCommandOptionType Type { get; init; }
 
     /// <summary>
     ///     Whether or not the option is required.
     /// </summary>
-    public bool? IsRequired { get; init; }
+    bool? IsRequired { get; init; }
 
     /// <summary>
     ///     A list of <see cref="KeyValuePair{TKey,TValue}" /> where each key is a choice name, and the value is the raw value
@@ -40,22 +40,22 @@ public interface ISlashCommandOptionInfo
     /// <summary>
     ///     If the option is a channel type, the channels shown will be restricted to these types.
     /// </summary>
-    public IEnumerable<DiscordChannelType>? ChanelTypes { get; init; }
+    IEnumerable<DiscordChannelType>? ChanelTypes { get; init; }
 
     /// <summary>
     ///     If the option is an INTEGER or NUMBER type, the minimum value permitted.
     /// </summary>
-    public int? MinValue { get; init; }
+    int? MinValue { get; init; }
 
     /// <summary>
     ///     If the option is an INTEGER or NUMBER type, the maximum value permitted.
     /// </summary>
-    public int? MaxValue { get; init; }
+    int? MaxValue { get; init; }
 
     /// <summary>
     ///     Enable autocomplete interactions for this option.
     /// </summary>
-    public bool? Autocomplete { get; init; }
+    bool? Autocomplete { get; init; }
 
     /// <summary>
     ///     The <see cref="MethodInfo" /> containing the method of the sub command.
@@ -63,7 +63,7 @@ public interface ISlashCommandOptionInfo
     /// <remarks>
     ///     null when the option is not a sub command.
     /// </remarks>
-    public MethodInfo? CommandMethod { get; set; }
+    MethodInfo? CommandMethod { get; set; }
 
     /// <summary>
     ///     The command module containing the <see cref="CommandMethod" />.
@@ -71,12 +71,12 @@ public interface ISlashCommandOptionInfo
     /// <remarks>
     ///     null when the option is not a sub command.
     /// </remarks>
-    public TypeInfo? ParentModule { get; set; }
+    TypeInfo? ParentModule { get; set; }
 
     /// <summary>
     ///     How the (sub) command is deferred before it is executed.
     /// </summary>
-    public InteractionDeferSettings Defer { get; }
+    InteractionDeferSettings Defer { get; }
 
     /// <summary>
     ///     A <see cref="IEnumerable{T}" /> of <see cref="SlashCommandGuildAttribute" /> containing the IDs of the guilds that
@@ -85,7 +85,7 @@ public interface ISlashCommandOptionInfo
     /// <remarks>
     ///     null when the option is not a sub command, or when it is a sub command but the command is global.
     /// </remarks>
-    public IEnumerable<SlashCommandGuildAttribute>? Guilds { get; set; }
+    IEnumerable<SlashCommandGuildAttribute>? Guilds { get; set; }
 
     /// <summary>
     ///     A <see cref="IEnumerable{T}" /> of <see cref="InteractionRequirementAttribute" />s containing all the requirements
@@ -95,7 +95,7 @@ public interface ISlashCommandOptionInfo
     /// <remarks>
     ///     null when the option is not a sub command, or when the sub command doesn't have any requirements.
     /// </remarks>
-    public IEnumerable<InteractionRequirementAttribute>? Requirements { get; set; }
+    IEnumerable<InteractionRequirementAttribute>? Requirements { get; set; }
 
     /// <summary>
     ///     The options for the slash command.
@@ -103,5 +103,5 @@ public interface ISlashCommandOptionInfo
     /// <remarks>
     ///     null when the option is not a sub command, or when the sub command doesn't have any options.
     /// </remarks>
-    public List<ISlashCommandOptionInfo>? CommandOptions { get; set; }
+    List<ISlashCommandOptionInfo>? CommandOptions { get; set; }
 }

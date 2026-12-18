@@ -14,15 +14,19 @@ public class LocalCacheServiceTests : CacheServiceTestBase<LocalCacheService>
     [SetUp]
     public void SetUp()
     {
-        var typeCache = new TypeCacheConfigurationService(new OptionsWrapper<CacheConfiguration>(new CacheConfiguration
-        {
-            AbsoluteExpiration = TimeSpan.FromSeconds(30),
-            SlidingExpiration = TimeSpan.FromSeconds(15)
-        }));
+        var typeCache = new TypeCacheConfigurationService(
+            new OptionsWrapper<CacheConfiguration>(
+                new CacheConfiguration
+                {
+                    AbsoluteExpiration = TimeSpan.FromSeconds(30),
+                    SlidingExpiration = TimeSpan.FromSeconds(15)
+                }
+            )
+        );
 
         var serviceProvider = new ServiceCollection()
-                              .AddMemoryCache()
-                              .BuildServiceProvider();
+            .AddMemoryCache()
+            .BuildServiceProvider();
 
         var memCache = serviceProvider.GetRequiredService<IMemoryCache>();
         CacheService = new LocalCacheService(memCache, typeCache);

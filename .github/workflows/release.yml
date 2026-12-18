@@ -2,11 +2,11 @@ name: Publish nuget packages
 on:
   push:
     tags:
-    - "v[0-9]+.[0-9]+.[0-9]+"
-    - "v[0-9]+.[0-9]+.[0-9]+-alpha"
-    - "v[0-9]+.[0-9]+.[0-9]+-alpha.[0-9]*"
-    - "v[0-9]+.[0-9]+.[0-9]+-beta"
-    - "v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]*"
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-alpha"
+      - "v[0-9]+.[0-9]+.[0-9]+-alpha.[0-9]*"
+      - "v[0-9]+.[0-9]+.[0-9]+-beta"
+      - "v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]*"
 
 permissions:
   contents: read
@@ -17,44 +17,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
-    - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v6
-      with:
-        dotnet-version: 11.0.x
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
 
-    - name: Set VERSION variable from tag
-      run: echo "VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_ENV
+      - name: Set VERSION variable from tag
+        run: echo "VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_ENV
 
-    - name: Build Color-Chan.Discord
-      run: dotnet build --configuration Release /p:Version=${VERSION}
+      - name: Build Color-Chan.Discord
+        run: dotnet build --configuration Release /p:Version=${VERSION}
 
-    - name: Run unit tests
-      run: dotnet test --configuration Release /p:Version=${VERSION} --no-build
+      - name: Run unit tests
+        run: dotnet test --configuration Release /p:Version=${VERSION} --no-build
 
-    - name: Pack Color-Chan.Discord
-      run: dotnet pack ./src/Color-Chan.Discord --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
+      - name: Pack Color-Chan.Discord
+        run: dotnet pack ./src/Color-Chan.Discord --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
 
-    - name: Pack Color-Chan.Discord.Rest
-      run: dotnet pack ./src/Color-Chan.Discord.Rest --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
+      - name: Pack Color-Chan.Discord.Rest
+        run: dotnet pack ./src/Color-Chan.Discord.Rest --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
 
-    - name: Pack Color-Chan.Discord.Core
-      run: dotnet pack ./src/Color-Chan.Discord.Core --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
+      - name: Pack Color-Chan.Discord.Core
+        run: dotnet pack ./src/Color-Chan.Discord.Core --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
 
-    - name: Pack Color-Chan.Discord.Commands
-      run: dotnet pack ./src/Color-Chan.Discord.Commands --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
+      - name: Pack Color-Chan.Discord.Commands
+        run: dotnet pack ./src/Color-Chan.Discord.Commands --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
 
-    - name: Pack Color-Chan.Discord.Caching
-      run: dotnet pack ./src/Color-Chan.Discord.Caching --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
+      - name: Pack Color-Chan.Discord.Caching
+        run: dotnet pack ./src/Color-Chan.Discord.Caching --configuration Release /p:Version=${VERSION} --no-build --output ./artifacts
+      
+      # Exchanges the GitHub OIDC token for a short-lived (1 hour) NuGet API key, so log in right before pushing.
+      - name: NuGet login (trusted publishing)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: BrammyS
 
-    # Exchanges the GitHub OIDC token for a short-lived (1 hour) NuGet API key, so log in right before pushing.
-    - name: NuGet login (trusted publishing)
-      uses: NuGet/login@v1
-      id: nuget-login
-      with:
-        user: BrammyS
-
-    - name: Push packages to nuget.org
-      run: dotnet nuget push "./artifacts/*.${VERSION}.nupkg" --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Push packages to nuget.org
+        run: dotnet nuget push "./artifacts/*.${VERSION}.nupkg" --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

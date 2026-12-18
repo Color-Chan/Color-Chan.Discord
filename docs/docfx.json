@@ -3,12 +3,12 @@
     {
       "src": [
         {
-          "files": [ 
-            "src/**.sln", 
-            "src/**.csproj" 
+          "files": [
+            "src/**.sln",
+            "src/**.csproj"
           ],
-          "exclude": [ 
-            "**/bin/**", 
+          "exclude": [
+            "**/bin/**",
             "**/obj/**"
           ],
           "src": "../"
@@ -20,17 +20,27 @@
   "build": {
     "content": [
       {
-        "files": [ "**/*.yml" ],
+        "files": [
+          "**/*.yml"
+        ],
         "src": "obj/api",
         "dest": "api"
       },
       {
-        "files": [ "articles/**/*.md", "articles/**/toc.yml", "*.md", "toc.yml", "restapi/**" ]
+        "files": [
+          "articles/**/*.md",
+          "articles/**/toc.yml",
+          "*.md",
+          "toc.yml",
+          "restapi/**"
+        ]
       }
     ],
     "resource": [
       {
-        "files": [ "articles/images/**"]
+        "files": [
+          "articles/images/**"
+        ]
       }
     ],
     "overwrite": "specs/*.md",
@@ -40,6 +50,8 @@
     },
     "markdownEngineName": "markdig",
     "dest": "_site",
-    "xrefService": [ "https://xref.docs.microsoft.com/query?uid={uid}" ]
+    "xrefService": [
+      "https://xref.docs.microsoft.com/query?uid={uid}"
+    ]
   }
 }

@@ -26,13 +26,17 @@ public static class DiscordComponentExtensions
     {
         ArgumentNullException.ThrowIfNull(customId);
         if (components is null)
+        {
             return null;
+        }
 
         foreach (var component in components)
         {
             var match = FindByCustomId(component, customId);
             if (match is not null)
+            {
                 return match;
+            }
         }
 
         return null;
@@ -41,13 +45,17 @@ public static class DiscordComponentExtensions
     private static IDiscordComponent? FindByCustomId(IDiscordComponent component, string customId)
     {
         if (component.CustomId == customId)
+        {
             return component;
+        }
 
         if (component.Component is not null)
         {
             var match = FindByCustomId(component.Component, customId);
             if (match is not null)
+            {
                 return match;
+            }
         }
 
         return component.ChildComponents.FindByCustomId(customId);

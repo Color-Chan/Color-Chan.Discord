@@ -98,7 +98,7 @@ public interface IInteractionContext
     DiscordPermission? Permissions { get; init; }
 
     /// <summary>
-    ///    The entitlements attached to the interaction.
+    ///     The entitlements attached to the interaction.
     /// </summary>
     IEnumerable<IDiscordEntitlement> Entitlements { get; init; }
 }

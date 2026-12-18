@@ -40,7 +40,9 @@ public class ModalService : IModalService
         foreach (var modalInfo in _modalBuildService.BuildModalInfos(assemblies))
         {
             if (_modals.TryAdd(modalInfo.CustomId, modalInfo))
+            {
                 continue;
+            }
 
             var registeringException = new InvalidOperationException($"Failed to register modal {modalInfo.CustomId}, another modal handler already uses this custom id.");
             _logger.LogError(registeringException, "Can not register multiple modals with the same custom id");

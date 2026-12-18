@@ -39,8 +39,13 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
     ///     commands parameters.
     /// </param>
     /// <param name="slashConfigs">The configurations for the slash commands.</param>
-    public SlashCommandAutoSyncService(IDiscordRestApplication restApplication, DiscordTokens discordTokens, ILogger<SlashCommandAutoSyncService> logger,
-                                       ISlashCommandBuildService commandBuildService, IOptions<SlashCommandConfiguration> slashConfigs)
+    public SlashCommandAutoSyncService(
+        IDiscordRestApplication restApplication,
+        DiscordTokens discordTokens,
+        ILogger<SlashCommandAutoSyncService> logger,
+        ISlashCommandBuildService commandBuildService,
+        IOptions<SlashCommandConfiguration> slashConfigs
+    )
     {
         _commandBuildService = commandBuildService;
         _slashConfigs = slashConfigs.Value;
@@ -52,14 +57,20 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
     /// <inheritdoc />
     public async Task<Result> UpdateApplicationCommandsAsync(IEnumerable<ISlashCommandInfo> commandInfos)
     {
-        if (!_slashConfigs.EnableAutoSync) return Result.FromSuccess();
+        if (!_slashConfigs.EnableAutoSync)
+        {
+            return Result.FromSuccess();
+        }
 
         _logger.LogInformation("Checking for new or outdated slash commands");
         var slashCommandInfos = commandInfos.ToList();
 
         // Update all guild commands.
         var guildResult = await UpdateGuildCommandsAsync(slashCommandInfos).ConfigureAwait(false);
-        if (!guildResult.IsSuccessful) return Result.FromError(guildResult.ErrorResult ?? new ErrorResult("Failed to sync guild slash commands"));
+        if (!guildResult.IsSuccessful)
+        {
+            return Result.FromError(guildResult.ErrorResult ?? new ErrorResult("Failed to sync guild slash commands"));
+        }
 
         // Update all global commands.
         var globalResult = await UpdateGlobalCommandsAsync(slashCommandInfos).ConfigureAwait(false);
@@ -73,11 +84,17 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
     {
         // Build the slash commands.
         var globalSlashCommands = _commandBuildService.BuildSlashCommandsParams(slashCommandInfos.Where(x => x.Guilds is null || !x.Guilds.Any())).ToList();
-        if (globalSlashCommands.Count > MaxGlobalCommands) throw new UpdateSlashCommandException($"An application can not have more then {MaxGlobalCommands} global commands.");
+        if (globalSlashCommands.Count > MaxGlobalCommands)
+        {
+            throw new UpdateSlashCommandException($"An application can not have more then {MaxGlobalCommands} global commands.");
+        }
 
         // Get the current global slash commands.
         var existingCommands = await _restApplication.GetGlobalApplicationCommandsAsync(_discordTokens.ApplicationId).ConfigureAwait(false);
-        if (!existingCommands.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to get existing global slash commands."));
+        if (!existingCommands.IsSuccessful)
+        {
+            return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to get existing global slash commands."));
+        }
 
         // Create or update the slash commands.
         var newGlobalSlashCommands = globalSlashCommands.GetUpdatedOrNewCommands(existingCommands.Entity!);
@@ -90,7 +107,11 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
             {
                 // Creating new slash command.
                 var result = await _restApplication.CreateGlobalApplicationCommandAsync(_discordTokens.ApplicationId, command).ConfigureAwait(false);
-                if (!result.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create global slash commands."));
+                if (!result.IsSuccessful)
+                {
+                    return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create global slash commands."));
+                }
+
                 _logger.LogInformation("Created new global slash command {CommandName} {Id}", result.Entity!.Name, result.Entity!.Id.ToString());
             }
             else
@@ -103,13 +124,20 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
 
                 // Updating slash command.
                 var result = await _restApplication.EditGlobalApplicationCommandAsync(_discordTokens.ApplicationId, commandId.Value, command).ConfigureAwait(false);
-                if (!result.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create global slash commands."));
+                if (!result.IsSuccessful)
+                {
+                    return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create global slash commands."));
+                }
+
                 _logger.LogInformation("Updated existing global slash command {CommandName} {Id}", result.Entity!.Name, result.Entity!.Id.ToString());
             }
         }
 
         // Skip deleting old slash commands if none exist.
-        if (!existingCommands.Entity!.Any()) return Result.FromSuccess();
+        if (!existingCommands.Entity!.Any())
+        {
+            return Result.FromSuccess();
+        }
 
         // Delete old global commands.
         foreach (var existingCommand in existingCommands.Entity!)
@@ -118,7 +146,11 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
             {
                 // Delete old global slash command.
                 var result = await _restApplication.DeleteGlobalApplicationCommandAsync(_discordTokens.ApplicationId, existingCommand.Id).ConfigureAwait(false);
-                if (!result.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to delete existing global slash commands."));
+                if (!result.IsSuccessful)
+                {
+                    return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to delete existing global slash commands."));
+                }
+
                 _logger.LogInformation("Deleted old global slash command {CommandName} {Id}", existingCommand.Name, existingCommand.Id.ToString());
             }
         }
@@ -130,21 +162,27 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
     private async Task<Result> UpdateGuildCommandsAsync(IReadOnlyCollection<ISlashCommandInfo> slashCommandInfos)
     {
         var guildIds = slashCommandInfos
-                       .Where(x => x.Guilds is not null)
-                       .SelectMany(x => x.Guilds!)
-                       .Select(x => x.GuildId)
-                       .Distinct();
+            .Where(x => x.Guilds is not null)
+            .SelectMany(x => x.Guilds!)
+            .Select(x => x.GuildId)
+            .Distinct();
 
         foreach (var guildId in guildIds)
         {
             // Build the slash commands.
             var guildCommandInfos = GetGuildCommandInfos(slashCommandInfos, guildId).ToList();
             var guildCommands = _commandBuildService.BuildSlashCommandsParams(guildCommandInfos).ToList();
-            if (guildCommands.Count > MaxGuildCommands) throw new UpdateSlashCommandException($"A guild can not have more then {MaxGuildCommands} slash commands.");
+            if (guildCommands.Count > MaxGuildCommands)
+            {
+                throw new UpdateSlashCommandException($"A guild can not have more then {MaxGuildCommands} slash commands.");
+            }
 
             // Get the current guild slash commands.
             var existingCommands = await _restApplication.GetGuildApplicationCommandsAsync(_discordTokens.ApplicationId, guildId).ConfigureAwait(false);
-            if (!existingCommands.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to get existing guild slash commands."));
+            if (!existingCommands.IsSuccessful)
+            {
+                return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to get existing guild slash commands."));
+            }
 
             // Create or update the slash commands.
             var newGuildSlashCommandInfos = guildCommands.GetUpdatedOrNewCommands(existingCommands.Entity!);
@@ -157,7 +195,10 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
                 {
                     // Creating a new slash command.
                     var result = await _restApplication.CreateGuildApplicationCommandAsync(_discordTokens.ApplicationId, guildId, newCommand).ConfigureAwait(false);
-                    if (!result.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create guild slash commands."));
+                    if (!result.IsSuccessful)
+                    {
+                        return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create guild slash commands."));
+                    }
 
                     _logger.LogInformation("Created new guild slash command {CommandName} {Id}", result.Entity!.Name, result.Entity!.Id.ToString());
                 }
@@ -171,7 +212,10 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
 
                     // Updating a slash command.
                     var result = await _restApplication.EditGuildApplicationCommandAsync(_discordTokens.ApplicationId, guildId, commandId.Value, newCommand).ConfigureAwait(false);
-                    if (!result.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create guild slash commands."));
+                    if (!result.IsSuccessful)
+                    {
+                        return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to create guild slash commands."));
+                    }
 
 
                     _logger.LogInformation("Updated existing guild slash command {CommandName} {Id}", result.Entity!.Name, result.Entity!.Id.ToString());
@@ -188,7 +232,10 @@ public class SlashCommandAutoSyncService : ISlashCommandAutoSyncService
 
                 // Delete old guild slash command.
                 var result = await _restApplication.DeleteGuildApplicationCommandAsync(_discordTokens.ApplicationId, guildId, existingCommand.Id).ConfigureAwait(false);
-                if (!result.IsSuccessful) return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to delete existing guild slash commands."));
+                if (!result.IsSuccessful)
+                {
+                    return Result.FromError(existingCommands.ErrorResult ?? new ErrorResult("Failed to delete existing guild slash commands."));
+                }
 
                 _logger.LogInformation("Deleted old guild slash command {CommandName} {Id}", existingCommand.Name, existingCommand.Id.ToString());
             }

@@ -19,8 +19,10 @@ internal static class DiscordCreateApplicationCommandDataExtensions
     ///     False means that the command is not new but is updated, and True means that the command is new.
     ///     The <see cref="ulong" /> contains the command ID if the command was not new.
     /// </returns>
-    internal static List<Tuple<DiscordCreateApplicationCommand, bool, ulong?>> GetUpdatedOrNewCommands(this IEnumerable<DiscordCreateApplicationCommand> newCommands,
-                                                                                                       IReadOnlyCollection<IDiscordApplicationCommand> existingCommands)
+    internal static List<Tuple<DiscordCreateApplicationCommand, bool, ulong?>> GetUpdatedOrNewCommands(
+        this IEnumerable<DiscordCreateApplicationCommand> newCommands,
+        IReadOnlyCollection<IDiscordApplicationCommand> existingCommands
+    )
     {
         var updatedCommands = new List<Tuple<DiscordCreateApplicationCommand, bool, ulong?>>();
 

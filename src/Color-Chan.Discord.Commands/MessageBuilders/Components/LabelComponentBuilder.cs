@@ -21,6 +21,30 @@ public class LabelComponentBuilder : BaseComponentBuilder<LabelComponentBuilder>
     private string? _description;
     private string? _label;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">Thrown when the label or the component is not set.</exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_label))
+        {
+            throw new ArgumentException("Label must be set.");
+        }
+
+        if (_component is null)
+        {
+            throw new ArgumentException("Component must be set.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.Label,
+            Label = _label,
+            Description = _description,
+            Component = _component
+        };
+    }
+
     /// <summary>
     ///     Sets the label text.
     /// </summary>
@@ -72,24 +96,5 @@ public class LabelComponentBuilder : BaseComponentBuilder<LabelComponentBuilder>
         ArgumentNullException.ThrowIfNull(component);
         _component = component;
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">Thrown when the label or the component is not set.</exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_label))
-            throw new ArgumentException("Label must be set.");
-        if (_component is null)
-            throw new ArgumentException("Component must be set.");
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.Label,
-            Label = _label,
-            Description = _description,
-            Component = _component
-        };
     }
 }

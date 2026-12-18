@@ -1,8 +1,8 @@
 <Project>
 
-  <PropertyGroup>
-    <!-- Compile async methods with runtime-native async (.NET 11) instead of compiler-generated state machines. -->
-    <Features>$(Features);runtime-async=on</Features>
-  </PropertyGroup>
+    <PropertyGroup>
+        <!-- Compile async methods with runtime-native async (.NET 11) instead of compiler-generated state machines. -->
+        <Features>$(Features);runtime-async=on</Features>
+    </PropertyGroup>
 
 </Project>

@@ -25,10 +25,14 @@ public class SlashCommandChoiceAttribute : Attribute
     public SlashCommandChoiceAttribute(string name, string value)
     {
         if (name.Length is < 1 or > 32)
+        {
             throw new ArgumentOutOfRangeException(nameof(name.Length), "Command option choice names must be between 1 and 32 characters.");
+        }
 
         if (value.Length is < 1 or > 100)
+        {
             throw new ArgumentOutOfRangeException(nameof(value.Length), "Command option choice values must be between 1 and 100 characters.");
+        }
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Choice name can not be null");
         StringValue = value ?? throw new ArgumentNullException(nameof(value), "Choice value can not be null");
@@ -47,7 +51,9 @@ public class SlashCommandChoiceAttribute : Attribute
     public SlashCommandChoiceAttribute(string name, int value)
     {
         if (name.Length is < 1 or > 32)
+        {
             throw new ArgumentException("Command option choice names must be between 1 and 32 characters.");
+        }
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Choice name can not be null");
         IntValue = value;
@@ -66,7 +72,9 @@ public class SlashCommandChoiceAttribute : Attribute
     public SlashCommandChoiceAttribute(string name, double value)
     {
         if (name.Length is < 1 or > 32)
+        {
             throw new ArgumentException("Command option choice names must be between 1 and 32 characters.");
+        }
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Choice name can not be null");
         NumberValue = value;
@@ -85,7 +93,9 @@ public class SlashCommandChoiceAttribute : Attribute
     public SlashCommandChoiceAttribute(string name, bool value)
     {
         if (name.Length is < 1 or > 32)
+        {
             throw new ArgumentException("Command option choice names must be between 1 and 32 characters.");
+        }
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Choice name can not be null");
         BoolValue = value;
@@ -125,10 +135,26 @@ public class SlashCommandChoiceAttribute : Attribute
     /// <exception cref="ArgumentException">Thrown when no choice value is set.</exception>
     public object ObjectValue()
     {
-        if (StringValue is not null) return StringValue;
-        if (IntValue is not null) return IntValue;
-        if (NumberValue is not null) return NumberValue;
-        if (BoolValue is not null) return BoolValue;
+        if (StringValue is not null)
+        {
+            return StringValue;
+        }
+
+        if (IntValue is not null)
+        {
+            return IntValue;
+        }
+
+        if (NumberValue is not null)
+        {
+            return NumberValue;
+        }
+
+        if (BoolValue is not null)
+        {
+            return BoolValue;
+        }
+
         throw new ArgumentException("No choice value provided");
     }
 }

@@ -80,13 +80,21 @@ public class SlashCommandAttribute : Attribute
     /// </exception>
     public SlashCommandAttribute(string name, string description, bool defaultPermission = true)
     {
-        if (name.Length is < 1 or > 32) throw new ArgumentException("Command names must be between 1 and 32 characters.");
+        if (name.Length is < 1 or > 32)
+        {
+            throw new ArgumentException("Command names must be between 1 and 32 characters.");
+        }
 
         // ReSharper disable once ConditionIsAlwaysTrueOrFalse
-        if (description.Length is < 1 or > 100) throw new ArgumentException("Command descriptions must be between 1 and 100 characters.");
+        if (description.Length is < 1 or > 100)
+        {
+            throw new ArgumentException("Command descriptions must be between 1 and 100 characters.");
+        }
 
         if (!CommandNameRegex.IsMatch(name))
+        {
             throw new ArgumentException("Command names can not contain special characters and whitespaces");
+        }
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Command name can not be null");
         Description = description ?? throw new ArgumentNullException(nameof(description), "Command description can not be null");

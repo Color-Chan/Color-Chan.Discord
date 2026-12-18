@@ -24,6 +24,25 @@ public class CollapsibleComponentBuilder : BaseComponentBuilder<CollapsibleCompo
 
     private readonly List<CollapsibleItemBuilder> _itemBuilders = [];
 
+    /// <inheritdoc />
+    /// <exception cref="InvalidOperationException">Thrown when the collapsible or one of its items has no components.</exception>
+    /// <exception cref="ArgumentException">Thrown when the label of one of the items is not set.</exception>
+    /// <exception cref="InvalidEnumArgumentException">Thrown when an item contains a component type that is not allowed.</exception>
+    public IDiscordComponent Build()
+    {
+        if (_itemBuilders.Count < MinItemCount)
+        {
+            throw new InvalidOperationException($"Collapsible components must have at least {MinItemCount} item.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.Collapsible,
+            CollapsibleItems = _itemBuilders.Select(itemBuilder => itemBuilder.Build()).ToList()
+        };
+    }
+
     /// <summary>
     ///     Adds an item to the collapsible.
     /// </summary>
@@ -43,24 +62,5 @@ public class CollapsibleComponentBuilder : BaseComponentBuilder<CollapsibleCompo
 
         _itemBuilders.Add(itemBuilder);
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="InvalidOperationException">Thrown when the collapsible or one of its items has no components.</exception>
-    /// <exception cref="ArgumentException">Thrown when the label of one of the items is not set.</exception>
-    /// <exception cref="InvalidEnumArgumentException">Thrown when an item contains a component type that is not allowed.</exception>
-    public IDiscordComponent Build()
-    {
-        if (_itemBuilders.Count < MinItemCount)
-        {
-            throw new InvalidOperationException($"Collapsible components must have at least {MinItemCount} item.");
-        }
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.Collapsible,
-            CollapsibleItems = _itemBuilders.Select(itemBuilder => itemBuilder.Build()).ToList()
-        };
     }
 }

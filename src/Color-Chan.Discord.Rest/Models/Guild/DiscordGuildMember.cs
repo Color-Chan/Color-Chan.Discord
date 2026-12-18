@@ -16,7 +16,11 @@ public record DiscordGuildMember : IDiscordGuildMember
     /// <param name="data">The data needed to create the <see cref="DiscordGuildMember" />.</param>
     public DiscordGuildMember(DiscordGuildMemberData data)
     {
-        if (data.User is not null) User = new DiscordUser(data.User);
+        if (data.User is not null)
+        {
+            User = new DiscordUser(data.User);
+        }
+
         NickName = data.NickName;
         Roles = data.Roles;
         JoinedAt = data.JoinedAt;

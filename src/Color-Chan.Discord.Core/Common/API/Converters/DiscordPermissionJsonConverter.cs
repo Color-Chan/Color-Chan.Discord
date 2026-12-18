@@ -16,7 +16,10 @@ public class DiscordPermissionJsonConverter : JsonConverter<DiscordPermission>
     {
         var permissionSpan = reader.GetString().AsSpan();
 
-        if (!permissionSpan.TryParseDiscordGuildPermission(out var permissions)) throw new JsonException("Failed to parse DiscordGuildPermission");
+        if (!permissionSpan.TryParseDiscordGuildPermission(out var permissions))
+        {
+            throw new JsonException("Failed to parse DiscordGuildPermission");
+        }
 
         return permissions.Value;
     }

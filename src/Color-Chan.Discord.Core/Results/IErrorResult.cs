@@ -8,5 +8,5 @@ public interface IErrorResult
     /// <summary>
     ///     The message of the error.
     /// </summary>
-    public string ErrorMessage { get; set; }
+    string ErrorMessage { get; set; }
 }

@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
 using Color_Chan.Discord.Commands.Exceptions;
 using Color_Chan.Discord.Commands.Models.Info;
@@ -10,8 +9,6 @@ using Color_Chan.Discord.Commands.Modules;
 using Color_Chan.Discord.Commands.Services.Builders;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
 using Color_Chan.Discord.Core.Common.API.Params.Application;
-using Color_Chan.Discord.Core.Common.Models.Interaction;
-using Color_Chan.Discord.Core.Results;
 using Microsoft.Extensions.Logging;
 
 namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
@@ -84,7 +81,11 @@ public class SlashCommandBuildService : ISlashCommandBuildService
                 {
                     var commandInfoKeyValuePair = BuildCommandInfoKeyValuePair(validMethod, parentModule);
 
-                    if (!commandInfoKeyValuePair.HasValue) continue;
+                    if (!commandInfoKeyValuePair.HasValue)
+                    {
+                        continue;
+                    }
+
                     validCommands.Add(commandInfoKeyValuePair.Value);
                     _logger.LogDebug("Found valid command in command module {TopLevelCommandName}", commandInfoKeyValuePair.Value.Key);
                 }
@@ -104,10 +105,14 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         foreach (var typeInfo in assembly.DefinedTypes)
         {
             if (!typeInfo.IsPublic && !typeInfo.IsNestedPublic)
+            {
                 continue;
+            }
 
             if (InteractionModuleReflection.IsValidModule<ISlashCommandModule>(typeInfo))
+            {
                 result.Add(typeInfo);
+            }
         }
 
         return result;
@@ -194,7 +199,9 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             }
 
             if (_guildBuildService.GetCommandGuilds(rawValidCommand, false).Any())
+            {
                 throw new InvalidGuildSlashCommandException("A sub command can not be set to a specific guild. Add the attribute to the command module instead.");
+            }
 
             // Build the sub command.
             var commandRequirements = _requirementBuildService.GetCommandRequirements(rawValidCommand);
@@ -251,7 +258,10 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     /// </returns>
     private IEnumerable<MethodInfo> GetValidSlashCommandsMethods(Type parentModule)
     {
-        if (IsValidCommandGroupModuleDefinition(parentModule)) return new List<MethodInfo>();
+        if (IsValidCommandGroupModuleDefinition(parentModule))
+        {
+            return new List<MethodInfo>();
+        }
 
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
@@ -267,7 +277,10 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     /// </returns>
     private IEnumerable<MethodInfo> GetValidSubSlashCommandsMethods(Type parentModule)
     {
-        if (!IsValidCommandGroupModuleDefinition(parentModule)) return new List<MethodInfo>();
+        if (!IsValidCommandGroupModuleDefinition(parentModule))
+        {
+            return new List<MethodInfo>();
+        }
 
         return parentModule
             .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)

@@ -269,7 +269,7 @@ public class DiscordSlashCommandHandlerTests
                                     Id = 865723094761078804,
                                     Colors = new DiscordGuildRoleColorsData
                                     {
-                                        Primary = Color.Red,
+                                        Primary = Color.Red
                                     },
                                     Managed = false,
                                     Name = "red",

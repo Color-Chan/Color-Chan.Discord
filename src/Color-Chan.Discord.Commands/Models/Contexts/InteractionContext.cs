@@ -12,14 +12,14 @@ namespace Color_Chan.Discord.Commands.Models.Contexts;
 public class InteractionContext : IInteractionContext
 {
     /// <summary>
-    ///     Initializes a new, empty instance of the <see cref="InteractionContext"/> class.
+    ///     Initializes a new, empty instance of the <see cref="InteractionContext" /> class.
     /// </summary>
     public InteractionContext()
     {
     }
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="InteractionContext"/> class by copying an existing context.
+    ///     Initializes a new instance of the <see cref="InteractionContext" /> class by copying an existing context.
     /// </summary>
     /// <param name="context">The context to copy.</param>
     protected InteractionContext(IInteractionContext context)

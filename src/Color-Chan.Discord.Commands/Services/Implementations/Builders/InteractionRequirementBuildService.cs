@@ -26,7 +26,10 @@ public class InteractionRequirementBuildService : IInteractionRequirementBuildSe
         var attributes = new List<InteractionRequirementAttribute>();
 
         var parentAttributes = command.DeclaringType?.GetCustomAttributes<InteractionRequirementAttribute>();
-        if (parentAttributes != null) attributes.AddRange(parentAttributes);
+        if (parentAttributes != null)
+        {
+            attributes.AddRange(parentAttributes);
+        }
 
         var methodAttributes = command.GetCustomAttributes<InteractionRequirementAttribute>();
         attributes.AddRange(methodAttributes);

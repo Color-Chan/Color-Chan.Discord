@@ -14,7 +14,7 @@ public record DiscordEntitlementData
     /// <inheritdoc cref="IDiscordEntitlement.SkuId" />
     [JsonPropertyName("sku_id")]
     public ulong SkuId { get; set; }
-    
+
     /// <inheritdoc cref="IDiscordEntitlement.ApplicationId" />
     [JsonPropertyName("application_id")]
     public ulong ApplicationId { get; set; }
@@ -34,7 +34,7 @@ public record DiscordEntitlementData
     /// <inheritdoc cref="IDiscordEntitlement.EndsAt" />
     [JsonPropertyName("ends_at")]
     public DateTimeOffset? EndsAt { get; set; }
-    
+
     /// <inheritdoc cref="IDiscordEntitlement.SubscriptionId" />
     [JsonPropertyName("subscription_id")]
     public ulong? SubscriptionId { get; set; }

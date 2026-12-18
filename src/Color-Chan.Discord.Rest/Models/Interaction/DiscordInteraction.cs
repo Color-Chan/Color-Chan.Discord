@@ -25,15 +25,35 @@ public record DiscordInteraction : IDiscordInteraction
         Id = data.Id;
         ApplicationId = data.ApplicationId;
         RequestType = data.RequestType;
-        if (data.Data is not null) Data = new DiscordInteractionRequest(data.Data);
+        if (data.Data is not null)
+        {
+            Data = new DiscordInteractionRequest(data.Data);
+        }
+
         GuildId = data.GuildId;
         ChannelId = data.ChannelId;
-        if (data.GuildMember is not null) GuildMember = new DiscordGuildMember(data.GuildMember);
-        if (data.User is not null) User = new DiscordUser(data.User);
+        if (data.GuildMember is not null)
+        {
+            GuildMember = new DiscordGuildMember(data.GuildMember);
+        }
+
+        if (data.User is not null)
+        {
+            User = new DiscordUser(data.User);
+        }
+
         Token = data.Token;
         Versions = data.Versions;
-        if (data.Message is not null) Message = new DiscordMessage(data.Message);
-        if (data.Permissions is not null) Permissions = data.Permissions;
+        if (data.Message is not null)
+        {
+            Message = new DiscordMessage(data.Message);
+        }
+
+        if (data.Permissions is not null)
+        {
+            Permissions = data.Permissions;
+        }
+
         EntitlementSkuIds = data.EntitlementSkuIds;
         Entitlements = data.Entitlements.Select(x => new DiscordEntitlement(x));
     }

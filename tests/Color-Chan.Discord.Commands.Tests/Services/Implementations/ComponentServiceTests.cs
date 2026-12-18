@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.Attributes;
@@ -28,8 +27,6 @@ namespace Color_Chan.Discord.Commands.Tests.Services.Implementations;
 [TestFixture]
 public class ComponentServiceTests
 {
-    private const string MenuActionItemCustomId = "component-service-tests-menu-action";
-
     [SetUp]
     public async Task SetUp()
     {
@@ -46,6 +43,8 @@ public class ComponentServiceTests
         );
         await _componentService.AddComponentsAsync(typeof(ComponentServiceTests).Assembly);
     }
+
+    private const string MenuActionItemCustomId = "component-service-tests-menu-action";
 
     private ComponentService _componentService = null!;
 

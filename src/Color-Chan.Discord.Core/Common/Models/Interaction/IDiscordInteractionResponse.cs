@@ -12,12 +12,12 @@ public interface IDiscordInteractionResponse
     /// <summary>
     ///     The type of interaction.
     /// </summary>
-    public DiscordInteractionCallbackType Type { get; init; }
+    DiscordInteractionCallbackType Type { get; init; }
 
     /// <summary>
     ///     An optional response message.
     /// </summary>
-    public IDiscordInteractionCallback? Data { get; init; }
+    IDiscordInteractionCallback? Data { get; init; }
 
     /// <summary>
     ///     Converts the model back to a discord data model so that it can be send to discord.

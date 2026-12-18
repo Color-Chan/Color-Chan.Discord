@@ -9,8 +9,7 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Application;
 /// <param name="OwnerId">The guild_id or user_id to grant entitlement to.</param>
 /// <param name="OwnerType">1 for a server subscription, 2 for a user subscription.</param>
 public record DiscordCreateTestEntitlement(
-    [property: JsonPropertyName("sku_id")]
-    ulong SkuId,
+    [property: JsonPropertyName("sku_id")] ulong SkuId,
     [property: JsonPropertyName("owner_id")]
     ulong OwnerId,
     [property: JsonPropertyName("owner_type")]

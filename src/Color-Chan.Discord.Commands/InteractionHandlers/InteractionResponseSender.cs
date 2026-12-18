@@ -80,8 +80,15 @@ public class InteractionResponseSender : IInteractionResponseSender
     private void WarnWhenEphemeralFlagIsIgnored(IDiscordInteraction interaction, InternalInteractionResponse response)
     {
         var flags = response.Response?.Data?.Flags;
-        if (response.Defer.Mode != InteractionDeferMode.ChannelMessage || response.Defer.Ephemeral) return;
-        if (flags is null || !flags.Value.HasFlag(DiscordMessageFlags.Ephemeral)) return;
+        if (response.Defer.Mode != InteractionDeferMode.ChannelMessage || response.Defer.Ephemeral)
+        {
+            return;
+        }
+
+        if (flags is null || !flags.Value.HasFlag(DiscordMessageFlags.Ephemeral))
+        {
+            return;
+        }
 
         _logger.LogWarning(
             "Interaction {Id} : The response is ephemeral, but the interaction was deferred publicly so the response will be public. Set Ephemeral on the attribute to defer it ephemerally",
@@ -103,7 +110,10 @@ public class InteractionResponseSender : IInteractionResponseSender
 
         _logger.LogDebug("Interaction {Id} : Editing original interaction response", interaction.Id);
         var editResult = await _restApplication.EditOriginalInteractionResponseAsync(_discordTokens.ApplicationId, interaction.Token, editResponse).ConfigureAwait(false);
-        if (editResult.IsSuccessful) return Result<DiscordInteractionResponseData?>.FromSuccess(null);
+        if (editResult.IsSuccessful)
+        {
+            return Result<DiscordInteractionResponseData?>.FromSuccess(null);
+        }
 
         if (editResult.ErrorResult is DiscordHttpErrorResult httpErrorResult)
         {

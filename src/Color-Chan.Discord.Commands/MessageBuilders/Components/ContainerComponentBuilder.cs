@@ -8,12 +8,40 @@ using Color_Chan.Discord.Rest.Models;
 namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 
 /// <summary>
-///     The <see cref="IComponentBuilder"/> for <see cref="Container"/>s.
+///     The <see cref="IComponentBuilder" /> for <see cref="Container" />s.
 /// </summary>
 public class ContainerComponentBuilder : BaseLayoutComponentBuilder<ContainerComponentBuilder>, IComponentBuilder
 {
     private Color? _accentColor;
     private bool? _spoiler;
+
+    /// <inheritdoc />
+    public override IDiscordComponent Build()
+    {
+        var subComponents = SubComponentBuilders.Select(subComponentBuilder => subComponentBuilder.Build()).ToList();
+        if (subComponents.Any(subComponent =>
+                subComponent.Type is not (
+                    DiscordComponentType.ActionRow
+                    or DiscordComponentType.TextDisplay
+                    or DiscordComponentType.Section
+                    or DiscordComponentType.MediaGallery
+                    or DiscordComponentType.Separator
+                    or DiscordComponentType.File
+                    or DiscordComponentType.Collapsible)
+            ))
+        {
+            throw new InvalidEnumArgumentException("Container components can only contain ActionRow, TextDisplay, Section, MediaGallery, Separator, File, or Collapsible components.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.Container,
+            AccentColor = _accentColor,
+            Spoiler = _spoiler,
+            ChildComponents = subComponents
+        };
+    }
 
     /// <summary>
     ///     Sets whether the container component should be marked as a spoiler.
@@ -46,33 +74,5 @@ public class ContainerComponentBuilder : BaseLayoutComponentBuilder<ContainerCom
     {
         SubComponentBuilders.Add(subComponentBuilder);
         return this;
-    }
-
-    /// <inheritdoc />
-    public override IDiscordComponent Build()
-    {
-        var subComponents = SubComponentBuilders.Select(subComponentBuilder => subComponentBuilder.Build()).ToList();
-        if (subComponents.Any(subComponent =>
-                subComponent.Type is not (
-                    DiscordComponentType.ActionRow
-                    or DiscordComponentType.TextDisplay
-                    or DiscordComponentType.Section
-                    or DiscordComponentType.MediaGallery
-                    or DiscordComponentType.Separator
-                    or DiscordComponentType.File
-                    or DiscordComponentType.Collapsible)
-            ))
-        {
-            throw new InvalidEnumArgumentException("Container components can only contain ActionRow, TextDisplay, Section, MediaGallery, Separator, File, or Collapsible components.");
-        }
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.Container,
-            AccentColor = _accentColor,
-            Spoiler = _spoiler,
-            ChildComponents = subComponents
-        };
     }
 }

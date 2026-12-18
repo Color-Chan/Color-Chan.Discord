@@ -18,11 +18,11 @@ internal static class JsonSerializerOptionsExtensions
         options.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
 
         options.AddJsonConverter<Uint64Converter>()
-               .AddJsonConverter<ColorConverter>()
-               .AddJsonConverter<PropertyErrorDataConverter>()
-               .AddJsonConverter<DiscordPermissionJsonConverter>()
-               .AddJsonConverter<DiscordGuildFeatureConverter>()
-               .AddJsonConverter<DiscordEmbedTypeConverter>();
+            .AddJsonConverter<ColorConverter>()
+            .AddJsonConverter<PropertyErrorDataConverter>()
+            .AddJsonConverter<DiscordPermissionJsonConverter>()
+            .AddJsonConverter<DiscordGuildFeatureConverter>()
+            .AddJsonConverter<DiscordEmbedTypeConverter>();
 
         return options;
     }

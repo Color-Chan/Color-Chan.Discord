@@ -386,12 +386,14 @@ public class DiscordEmbedBuilder
     {
         _fields ??= new List<IDiscordEmbedField>();
 
-        _fields.Add(new DiscordEmbedField
-        {
-            Name = name,
-            Value = value,
-            Inline = isInline
-        });
+        _fields.Add(
+            new DiscordEmbedField
+            {
+                Name = name,
+                Value = value,
+                Inline = isInline
+            }
+        );
         return this;
     }
 

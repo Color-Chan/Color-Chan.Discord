@@ -29,9 +29,9 @@ public class DiscordRateLimitPolicyTests
     {
         // Arrange
         var services = new ServiceCollection()
-                       .AddColorChanCache()
-                       .AddLogging()
-                       .BuildServiceProvider();
+            .AddColorChanCache()
+            .AddLogging()
+            .BuildServiceProvider();
         var restConfig = new OptionsWrapper<RestConfiguration>(new RestConfiguration());
         var policy = new DiscordRateLimitPolicy(services.GetRequiredService<ICacheService>(), services.GetRequiredService<ILogger<DiscordRateLimitPolicy>>(), restConfig);
         var context = new Context { { "endpoint", endpoint }, { "method", method } };
@@ -53,9 +53,9 @@ public class DiscordRateLimitPolicyTests
     {
         // Arrange
         var services = new ServiceCollection()
-                       .AddColorChanCache()
-                       .AddLogging()
-                       .BuildServiceProvider();
+            .AddColorChanCache()
+            .AddLogging()
+            .BuildServiceProvider();
         var restConfig = new OptionsWrapper<RestConfiguration>(new RestConfiguration());
         var policy = new DiscordRateLimitPolicy(services.GetRequiredService<ICacheService>(), services.GetRequiredService<ILogger<DiscordRateLimitPolicy>>(), restConfig);
         var context = new Context { { "endpoint", endpoint }, { "method", method } };
@@ -84,9 +84,9 @@ public class DiscordRateLimitPolicyTests
     {
         // Arrange
         var services = new ServiceCollection()
-                       .AddColorChanCache()
-                       .AddLogging()
-                       .BuildServiceProvider();
+            .AddColorChanCache()
+            .AddLogging()
+            .BuildServiceProvider();
         var restConfig = new OptionsWrapper<RestConfiguration>(new RestConfiguration());
         var policy = new DiscordRateLimitPolicy(services.GetRequiredService<ICacheService>(), services.GetRequiredService<ILogger<DiscordRateLimitPolicy>>(), restConfig);
         var context = new Context { { "endpoint", endpoint }, { "method", "GET" } };
@@ -114,9 +114,9 @@ public class DiscordRateLimitPolicyTests
     {
         // Arrange
         var services = new ServiceCollection()
-                       .AddColorChanCache()
-                       .AddLogging()
-                       .BuildServiceProvider();
+            .AddColorChanCache()
+            .AddLogging()
+            .BuildServiceProvider();
         var restConfig = new OptionsWrapper<RestConfiguration>(new RestConfiguration());
         var policy = new DiscordRateLimitPolicy(services.GetRequiredService<ICacheService>(), services.GetRequiredService<ILogger<DiscordRateLimitPolicy>>(), restConfig);
         var context = new Context { { "endpoint", endpoint }, { "method", method } };

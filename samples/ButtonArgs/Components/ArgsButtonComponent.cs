@@ -30,9 +30,9 @@ public class ArgsButtonComponent : ComponentInteractionModule
         }
 
         var response = new InteractionResponseBuilder()
-                       .WithEmbed(embedBuilder.Build())
-                       .EmptyComponents()
-                       .Build(DiscordInteractionCallbackType.UpdateMessage);
+            .WithEmbed(embedBuilder.Build())
+            .EmptyComponents()
+            .Build(DiscordInteractionCallbackType.UpdateMessage);
 
         return FromSuccess(response);
     }

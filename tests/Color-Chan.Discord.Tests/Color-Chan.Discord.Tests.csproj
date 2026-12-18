@@ -8,23 +8,23 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Shouldly" Version="4.3.0" />
-        <PackageReference Include="GitHubActionsTestLogger" Version="3.0.6" />
-        <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-        <PackageReference Include="Moq" Version="4.21.0" />
-        <PackageReference Include="nunit" Version="5.0.0" />
-        <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+        <PackageReference Include="Shouldly" Version="4.3.0"/>
+        <PackageReference Include="GitHubActionsTestLogger" Version="3.0.6"/>
+        <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1"/>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0"/>
+        <PackageReference Include="Moq" Version="4.21.0"/>
+        <PackageReference Include="nunit" Version="5.0.0"/>
+        <PackageReference Include="NUnit3TestAdapter" Version="6.4.0"/>
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\src\Color-Chan.Discord\Color-Chan.Discord.csproj" />
+        <ProjectReference Include="..\..\src\Color-Chan.Discord\Color-Chan.Discord.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-      <None Update="Parsers\TestData\*.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
+        <None Update="Parsers\TestData\*.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
     </ItemGroup>
 
 </Project>

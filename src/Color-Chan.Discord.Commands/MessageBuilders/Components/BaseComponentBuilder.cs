@@ -11,9 +11,9 @@ public abstract class BaseComponentBuilder<T> where T : BaseComponentBuilder<T>
     ///     The ID of the component.
     /// </summary>
     protected int? Id;
-    
+
     /// <summary>
-    ///    Adds an Optional identifier to the component.
+    ///     Adds an Optional identifier to the component.
     /// </summary>
     /// <param name="id">The id of the component.</param>
     /// <returns>

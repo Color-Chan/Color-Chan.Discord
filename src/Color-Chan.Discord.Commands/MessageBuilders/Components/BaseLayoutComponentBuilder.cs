@@ -14,6 +14,9 @@ public abstract class BaseLayoutComponentBuilder<T> : BaseComponentBuilder<T>, I
     /// </summary>
     protected readonly List<IComponentBuilder> SubComponentBuilders = [];
 
+    /// <inheritdoc />
+    public abstract IDiscordComponent Build();
+
     /// <summary>
     ///     Adds a subcomponent to the layout component.
     /// </summary>
@@ -23,7 +26,4 @@ public abstract class BaseLayoutComponentBuilder<T> : BaseComponentBuilder<T>, I
     /// </returns>
     /// <exception cref="ArgumentException">Thrown when the component type is not valid for a subcomponent.</exception>
     public abstract T WithSubComponent(IComponentBuilder subComponentBuilder);
-
-    /// <inheritdoc />
-    public abstract IDiscordComponent Build();
 }

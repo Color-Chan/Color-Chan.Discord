@@ -110,27 +110,27 @@ public enum DiscordGuildFeature
     ///     Guild can be previewed before joining via Membership Screening or the directory.
     /// </summary>
     PreviewEnabled,
-    
+
     /// <summary>
     ///     Guild has disabled alerts for join raids in the configured safety alerts channel.
     /// </summary>
     RaidAlertsDisabled,
-    
+
     /// <summary>
     ///     Guild is able to set role icons.
     /// </summary>
     RoleIcons,
-   
+
     /// <summary>
     ///     Guild has role subscriptions that can be purchased.
     /// </summary>
     RoleSubscriptionsAvailableForPurchase,
-    
+
     /// <summary>
     ///     Guild has enabled role subscriptions.
     /// </summary>
     RoleSubscriptionsEnabled,
-    
+
     /// <summary>
     ///     Guild has created soundboard sounds.
     /// </summary>
@@ -160,17 +160,17 @@ public enum DiscordGuildFeature
     ///     Guild has enabled the welcome screen.
     /// </summary>
     WelcomeScreenEnabled,
-    
+
     /// <summary>
     ///     Guild has access to guest invites.
     /// </summary>
     GuestsEnabled,
-    
+
     /// <summary>
     ///     Guild has access to set guild tags.
     /// </summary>
     GuildTags,
-    
+
     /// <summary>
     ///     Guild is able to set gradient colors to roles.
     /// </summary>

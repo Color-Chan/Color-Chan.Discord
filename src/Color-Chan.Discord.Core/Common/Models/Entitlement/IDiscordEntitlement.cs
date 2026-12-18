@@ -12,58 +12,58 @@ public interface IDiscordEntitlement
     /// <summary>
     ///     The id of the entitlement.
     /// </summary>
-    public ulong Id { get; init; }
+    ulong Id { get; init; }
 
     /// <summary>
     ///     The list SKU ids to check entitlements for
     /// </summary>
-    public ulong SkuId { get; init; }
+    ulong SkuId { get; init; }
 
     /// <summary>
     ///     The Application id that owns the entitlement.
     /// </summary>
-    public ulong ApplicationId { get; init; }
+    ulong ApplicationId { get; init; }
 
     /// <summary>
     ///     The user id to look up entitlements for
     /// </summary>
-    public ulong? UserId { get; init; }
+    ulong? UserId { get; init; }
 
     /// <summary>
     ///     The id of the promotion that the entitlement was used with.
     /// </summary>
-    public ulong? PromotionId { get; init; }
+    ulong? PromotionId { get; init; }
 
     /// <summary>
     ///     The time at which the entitlement starts at.
     ///     This is only present if the entitlement is not a test subscription.
     /// </summary>
-    public DateTimeOffset? StartsAt { get; set; }
+    DateTimeOffset? StartsAt { get; set; }
 
     /// <summary>
     ///     The time at which the entitlement ends at.
     ///     This is only present if the entitlement is not a test subscription.
     /// </summary>
-    public DateTimeOffset? EndsAt { get; set; }
+    DateTimeOffset? EndsAt { get; set; }
 
     /// <summary>
-    ///    The id of the subscription that was used to bought the entitlement.
-    ///    This is only present if the entitlement was bought through a subscription.
+    ///     The id of the subscription that was used to bought the entitlement.
+    ///     This is only present if the entitlement was bought through a subscription.
     /// </summary>
-    public ulong? SubscriptionId { get; set; }
+    ulong? SubscriptionId { get; set; }
 
     /// <summary>
     ///     Whether the entitlement has been consumed.
     /// </summary>
-    public bool Consumed { get; init; }
+    bool Consumed { get; init; }
 
     /// <summary>
     ///     Whether the entitlement has been deleted.
     /// </summary>
-    public bool Deleted { get; init; }
+    bool Deleted { get; init; }
 
     /// <summary>
     ///     The type of the entitlement.
     /// </summary>
-    public DiscordEntitlementType Type { get; init; }
+    DiscordEntitlementType Type { get; init; }
 }

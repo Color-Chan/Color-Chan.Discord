@@ -8,40 +8,17 @@ using Color_Chan.Discord.Rest.Models;
 namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 
 /// <summary>
-///     The <see cref="IComponentBuilder"/> for <see cref="DiscordComponentType.Section"/>s.
+///     The <see cref="IComponentBuilder" /> for <see cref="DiscordComponentType.Section" />s.
 /// </summary>
 public class SectionComponentBuilder : BaseLayoutComponentBuilder<SectionComponentBuilder>, IComponentBuilder
 {
     private IComponentBuilder? _accessory;
 
-    /// <inheritdoc />
-    public override SectionComponentBuilder WithSubComponent(IComponentBuilder subComponentBuilder)
-    {
-        SubComponentBuilders.Add(subComponentBuilder);
-        return this;
-    }
-
     /// <summary>
-    ///     Adds a component accessory to the section component.
-    /// </summary>
-    /// <param name="componentBuilder">The component builder to be added as an accessory.</param>
-    /// <returns>
-    ///     The updated <see cref="SectionComponentBuilder" />.
-    /// </returns>
-    /// <remarks>
-    ///     Only valid for <see cref="DiscordComponentType.Section" />.
-    /// </remarks>
-    public SectionComponentBuilder WithAccessory(IComponentBuilder componentBuilder)
-    {
-        _accessory = componentBuilder;
-        return this;
-    }
-
-    /// <summary>
-    ///     Builds the <see cref="IDiscordComponent"/> from the current state of the builder.
+    ///     Builds the <see cref="IDiscordComponent" /> from the current state of the builder.
     /// </summary>
     /// <returns>
-    ///     The build <see cref="IDiscordComponent"/> <see cref="DiscordComponentType.Section"/> component.
+    ///     The build <see cref="IDiscordComponent" /> <see cref="DiscordComponentType.Section" /> component.
     /// </returns>
     /// <exception cref="InvalidOperationException">Thrown when the section has no sub-components.</exception>
     /// <exception cref="InvalidEnumArgumentException">
@@ -69,5 +46,28 @@ public class SectionComponentBuilder : BaseLayoutComponentBuilder<SectionCompone
             Accessory = accessory,
             ChildComponents = SubComponentBuilders.Select(subComponentBuilder => subComponentBuilder.Build()).ToList()
         };
+    }
+
+    /// <inheritdoc />
+    public override SectionComponentBuilder WithSubComponent(IComponentBuilder subComponentBuilder)
+    {
+        SubComponentBuilders.Add(subComponentBuilder);
+        return this;
+    }
+
+    /// <summary>
+    ///     Adds a component accessory to the section component.
+    /// </summary>
+    /// <param name="componentBuilder">The component builder to be added as an accessory.</param>
+    /// <returns>
+    ///     The updated <see cref="SectionComponentBuilder" />.
+    /// </returns>
+    /// <remarks>
+    ///     Only valid for <see cref="DiscordComponentType.Section" />.
+    /// </remarks>
+    public SectionComponentBuilder WithAccessory(IComponentBuilder componentBuilder)
+    {
+        _accessory = componentBuilder;
+        return this;
     }
 }

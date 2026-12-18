@@ -7,12 +7,23 @@ using Color_Chan.Discord.Rest.Models;
 namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 
 /// <summary>
-///     The <see cref="IComponentBuilder"/> for <see cref="DiscordComponentType.MediaGallery"/>s.
+///     The <see cref="IComponentBuilder" /> for <see cref="DiscordComponentType.MediaGallery" />s.
 /// </summary>
 public class MediaGalleryComponentBuilder : BaseComponentBuilder<MediaGalleryComponentBuilder>, IComponentBuilder
 {
     private const int MaxDescriptionLength = 1024;
     private List<IMediaGalleryItem> Items { get; } = [];
+
+    /// <inheritdoc />
+    public IDiscordComponent Build()
+    {
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.MediaGallery,
+            MediaGalleryItems = Items
+        };
+    }
 
     /// <summary>
     ///     Adds a media item to the gallery with the specified URL, description, and spoiler status.
@@ -46,16 +57,5 @@ public class MediaGalleryComponentBuilder : BaseComponentBuilder<MediaGalleryCom
 
         Items.Add(item);
         return this;
-    }
-
-    /// <inheritdoc />
-    public IDiscordComponent Build()
-    {
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.MediaGallery,
-            MediaGalleryItems = Items
-        };
     }
 }

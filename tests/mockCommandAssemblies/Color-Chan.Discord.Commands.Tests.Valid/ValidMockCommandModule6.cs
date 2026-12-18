@@ -14,21 +14,22 @@ public class ValidMockCommandModule6 : SlashCommandModule
 {
     [SlashCommandGroup("role", "Adds a role to the server.")]
     [SlashCommand("Command18", "a unit test command.")]
-    public async Task<Result<IDiscordInteractionResponse>> CommandMethod1Async
-    (
+    public async Task<Result<IDiscordInteractionResponse>> CommandMethod1Async(
         [SlashCommandOption("RoleName", "A RoleName.")]
         string roleName,
         [SlashCommandOption("Number", "A random number.", false)]
         int number
     )
     {
-        return FromSuccess(new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
-            Data = new DiscordInteractionCallback
+        return FromSuccess(
+            new DiscordInteractionResponse
             {
-                Content = $"{nameof(roleName)}:{roleName}:{nameof(number)}:{number.ToString()}"
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
+                Data = new DiscordInteractionCallback
+                {
+                    Content = $"{nameof(roleName)}:{roleName}:{nameof(number)}:{number.ToString()}"
+                }
             }
-        });
+        );
     }
 }

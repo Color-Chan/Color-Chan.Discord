@@ -46,12 +46,18 @@ public static class ServiceCollectionExtensions
     ///     The updated <see cref="IServiceCollection" />.
     /// </returns>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="botToken" /> is null.</exception>
-    public static IServiceCollection AddColorChanDiscordRest(this IServiceCollection services, string botToken,
-                                                             Action<CacheConfiguration>? defaultCacheConfig = null,
-                                                             Action<RedisCacheOptions>? redisCacheOptions = null,
-                                                             Action<RestConfiguration>? restOptions = null)
+    public static IServiceCollection AddColorChanDiscordRest(
+        this IServiceCollection services,
+        string botToken,
+        Action<CacheConfiguration>? defaultCacheConfig = null,
+        Action<RedisCacheOptions>? redisCacheOptions = null,
+        Action<RestConfiguration>? restOptions = null
+    )
     {
-        if (botToken == null) throw new ArgumentNullException(nameof(botToken));
+        if (botToken == null)
+        {
+            throw new ArgumentNullException(nameof(botToken));
+        }
 
         // See https://github.com/App-vNext/Polly/wiki/Retry-with-jitter for more info why jitter is used.
         var retryDelay = Backoff.DecorrelatedJitterBackoffV2(TimeSpan.FromSeconds(1), 1);
@@ -67,27 +73,36 @@ public static class ServiceCollectionExtensions
         services.Configure(restOptions);
 
         services.AddSingleton<DiscordRateLimitPolicy>();
-        services.AddHttpClient("Discord", client =>
-        {
-            client.BaseAddress = localRestOptions.DiscordBaseUriOverwrite ?? Constants.DiscordApiUrl;
-            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bot", botToken);
-        }).AddPolicyHandler((provider, _) =>
-        {
-            using var scope = provider.CreateScope();
-            return HttpPolicyExtensions.HandleTransientHttpError()
-                                       .WaitAndRetryAsync(retryDelay)
-                                       .WrapAsync(scope.ServiceProvider.GetRequiredService<DiscordRateLimitPolicy>());
-        }).AddPolicyHandler(Policy.HandleResult<HttpResponseMessage>(response => response.StatusCode == HttpStatusCode.TooManyRequests)
-                                  .WaitAndRetryAsync(1, (_, response, _) => response.Result?.Headers.RetryAfter?.Delta ?? TimeSpan.FromMilliseconds(2500), (_, _, _, _) => Task.CompletedTask));
+        services.AddHttpClient(
+                "Discord",
+                client =>
+                {
+                    client.BaseAddress = localRestOptions.DiscordBaseUriOverwrite ?? Constants.DiscordApiUrl;
+                    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bot", botToken);
+                }
+            )
+            .AddPolicyHandler((provider, _) =>
+                {
+                    using var scope = provider.CreateScope();
+                    return HttpPolicyExtensions.HandleTransientHttpError()
+                        .WaitAndRetryAsync(retryDelay)
+                        .WrapAsync(scope.ServiceProvider.GetRequiredService<DiscordRateLimitPolicy>());
+                }
+            )
+            .AddPolicyHandler(
+                Policy.HandleResult<HttpResponseMessage>(response => response.StatusCode == HttpStatusCode.TooManyRequests)
+                    .WaitAndRetryAsync(1, (_, response, _) => response.Result?.Headers.RetryAfter?.Delta ?? TimeSpan.FromMilliseconds(2500), (_, _, _, _) => Task.CompletedTask)
+            );
 
         // Add all rest classes with Transient live cycle that inherit DiscordRestBase.
         services.Scan(scan =>
-        {
-            scan.FromAssemblyOf<DiscordRestBase>()
-                .AddClasses(filter => filter.AssignableTo<DiscordRestBase>())
-                .AsImplementedInterfaces()
-                .WithTransientLifetime();
-        });
+            {
+                scan.FromAssemblyOf<DiscordRestBase>()
+                    .AddClasses(filter => filter.AssignableTo<DiscordRestBase>())
+                    .AsImplementedInterfaces()
+                    .WithTransientLifetime();
+            }
+        );
 
         services.TryAddTransient<IDiscordHttpClient, DiscordHttpClient>();
         services.AddColorChanDiscordCore();

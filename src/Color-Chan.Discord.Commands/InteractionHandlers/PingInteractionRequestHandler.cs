@@ -6,7 +6,7 @@ using Color_Chan.Discord.Core.Common.Models.Interaction;
 namespace Color_Chan.Discord.Commands.InteractionHandlers;
 
 /// <summary>
-///     This handler is used to handle <see cref="DiscordInteractionRequestType.Ping"/> interactions.
+///     This handler is used to handle <see cref="DiscordInteractionRequestType.Ping" /> interactions.
 /// </summary>
 public class PingInteractionRequestHandler : IInteractionHandler
 {

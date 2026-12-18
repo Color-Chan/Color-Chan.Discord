@@ -24,9 +24,9 @@ public class HelloWorldComponent : ComponentInteractionModule
     public async Task<Result<IDiscordInteractionResponse>> HelloWorldButtonAsync()
     {
         var response = new InteractionResponseBuilder()
-                       .WithContent("Hello world!")
-                       .EmptyComponents()
-                       .Build(DiscordInteractionCallbackType.UpdateMessage);
+            .WithContent("Hello world!")
+            .EmptyComponents()
+            .Build(DiscordInteractionCallbackType.UpdateMessage);
 
         return FromSuccess(response);
     }

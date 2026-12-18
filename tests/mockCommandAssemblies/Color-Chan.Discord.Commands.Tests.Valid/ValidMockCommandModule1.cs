@@ -17,8 +17,7 @@ public class ValidMockCommandModule1 : SlashCommandModule
     [BoolRequirement(false)]
     [BoolRequirement(true)]
     [SlashCommandGuild(ulong.MaxValue)]
-    public Task<Result<IDiscordInteractionResponse>> CommandMethod1Async
-    (
+    public Task<Result<IDiscordInteractionResponse>> CommandMethod1Async(
         [SlashCommandOption("RoleName", "A RoleName.")]
         [SlashCommandChoice("roleName 1", "RoleName1")]
         [SlashCommandChoice("RoleName 2", "RoleName2")]
@@ -39,8 +38,7 @@ public class ValidMockCommandModule1 : SlashCommandModule
     [SlashCommand("Command2", "a unit test command.")]
     [BoolRequirement(true)]
     [BoolRequirement(true)]
-    public Task<Result<IDiscordInteractionResponse>> CommandMethod2Async
-    (
+    public Task<Result<IDiscordInteractionResponse>> CommandMethod2Async(
         [SlashCommandOption("RoleName", "A RoleName.")]
         [SlashCommandChoice("RoleName 1", "RoleName1")]
         [SlashCommandChoice("RoleName 2", "RoleName2")]

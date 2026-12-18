@@ -29,8 +29,7 @@ public class ColorCommand : SlashCommandModule
     ///     /color role @Red
     /// </example>
     [SlashCommand("role", "Pick a new color for a role.")]
-    public async Task<Result<IDiscordInteractionResponse>> RecolorRoleAsync
-    (
+    public async Task<Result<IDiscordInteractionResponse>> RecolorRoleAsync(
         [SlashCommandOption("role", "The role to recolor.", true, DiscordApplicationCommandOptionType.Role)]
         ulong roleId
     )

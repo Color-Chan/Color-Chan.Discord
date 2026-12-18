@@ -44,7 +44,9 @@ public class ModalBuildService : IModalBuildService
                 {
                     var modalAttribute = validMethod.GetCustomAttribute<ModalAttribute>();
                     if (modalAttribute is null)
+                    {
                         throw new NullReferenceException(nameof(modalAttribute));
+                    }
 
                     var modalInfo = new ModalInfo(
                         modalAttribute.CustomId,

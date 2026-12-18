@@ -108,7 +108,10 @@ public class InteractionResponseBuilder
     {
         _embeds ??= new List<IDiscordEmbed>();
 
-        if (_embeds.Count > MaxEmbeds) throw new ArgumentOutOfRangeException(nameof(embed), $"Can not add more then {MaxEmbeds.ToString()} embeds to a response.");
+        if (_embeds.Count > MaxEmbeds)
+        {
+            throw new ArgumentOutOfRangeException(nameof(embed), $"Can not add more then {MaxEmbeds.ToString()} embeds to a response.");
+        }
 
         _embeds.Add(embed);
         return this;
@@ -197,16 +200,16 @@ public class InteractionResponseBuilder
     {
         //  Build the response embed.
         var errorEmbedBuilder = new DiscordEmbedBuilder()
-                                .WithTitle("Error")
-                                .WithDescription("Something went wrong!")
-                                .WithColor(Color.Red)
-                                .WithTimeStamp();
+            .WithTitle("Error")
+            .WithDescription("Something went wrong!")
+            .WithColor(Color.Red)
+            .WithTimeStamp();
 
         // Build the response with the embed.
         var errorResponse = new InteractionResponseBuilder()
-                            .WithEmbed(errorEmbedBuilder.Build())
-                            .MakePrivate()
-                            .Build();
+            .WithEmbed(errorEmbedBuilder.Build())
+            .MakePrivate()
+            .Build();
 
         //  Return the response to Discord.
         return errorResponse;

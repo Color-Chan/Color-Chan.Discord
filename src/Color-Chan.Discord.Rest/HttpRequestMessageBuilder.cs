@@ -83,7 +83,10 @@ internal class HttpRequestMessageBuilder
     /// </returns>
     internal HttpRequestMessageBuilder WithHeader(string name, string? value)
     {
-        if (value is null) return this;
+        if (value is null)
+        {
+            return this;
+        }
 
         _headers.Add(name, value);
         return this;
@@ -99,9 +102,14 @@ internal class HttpRequestMessageBuilder
     internal HttpRequestMessageBuilder WithHeaders(IEnumerable<KeyValuePair<string, string>>? headers)
     {
         if (headers is null)
+        {
             return this;
+        }
 
-        foreach (var (key, value) in headers) WithHeader(key, value);
+        foreach (var (key, value) in headers)
+        {
+            WithHeader(key, value);
+        }
 
         return this;
     }
@@ -116,9 +124,14 @@ internal class HttpRequestMessageBuilder
     internal HttpRequestMessageBuilder WithQueryParameters(IEnumerable<KeyValuePair<string, string>>? queries)
     {
         if (queries is null)
+        {
             return this;
+        }
 
-        foreach (var (key, value) in queries) WithQueryParameter(key, value);
+        foreach (var (key, value) in queries)
+        {
+            WithQueryParameter(key, value);
+        }
 
         return this;
     }
@@ -136,7 +149,9 @@ internal class HttpRequestMessageBuilder
     internal HttpRequestMessageBuilder WithBody<TValue>(TValue value, JsonSerializerOptions? options = null) where TValue : notnull
     {
         if (_method == HttpMethod.Get)
+        {
             throw new ArgumentException("Can not add a body to a GET request");
+        }
 
         _content = new StringContent(JsonSerializer.Serialize(value, options), Encoding.UTF8, "application/json");
         return this;
@@ -151,14 +166,20 @@ internal class HttpRequestMessageBuilder
     internal HttpRequestMessage Build()
     {
         var queryParameters = HttpUtility.ParseQueryString(string.Empty);
-        foreach (var (queryName, queryValue) in _queryParameters) queryParameters.Add(queryName, queryValue);
+        foreach (var (queryName, queryValue) in _queryParameters)
+        {
+            queryParameters.Add(queryName, queryValue);
+        }
 
         var request = new HttpRequestMessage(_method, _endpoint + (queryParameters.Count > 0 ? "?" + queryParameters : string.Empty))
         {
             Content = _content
         };
 
-        foreach (var (key, value) in _headers) request.Headers.Add(key, value);
+        foreach (var (key, value) in _headers)
+        {
+            request.Headers.Add(key, value);
+        }
 
         var context = new Context { { "endpoint", _endpoint }, { "method", _method.ToString() } };
         request.SetPolicyExecutionContext(context);

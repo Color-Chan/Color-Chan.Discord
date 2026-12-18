@@ -274,12 +274,20 @@ public class SlashCommandOptionAttribute : Attribute
             throw new ArgumentException("Min and max values can only be used with numbers and integers.");
         }
 
-        if (Name.Length is < 1 or > 32) throw new ArgumentException("Command option names must be between 1 and 32 characters.");
+        if (Name.Length is < 1 or > 32)
+        {
+            throw new ArgumentException("Command option names must be between 1 and 32 characters.");
+        }
 
         // ReSharper disable once ConditionIsAlwaysTrueOrFalse
-        if (Description.Length is < 1 or > 100) throw new ArgumentException("Command option descriptions must be between 1 and 100 characters.");
+        if (Description.Length is < 1 or > 100)
+        {
+            throw new ArgumentException("Command option descriptions must be between 1 and 100 characters.");
+        }
 
         if (!CommandOptionNameRegex.IsMatch(Name))
+        {
             throw new ArgumentException("Command option names can not contain special characters and whitespaces");
+        }
     }
 }

@@ -95,11 +95,19 @@ public class ModalBuilder
     public IDiscordInteractionResponse Build()
     {
         if (string.IsNullOrEmpty(_customId))
+        {
             throw new ArgumentException("Custom ID must be set.");
+        }
+
         if (string.IsNullOrEmpty(_title))
+        {
             throw new ArgumentException("Title must be set.");
+        }
+
         if (_components.Count == 0)
+        {
             throw new ArgumentException("A modal needs at least one component.");
+        }
 
         return new DiscordInteractionResponse
         {

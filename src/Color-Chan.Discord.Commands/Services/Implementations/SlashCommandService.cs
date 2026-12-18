@@ -18,8 +18,8 @@ namespace Color_Chan.Discord.Commands.Services.Implementations;
 public class SlashCommandService : ISlashCommandService
 {
     private readonly ISlashCommandAutoSyncService _commandAutoSyncService;
-    private readonly IInteractionMethodExecutor _methodExecutor;
     private readonly ILogger<SlashCommandService> _logger;
+    private readonly IInteractionMethodExecutor _methodExecutor;
     private readonly ISlashCommandBuildService _slashCommandBuildService;
     private readonly ConcurrentDictionary<string, ISlashCommandInfo> _slashCommands = new();
 
@@ -58,7 +58,10 @@ public class SlashCommandService : ISlashCommandService
         var commandInfos = _slashCommandBuildService.BuildSlashCommandInfos(assemblies);
         foreach (var (key, commandInfo) in commandInfos)
         {
-            if (_slashCommands.TryAdd(key, commandInfo)) continue;
+            if (_slashCommands.TryAdd(key, commandInfo))
+            {
+                continue;
+            }
 
             // The command already existed.
             var registeringException = new Exception($"Failed to register slash command {commandInfo.CommandName}");
@@ -69,13 +72,19 @@ public class SlashCommandService : ISlashCommandService
         _logger.LogInformation("Registered {Count} slash commands to the command registry", _slashCommands.Count.ToString());
 
         var result = await _commandAutoSyncService.UpdateApplicationCommandsAsync(_slashCommands.Select(x => x.Value)).ConfigureAwait(false);
-        if (!result.IsSuccessful) throw new UpdateSlashCommandException(result.ErrorResult?.ErrorMessage ?? "Failed to sync the slash command to discord.");
+        if (!result.IsSuccessful)
+        {
+            throw new UpdateSlashCommandException(result.ErrorResult?.ErrorMessage ?? "Failed to sync the slash command to discord.");
+        }
     }
 
     /// <inheritdoc />
     public SlashCommandTarget? FindCommand(IReadOnlyList<string> names)
     {
-        if (names.Count is < 1 or > 3 || !_slashCommands.TryGetValue(names[0], out var command)) return null;
+        if (names.Count is < 1 or > 3 || !_slashCommands.TryGetValue(names[0], out var command))
+        {
+            return null;
+        }
 
         if (names.Count == 1)
         {

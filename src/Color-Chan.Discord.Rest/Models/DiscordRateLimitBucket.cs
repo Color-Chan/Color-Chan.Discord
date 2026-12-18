@@ -106,17 +106,32 @@ internal class DiscordRateLimitBucket
             return true;
         }
 
-        if (!headers.TryGetValues("x-rateLimit-limit", out var rawLimit) || !int.TryParse(rawLimit.SingleOrDefault(), out var limit)) return false;
+        if (!headers.TryGetValues("x-rateLimit-limit", out var rawLimit) || !int.TryParse(rawLimit.SingleOrDefault(), out var limit))
+        {
+            return false;
+        }
 
-        if (!headers.TryGetValues("x-rateLimit-remaining", out var rawRemaining) || !int.TryParse(rawRemaining.SingleOrDefault(), out var remaining)) return false;
+        if (!headers.TryGetValues("x-rateLimit-remaining", out var rawRemaining) || !int.TryParse(rawRemaining.SingleOrDefault(), out var remaining))
+        {
+            return false;
+        }
 
         if (!headers.TryGetValues("x-rateLimit-reset", out var rawReset) ||
-            !double.TryParse(rawReset.SingleOrDefault(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var resetsAtEpoch)) return false;
+            !double.TryParse(rawReset.SingleOrDefault(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var resetsAtEpoch))
+        {
+            return false;
+        }
 
         if (!headers.TryGetValues("x-rateLimit-reset-after", out var rawResetAfter) ||
-            !double.TryParse(rawResetAfter.SingleOrDefault(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var resetsAtTemp)) return false;
+            !double.TryParse(rawResetAfter.SingleOrDefault(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var resetsAtTemp))
+        {
+            return false;
+        }
 
-        if (!headers.TryParseBucketId(out var id)) return false;
+        if (!headers.TryParseBucketId(out var id))
+        {
+            return false;
+        }
 
         var resetsAt = DateTimeOffset.UnixEpoch + TimeSpan.FromSeconds(resetsAtEpoch);
 
@@ -138,7 +153,9 @@ internal class DiscordRateLimitBucket
 
             if (Remaining <= 0)
                 // Check if the ResetsAt time has already passed.
+            {
                 return ResetsAt < DateTimeOffset.UtcNow;
+            }
 
             Remaining -= 1;
             return true;

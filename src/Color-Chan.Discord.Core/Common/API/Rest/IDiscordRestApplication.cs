@@ -33,7 +33,7 @@ public interface IDiscordRestApplication
     ///     Create a new test entitlement for a user or guild.
     /// </summary>
     /// <param name="applicationId">The id of the application where the entitlement will belong to.</param>
-    /// <param name="entitlement">The <see cref="DiscordCreateTestEntitlement"/> containing all the request params.</param>
+    /// <param name="entitlement">The <see cref="DiscordCreateTestEntitlement" /> containing all the request params.</param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
     ///     The <see cref="Result{T}" /> of <see cref="IDiscordEntitlement" /> with the request results.

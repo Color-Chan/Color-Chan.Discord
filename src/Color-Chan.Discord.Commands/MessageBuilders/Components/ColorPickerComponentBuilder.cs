@@ -20,6 +20,25 @@ public class ColorPickerComponentBuilder : BaseComponentBuilder<ColorPickerCompo
     private DiscordComponentValue? _default;
     private bool? _required;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">Thrown when the custom ID is not set.</exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_customId))
+        {
+            throw new ArgumentException("Custom ID must be set.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.ColorPicker,
+            CustomId = _customId,
+            Required = _required,
+            Default = _default
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the color picker, used to read the picked color.
     /// </summary>
@@ -63,22 +82,5 @@ public class ColorPickerComponentBuilder : BaseComponentBuilder<ColorPickerCompo
     {
         _default = DiscordComponentValue.FromColor(color);
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">Thrown when the custom ID is not set.</exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_customId))
-            throw new ArgumentException("Custom ID must be set.");
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.ColorPicker,
-            CustomId = _customId,
-            Required = _required,
-            Default = _default
-        };
     }
 }

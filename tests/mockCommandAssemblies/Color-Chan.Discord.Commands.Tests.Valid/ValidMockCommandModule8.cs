@@ -14,8 +14,7 @@ namespace Color_Chan.Discord.Commands.Tests.Valid;
 public class ValidMockCommandModule8 : SlashCommandModule
 {
     [SlashCommand("Command20", "a unit test command.")]
-    public async Task<Result<IDiscordInteractionResponse>> CommandMethod20Async
-    (
+    public async Task<Result<IDiscordInteractionResponse>> CommandMethod20Async(
         [SlashCommandOption("name", "nullable string", false)]
         string? colorName,
         [SlashCommandOption("int", "nullable int", false)]
@@ -30,9 +29,11 @@ public class ValidMockCommandModule8 : SlashCommandModule
         ulong? channel
     )
     {
-        return FromSuccess(new DiscordInteractionResponse
-        {
-            Type = DiscordInteractionCallbackType.ChannelMessageWithSource
-        });
+        return FromSuccess(
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource
+            }
+        );
     }
 }

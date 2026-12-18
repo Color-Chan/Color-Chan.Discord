@@ -19,6 +19,17 @@ namespace Color_Chan.Discord.Commands.MessageBuilders.Components;
 /// </remarks>
 public class UserSelectComponentBuilder : BaseSelectMenuComponentBuilder<UserSelectComponentBuilder>, IComponentBuilder
 {
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the custom ID is not set, when the minimum number of values is larger than the maximum,
+    ///     when the minimum is 0 while the user select is explicitly required,
+    ///     or when the number of default users is outside the minimum and maximum number of values.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        return BuildSelectMenu(DiscordComponentType.UserSelect);
+    }
+
     /// <summary>
     ///     Adds a user that is selected by default.
     /// </summary>
@@ -32,16 +43,5 @@ public class UserSelectComponentBuilder : BaseSelectMenuComponentBuilder<UserSel
     {
         AddDefaultValue(userId, DiscordSelectDefaultValueType.User);
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the custom ID is not set, when the minimum number of values is larger than the maximum,
-    ///     when the minimum is 0 while the user select is explicitly required,
-    ///     or when the number of default users is outside the minimum and maximum number of values.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        return BuildSelectMenu(DiscordComponentType.UserSelect);
     }
 }

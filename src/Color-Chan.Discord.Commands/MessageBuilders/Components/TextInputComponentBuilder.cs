@@ -25,6 +25,53 @@ public class TextInputComponentBuilder : BaseComponentBuilder<TextInputComponent
     private DiscordTextInputStyle? _style;
     private DiscordComponentValue? _value;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the custom ID or style is not set, when the minimum length is larger than the maximum length,
+    ///     or when the pre-filled value is shorter than the minimum length or longer than the maximum length.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_customId))
+        {
+            throw new ArgumentException("Custom ID must be set.");
+        }
+
+        if (_style is null)
+        {
+            throw new ArgumentException("Style must be set.");
+        }
+
+        if (_minLength > _maxLength)
+        {
+            throw new ArgumentException("The minimum length can not be larger than the maximum length.");
+        }
+
+        var valueLength = _value?.AsString()?.Length;
+        if (valueLength > _maxLength)
+        {
+            throw new ArgumentException($"The pre-filled value is {valueLength} characters, which is longer than the maximum length of {_maxLength}.");
+        }
+
+        if (valueLength < _minLength)
+        {
+            throw new ArgumentException($"The pre-filled value is {valueLength} characters, which is shorter than the minimum length of {_minLength}.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.TextInput,
+            CustomId = _customId,
+            TextInputStyle = _style,
+            MinLength = _minLength,
+            MaxLength = _maxLength,
+            Required = _required,
+            Value = _value,
+            Placeholder = _placeholder
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the text input, used to read the submitted value.
     /// </summary>
@@ -146,39 +193,5 @@ public class TextInputComponentBuilder : BaseComponentBuilder<TextInputComponent
 
         _placeholder = placeholder;
         return this;
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the custom ID or style is not set, when the minimum length is larger than the maximum length,
-    ///     or when the pre-filled value is shorter than the minimum length or longer than the maximum length.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_customId))
-            throw new ArgumentException("Custom ID must be set.");
-        if (_style is null)
-            throw new ArgumentException("Style must be set.");
-        if (_minLength > _maxLength)
-            throw new ArgumentException("The minimum length can not be larger than the maximum length.");
-
-        var valueLength = _value?.AsString()?.Length;
-        if (valueLength > _maxLength)
-            throw new ArgumentException($"The pre-filled value is {valueLength} characters, which is longer than the maximum length of {_maxLength}.");
-        if (valueLength < _minLength)
-            throw new ArgumentException($"The pre-filled value is {valueLength} characters, which is shorter than the minimum length of {_minLength}.");
-
-        return new DiscordComponent
-        {
-            Id = Id,
-            Type = DiscordComponentType.TextInput,
-            CustomId = _customId,
-            TextInputStyle = _style,
-            MinLength = _minLength,
-            MaxLength = _maxLength,
-            Required = _required,
-            Value = _value,
-            Placeholder = _placeholder
-        };
     }
 }

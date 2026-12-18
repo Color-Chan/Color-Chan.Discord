@@ -122,8 +122,12 @@ public interface IDiscordRestGuild
     ///     A <see cref="Result{T}" /> of <see cref="IReadOnlyList{T}" /> of <see cref="IDiscordGuildRole" />
     ///     with the request results.
     /// </returns>
-    Task<Result<IReadOnlyList<IDiscordGuildRole>>> ModifyGuildRolePositionsAsync(ulong guildId, IEnumerable<DiscordModifyGuildRolePositions> modifyGuildRoles, string? auditLogReason = null,
-                                                                                 CancellationToken ct = default);
+    Task<Result<IReadOnlyList<IDiscordGuildRole>>> ModifyGuildRolePositionsAsync(
+        ulong guildId,
+        IEnumerable<DiscordModifyGuildRolePositions> modifyGuildRoles,
+        string? auditLogReason = null,
+        CancellationToken ct = default
+    );
 
     /// <summary>
     ///     Modify a guild role.
@@ -211,8 +215,13 @@ public interface IDiscordRestGuild
     /// <returns>
     ///     A <see cref="Result{T}" /> of <see cref="IDiscordGuildMember" /> with the request results.
     /// </returns>
-    Task<Result<IDiscordGuildMember>> ModifyGuildMemberAsync(ulong guildId, ulong userId, DiscordModifyGuildMember modifyGuildMember,
-                                                             string? auditLogReason = null, CancellationToken ct = default);
+    Task<Result<IDiscordGuildMember>> ModifyGuildMemberAsync(
+        ulong guildId,
+        ulong userId,
+        DiscordModifyGuildMember modifyGuildMember,
+        string? auditLogReason = null,
+        CancellationToken ct = default
+    );
 
     /// <summary>
     ///     Modify the current users nickname.
@@ -227,8 +236,12 @@ public interface IDiscordRestGuild
     /// <returns>
     ///     A <see cref="Result" /> with the request results.
     /// </returns>
-    Task<Result> ModifyCurrentUserNickAsync(ulong guildId, DiscordModifyCurrentUserNick modifyGuildMember,
-                                            string? auditLogReason = null, CancellationToken ct = default);
+    Task<Result> ModifyCurrentUserNickAsync(
+        ulong guildId,
+        DiscordModifyCurrentUserNick modifyGuildMember,
+        string? auditLogReason = null,
+        CancellationToken ct = default
+    );
 
     /// <summary>
     ///     Add a role to a guild member.

@@ -78,19 +78,21 @@ public class DiscordPermissionCalculator : IDiscordPermissionCalculator
 
             // Assume it doesn't have access to see the channel.
             rolePerms |= DiscordPermission.ViewChannel;
-            channel = new DiscordChannel(new DiscordChannelData
-            {
-                PermissionOverwrites = new List<DiscordOverwriteData>
+            channel = new DiscordChannel(
+                new DiscordChannelData
                 {
-                    new()
+                    PermissionOverwrites = new List<DiscordOverwriteData>
                     {
-                        TargetId = _discordTokens.ApplicationId,
-                        TargetType = DiscordPermissionTargetType.User,
-                        Deny = DiscordPermission.ViewChannel | DiscordPermission.SendMessages,
-                        Allow = default
+                        new()
+                        {
+                            TargetId = _discordTokens.ApplicationId,
+                            TargetType = DiscordPermissionTargetType.User,
+                            Deny = DiscordPermission.ViewChannel | DiscordPermission.SendMessages,
+                            Allow = default
+                        }
                     }
                 }
-            });
+            );
         }
         else
         {

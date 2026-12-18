@@ -55,7 +55,7 @@ app.UseCors(policyBuilder => policyBuilder.AllowAnyHeader().AllowAnyMethod().All
 
 app.UseHttpsRedirection();
 
-app.UseColorChanDiscord();// <---
+app.UseColorChanDiscord(); // <---
 app.UseRouting();
 app.MapControllers();
 

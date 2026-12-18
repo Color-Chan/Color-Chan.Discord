@@ -43,8 +43,7 @@ public class RoleCommands : SlashCommandModule
     /// </returns>
     [SlashCommandGroup("add", "Adds a role.")]
     [SlashCommand("default", "Adds a role with the default permissions.")]
-    public async Task<Result<IDiscordInteractionResponse>> AddDefaultRoleAsync
-    (
+    public async Task<Result<IDiscordInteractionResponse>> AddDefaultRoleAsync(
         [SlashCommandOption("name", "The name of the new role.", true)]
         string roleName
     )
@@ -65,10 +64,10 @@ public class RoleCommands : SlashCommandModule
 
         //  Build the response embed.
         var embedBuilder = new DiscordEmbedBuilder()
-                           .WithTitle("New role created!")
-                           .WithDescription($"Role: {roleName} has been created.")
-                           .WithColor(newRoleResponse.Entity!.Colors.Primary)
-                           .WithTimeStamp();
+            .WithTitle("New role created!")
+            .WithDescription($"Role: {roleName} has been created.")
+            .WithColor(newRoleResponse.Entity!.Colors.Primary)
+            .WithTimeStamp();
 
         //  Return the response to Discord.
         return FromSuccess(embedBuilder.Build());
@@ -81,8 +80,7 @@ public class RoleCommands : SlashCommandModule
     ///     A <see cref="IDiscordInteractionResponse" /> with an embed containing whether or not the role has been deleted.
     /// </returns>
     [SlashCommand("delete", "Deletes a role!")]
-    public async Task<Result<IDiscordInteractionResponse>> DeleteRoleAsync
-    (
+    public async Task<Result<IDiscordInteractionResponse>> DeleteRoleAsync(
         [SlashCommandOption("role", "The role that will be deleted.", true, DiscordApplicationCommandOptionType.Role)]
         ulong roleId
     )
@@ -102,10 +100,10 @@ public class RoleCommands : SlashCommandModule
 
         //  Build the response embed.
         var embedBuilder = new DiscordEmbedBuilder()
-                           .WithTitle($"Role {role?.Name} deleted")
-                           .WithDescription("The role has been successfully deleted!")
-                           .WithColor(role?.Colors.Primary ?? Color.FromArgb(0))
-                           .WithTimeStamp();
+            .WithTitle($"Role {role?.Name} deleted")
+            .WithDescription("The role has been successfully deleted!")
+            .WithColor(role?.Colors.Primary ?? Color.FromArgb(0))
+            .WithTimeStamp();
 
         //  Return the response to Discord.
         return FromSuccess(embedBuilder.Build());
@@ -135,10 +133,10 @@ public class RoleCommands : SlashCommandModule
 
         //  Build the response embed.
         var embedBuilder = new DiscordEmbedBuilder()
-                           .WithTitle("Roles")
-                           .WithDescription(description)
-                           .WithColor(Color.HotPink)
-                           .WithTimeStamp();
+            .WithTitle("Roles")
+            .WithDescription(description)
+            .WithColor(Color.HotPink)
+            .WithTimeStamp();
 
         //  Return the response to Discord.
         return FromSuccess(embedBuilder.Build());

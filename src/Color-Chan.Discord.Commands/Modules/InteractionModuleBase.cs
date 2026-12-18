@@ -35,7 +35,10 @@ public class InteractionModuleBase
         // Build the response with the content.
         var responseBuilder = new InteractionResponseBuilder().WithContent(content);
 
-        if (isPrivate) responseBuilder.MakePrivate();
+        if (isPrivate)
+        {
+            responseBuilder.MakePrivate();
+        }
 
         //  Return the response to Discord.
         return FromSuccess(responseBuilder.Build());
@@ -54,7 +57,10 @@ public class InteractionModuleBase
         // Build the response with the embed.
         var responseBuilder = new InteractionResponseBuilder().WithEmbed(embed);
 
-        if (isPrivate) responseBuilder.MakePrivate();
+        if (isPrivate)
+        {
+            responseBuilder.MakePrivate();
+        }
 
         //  Return the response to Discord.
         return FromSuccess(responseBuilder.Build());

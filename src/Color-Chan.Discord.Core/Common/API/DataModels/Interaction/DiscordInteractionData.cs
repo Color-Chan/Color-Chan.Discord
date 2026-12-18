@@ -57,11 +57,11 @@ public record DiscordInteractionData
     /// <inheritdoc cref="IDiscordInteraction.Permissions" />
     [JsonPropertyName("app_permissions")]
     public DiscordPermission? Permissions { get; init; }
-    
+
     /// <inheritdoc cref="IDiscordInteraction.EntitlementSkuIds" />
     [JsonPropertyName("entitlement_sku_ids")]
     public IEnumerable<ulong> EntitlementSkuIds { get; init; } = new List<ulong>();
-    
+
     /// <inheritdoc cref="IDiscordInteraction.Entitlements" />
     [JsonPropertyName("entitlements")]
     public IEnumerable<DiscordEntitlementData> Entitlements { get; init; } = new List<DiscordEntitlementData>();

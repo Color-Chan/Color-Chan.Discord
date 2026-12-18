@@ -34,8 +34,8 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result<TEntity>> GetAsync<TEntity>(string endpoint, IEnumerable<KeyValuePair<string, string>>? queries = null, CancellationToken ct = default) where TEntity : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithQueryParameters(queries)
-                             .WithMethod(HttpMethod.Get);
+            .WithQueryParameters(queries)
+            .WithMethod(HttpMethod.Get);
 
         return await SendRequestAsync<TEntity>(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -45,9 +45,9 @@ public class DiscordHttpClient : IDiscordHttpClient
         where TEntity : notnull where TBody : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Post)
-                             .WithBody(body, _serializerOptions);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Post)
+            .WithBody(body, _serializerOptions);
 
         return await SendRequestAsync<TEntity>(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -56,9 +56,9 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result> PostAsync<TBody>(string endpoint, TBody body, string? auditLogReason = null, CancellationToken ct = default) where TBody : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Post)
-                             .WithBody(body, _serializerOptions);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Post)
+            .WithBody(body, _serializerOptions);
 
         return await SendRequestAsync(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -67,8 +67,8 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result<TEntity>> PostAsync<TEntity>(string endpoint, string? auditLogReason = null, CancellationToken ct = default) where TEntity : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Post);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Post);
 
         return await SendRequestAsync<TEntity>(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -78,9 +78,9 @@ public class DiscordHttpClient : IDiscordHttpClient
         where TEntity : notnull where TBody : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Patch)
-                             .WithBody(body, _serializerOptions);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Patch)
+            .WithBody(body, _serializerOptions);
 
         return await SendRequestAsync<TEntity>(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -89,21 +89,25 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result> PatchAsync<TBody>(string endpoint, TBody body, string? auditLogReason = null, CancellationToken ct = default) where TBody : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Patch)
-                             .WithBody(body, _serializerOptions);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Patch)
+            .WithBody(body, _serializerOptions);
 
         return await SendRequestAsync(requestBuilder, ct).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public async Task<Result<TEntity>> DeleteAsync<TEntity>(string endpoint, IEnumerable<KeyValuePair<string, string>>? queries = null, string? auditLogReason = null,
-                                                            CancellationToken ct = default) where TEntity : notnull
+    public async Task<Result<TEntity>> DeleteAsync<TEntity>(
+        string endpoint,
+        IEnumerable<KeyValuePair<string, string>>? queries = null,
+        string? auditLogReason = null,
+        CancellationToken ct = default
+    ) where TEntity : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithQueryParameters(queries)
-                             .WithMethod(HttpMethod.Delete);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithQueryParameters(queries)
+            .WithMethod(HttpMethod.Delete);
 
         return await SendRequestAsync<TEntity>(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -112,9 +116,9 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result> DeleteAsync(string endpoint, IEnumerable<KeyValuePair<string, string>>? queries = null, string? auditLogReason = null, CancellationToken ct = default)
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithQueryParameters(queries)
-                             .WithMethod(HttpMethod.Delete);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithQueryParameters(queries)
+            .WithMethod(HttpMethod.Delete);
 
         return await SendRequestAsync(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -124,9 +128,9 @@ public class DiscordHttpClient : IDiscordHttpClient
         where TEntity : notnull where TBody : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Put)
-                             .WithBody(body, _serializerOptions);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Put)
+            .WithBody(body, _serializerOptions);
 
         return await SendRequestAsync<TEntity>(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -135,9 +139,9 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result> PutAsync<TBody>(string endpoint, TBody body, string? auditLogReason = null, CancellationToken ct = default) where TBody : notnull
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Put)
-                             .WithBody(body, _serializerOptions);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Put)
+            .WithBody(body, _serializerOptions);
 
         return await SendRequestAsync(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -146,8 +150,8 @@ public class DiscordHttpClient : IDiscordHttpClient
     public async Task<Result> PutAsync(string endpoint, string? auditLogReason = null, CancellationToken ct = default)
     {
         var requestBuilder = new HttpRequestMessageBuilder(endpoint)
-                             .WithHeader(AuditLogHeaderKey, auditLogReason)
-                             .WithMethod(HttpMethod.Put);
+            .WithHeader(AuditLogHeaderKey, auditLogReason)
+            .WithMethod(HttpMethod.Put);
 
         return await SendRequestAsync(requestBuilder, ct).ConfigureAwait(false);
     }
@@ -219,10 +223,13 @@ public class DiscordHttpClient : IDiscordHttpClient
             return entity is not null ? Result<TEntity>.FromSuccess(entity) : throw new NoNullAllowedException("TEntity can not be null");
         }
 
-        if (response.Content.Headers.ContentLength is not > 0) return new HttpErrorResult(response.StatusCode, response.ReasonPhrase ?? "A HTTP error occured");
+        if (response.Content.Headers.ContentLength is not > 0)
+        {
+            return new HttpErrorResult(response.StatusCode, response.ReasonPhrase ?? "A HTTP error occured");
+        }
 
         var jsonError = await JsonSerializer.DeserializeAsync<DiscordJsonErrorData>(await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false), _serializerOptions, ct)
-                                            .ConfigureAwait(false);
+            .ConfigureAwait(false);
 
         return jsonError is null
             ? new HttpErrorResult(response.StatusCode, response.ReasonPhrase ?? "A JSON error occured")
@@ -239,12 +246,18 @@ public class DiscordHttpClient : IDiscordHttpClient
     /// </returns>
     private async Task<Result> GetResponseAsync(HttpResponseMessage response, CancellationToken ct = default)
     {
-        if (response.IsSuccessStatusCode) return Result.FromSuccess();
+        if (response.IsSuccessStatusCode)
+        {
+            return Result.FromSuccess();
+        }
 
-        if (response.Content.Headers.ContentLength is not > 0) return new HttpErrorResult(response.StatusCode, response.ReasonPhrase ?? "A HTTP error occured");
+        if (response.Content.Headers.ContentLength is not > 0)
+        {
+            return new HttpErrorResult(response.StatusCode, response.ReasonPhrase ?? "A HTTP error occured");
+        }
 
         var jsonError = await JsonSerializer.DeserializeAsync<DiscordJsonErrorData>(await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false), _serializerOptions, ct)
-                                            .ConfigureAwait(false);
+            .ConfigureAwait(false);
 
         return jsonError is null
             ? new HttpErrorResult(response.StatusCode, response.ReasonPhrase ?? "A JSON error occured")

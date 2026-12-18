@@ -3,7 +3,7 @@ using Color_Chan.Discord.Core.Common.Models;
 
 namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
-/// <inheritdoc cref="IDiscordUnfurledMediaItem"/>
+/// <inheritdoc cref="IDiscordUnfurledMediaItem" />
 public class DiscordUnfurledMediaItemData
 {
     /// <inheritdoc cref="IDiscordUnfurledMediaItem.Url" />

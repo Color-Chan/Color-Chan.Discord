@@ -37,6 +37,68 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     private string? _placeholder;
     private bool? _required;
 
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">
+    ///     Thrown when the custom ID is not set, when there are no options, when the minimum number of values is larger
+    ///     than the maximum, when the maximum is larger than the number of options, when the minimum is 0
+    ///     while the select is explicitly required, when more options are selected by default than the maximum
+    ///     allows, or when option values are not unique.
+    /// </exception>
+    public IDiscordComponent Build()
+    {
+        if (string.IsNullOrEmpty(_customId))
+        {
+            throw new ArgumentException("Custom ID must be set.");
+        }
+
+        if (_options.Count == 0)
+        {
+            throw new ArgumentException("A string select must have at least 1 option.");
+        }
+
+        var effectiveMin = _minValues ?? DefaultValueCount;
+        var effectiveMax = _maxValues ?? DefaultValueCount;
+        if (effectiveMin > effectiveMax)
+        {
+            throw new ArgumentException($"The minimum number of values ({effectiveMin}) can not be larger than the maximum number of values ({effectiveMax}).");
+        }
+
+        if (effectiveMax > _options.Count)
+        {
+            throw new ArgumentException($"The maximum number of values ({effectiveMax}) can not be larger than the number of options ({_options.Count}).");
+        }
+
+        if (effectiveMin == 0 && _required == true)
+        {
+            throw new ArgumentException("The minimum number of values can not be 0 when the string select is required.");
+        }
+
+        var defaultCount = _options.Count(option => option.Default == true);
+        if (defaultCount > effectiveMax)
+        {
+            throw new ArgumentException($"{defaultCount} options are selected by default, but the maximum number of values is {effectiveMax}.");
+        }
+
+        var duplicateValue = _options.GroupBy(option => option.Value).FirstOrDefault(group => group.Count() > 1);
+        if (duplicateValue is not null)
+        {
+            throw new ArgumentException($"The option value '{duplicateValue.Key}' is used more than once.");
+        }
+
+        return new DiscordComponent
+        {
+            Id = Id,
+            Type = DiscordComponentType.StringSelect,
+            CustomId = _customId,
+            SelectOptions = _options.ToList(),
+            Placeholder = _placeholder,
+            MinValues = _minValues,
+            MaxValues = _maxValues,
+            Required = _required,
+            Disabled = _disabled
+        };
+    }
+
     /// <summary>
     ///     Sets the custom ID of the string select, used to identify the selected values.
     /// </summary>
@@ -79,7 +141,8 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     /// <summary>
     ///     Sets the minimum number of options that must be selected. Discord's default is 1.
     /// </summary>
-    /// <param name="minValues">The minimum number of selected options, 
+    /// <param name="minValues">
+    ///     The minimum number of selected options,
     ///     0-25. 0 lets the user clear their selection. In a modal, 0 also needs <c>WithRequired(false)</c>,
     ///     because Discord's default for required is true there.
     /// </param>
@@ -222,57 +285,23 @@ public class StringSelectComponentBuilder : BaseComponentBuilder<StringSelectCom
     private static void ValidateOption(IDiscordSelectOption? option, string paramName)
     {
         if (option is null)
-            throw new ArgumentNullException(paramName, "An option can not be null.");
-        if (string.IsNullOrEmpty(option.Label) || option.Label.Length > SelectOptionBuilder.MaxLabelLength)
-            throw new ArgumentException($"The option label must be 1-{SelectOptionBuilder.MaxLabelLength} characters.", paramName);
-        if (string.IsNullOrEmpty(option.Value) || option.Value.Length > SelectOptionBuilder.MaxValueLength)
-            throw new ArgumentException($"The option value must be 1-{SelectOptionBuilder.MaxValueLength} characters.", paramName);
-        if (option.Description?.Length > SelectOptionBuilder.MaxDescriptionLength)
-            throw new ArgumentException($"The option description can not be longer than {SelectOptionBuilder.MaxDescriptionLength} characters.", paramName);
-    }
-
-    /// <inheritdoc />
-    /// <exception cref="ArgumentException">
-    ///     Thrown when the custom ID is not set, when there are no options, when the minimum number of values is larger
-    ///     than the maximum, when the maximum is larger than the number of options, when the minimum is 0
-    ///     while the select is explicitly required, when more options are selected by default than the maximum
-    ///     allows, or when option values are not unique.
-    /// </exception>
-    public IDiscordComponent Build()
-    {
-        if (string.IsNullOrEmpty(_customId))
-            throw new ArgumentException("Custom ID must be set.");
-        if (_options.Count == 0)
-            throw new ArgumentException("A string select must have at least 1 option.");
-
-        var effectiveMin = _minValues ?? DefaultValueCount;
-        var effectiveMax = _maxValues ?? DefaultValueCount;
-        if (effectiveMin > effectiveMax)
-            throw new ArgumentException($"The minimum number of values ({effectiveMin}) can not be larger than the maximum number of values ({effectiveMax}).");
-        if (effectiveMax > _options.Count)
-            throw new ArgumentException($"The maximum number of values ({effectiveMax}) can not be larger than the number of options ({_options.Count}).");
-        if (effectiveMin == 0 && _required == true)
-            throw new ArgumentException("The minimum number of values can not be 0 when the string select is required.");
-
-        var defaultCount = _options.Count(option => option.Default == true);
-        if (defaultCount > effectiveMax)
-            throw new ArgumentException($"{defaultCount} options are selected by default, but the maximum number of values is {effectiveMax}.");
-
-        var duplicateValue = _options.GroupBy(option => option.Value).FirstOrDefault(group => group.Count() > 1);
-        if (duplicateValue is not null)
-            throw new ArgumentException($"The option value '{duplicateValue.Key}' is used more than once.");
-
-        return new DiscordComponent
         {
-            Id = Id,
-            Type = DiscordComponentType.StringSelect,
-            CustomId = _customId,
-            SelectOptions = _options.ToList(),
-            Placeholder = _placeholder,
-            MinValues = _minValues,
-            MaxValues = _maxValues,
-            Required = _required,
-            Disabled = _disabled
-        };
+            throw new ArgumentNullException(paramName, "An option can not be null.");
+        }
+
+        if (string.IsNullOrEmpty(option.Label) || option.Label.Length > SelectOptionBuilder.MaxLabelLength)
+        {
+            throw new ArgumentException($"The option label must be 1-{SelectOptionBuilder.MaxLabelLength} characters.", paramName);
+        }
+
+        if (string.IsNullOrEmpty(option.Value) || option.Value.Length > SelectOptionBuilder.MaxValueLength)
+        {
+            throw new ArgumentException($"The option value must be 1-{SelectOptionBuilder.MaxValueLength} characters.", paramName);
+        }
+
+        if (option.Description?.Length > SelectOptionBuilder.MaxDescriptionLength)
+        {
+            throw new ArgumentException($"The option description can not be longer than {SelectOptionBuilder.MaxDescriptionLength} characters.", paramName);
+        }
     }
 }

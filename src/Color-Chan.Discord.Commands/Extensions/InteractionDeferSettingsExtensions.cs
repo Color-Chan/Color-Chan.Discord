@@ -28,7 +28,10 @@ public static class InteractionDeferSettingsExtensions
             _ => throw new ArgumentOutOfRangeException(nameof(settings), settings.Mode, "Unknown interaction defer mode.")
         };
 
-        if (callbackType is null) return null;
+        if (callbackType is null)
+        {
+            return null;
+        }
 
         return new DiscordInteractionResponseData
         {

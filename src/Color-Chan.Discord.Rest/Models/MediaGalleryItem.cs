@@ -8,14 +8,14 @@ namespace Color_Chan.Discord.Rest.Models;
 public class MediaGalleryItem : IMediaGalleryItem
 {
     /// <summary>
-    ///     Initializes a new instance of the <see cref="MediaGalleryItem"/> class.
+    ///     Initializes a new instance of the <see cref="MediaGalleryItem" /> class.
     /// </summary>
     public MediaGalleryItem()
     {
     }
 
     /// <summary>
-    ///     Initializes a new instance of the <see cref="MediaGalleryItem"/> class with the specified data model.
+    ///     Initializes a new instance of the <see cref="MediaGalleryItem" /> class with the specified data model.
     /// </summary>
     /// <param name="data">The data model to initialize the item with.</param>
     /// <exception cref="ArgumentNullException">Thrown when the media in the data model is null.</exception>

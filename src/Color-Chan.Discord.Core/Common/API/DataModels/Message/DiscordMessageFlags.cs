@@ -80,5 +80,5 @@ public enum DiscordMessageFlags
     /// <summary>
     ///     Allows you to create fully component-driven messages.
     /// </summary>
-    IsComponentV2 = 1 << 15,
+    IsComponentV2 = 1 << 15
 }
