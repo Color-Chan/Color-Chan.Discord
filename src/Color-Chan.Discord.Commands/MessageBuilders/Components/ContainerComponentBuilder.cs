@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -54,15 +54,16 @@ public class ContainerComponentBuilder : BaseLayoutComponentBuilder<ContainerCom
         var subComponents = SubComponentBuilders.Select(subComponentBuilder => subComponentBuilder.Build()).ToList();
         if (subComponents.Any(subComponent =>
                 subComponent.Type is not (
-                    DiscordComponentType.ActionRow or
-                    DiscordComponentType.TextDisplay or
-                    DiscordComponentType.Section or
-                    DiscordComponentType.MediaGallery or
-                    DiscordComponentType.Separator or
-                    DiscordComponentType.File)
+                    DiscordComponentType.ActionRow
+                    or DiscordComponentType.TextDisplay
+                    or DiscordComponentType.Section
+                    or DiscordComponentType.MediaGallery
+                    or DiscordComponentType.Separator
+                    or DiscordComponentType.File
+                    or DiscordComponentType.Collapsible)
             ))
         {
-            throw new InvalidEnumArgumentException("Container components can only contain ActionRow, TextDisplay, Section, MediaGallery, Separator, or File components.");
+            throw new InvalidEnumArgumentException("Container components can only contain ActionRow, TextDisplay, Section, MediaGallery, Separator, File, or Collapsible components.");
         }
 
         return new DiscordComponent

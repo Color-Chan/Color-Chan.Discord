@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.Models;
 
@@ -19,7 +19,7 @@ public class MediaGalleryItem : IMediaGalleryItem
     /// </summary>
     /// <param name="data">The data model to initialize the item with.</param>
     /// <exception cref="ArgumentNullException">Thrown when the media in the data model is null.</exception>
-    public MediaGalleryItem(MediaGalleryItemData data)
+    public MediaGalleryItem(DiscordComponentItemData data)
     {
         Media = data.Media is not null ? new DiscordUnfurledMediaItem { Url = data.Media.Url } : throw new ArgumentNullException(nameof(data.Media), "Media cannot be null.");
         Description = data.Description;
@@ -36,9 +36,9 @@ public class MediaGalleryItem : IMediaGalleryItem
     public bool? Spoiler { get; init; }
 
     /// <inheritdoc />
-    public MediaGalleryItemData ToDataModel()
+    public DiscordComponentItemData ToDataModel()
     {
-        return new MediaGalleryItemData
+        return new DiscordComponentItemData
         {
             Media = Media.ToDataModel(),
             Description = Description,

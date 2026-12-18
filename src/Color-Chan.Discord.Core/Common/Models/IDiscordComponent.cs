@@ -33,6 +33,11 @@ public interface IDiscordComponent
     DiscordButtonStyle? ButtonStyle { get; init; }
 
     /// <summary>
+    ///     The style of a menu action item. Defaults to <see cref="DiscordMenuActionItemStyle.Default" />.
+    /// </summary>
+    DiscordMenuActionItemStyle? MenuActionItemStyle { get; init; }
+
+    /// <summary>
     ///     Text that appears on the button, max 80 characters.
     /// </summary>
     string? Label { get; init; }
@@ -60,7 +65,7 @@ public interface IDiscordComponent
     /// <summary>
     ///     The choices in the select, max 25.
     /// </summary>
-    public List<IDiscordSelectOption>? SelectOptions { get; init; }
+    List<IDiscordSelectOption>? SelectOptions { get; init; }
 
     /// <summary>
     ///     The users, roles or channels pre-selected in a user, role, mentionable or channel select. The number of
@@ -71,17 +76,17 @@ public interface IDiscordComponent
     /// <summary>
     ///     Custom placeholder text if nothing is selected, max 100 characters.
     /// </summary>
-    public string? Placeholder { get; init; }
+    string? Placeholder { get; init; }
 
     /// <summary>
     ///     The minimum number of items that must be chosen; default 1, min 0, max 25.
     /// </summary>
-    public int? MinValues { get; init; }
+    int? MinValues { get; init; }
 
     /// <summary>
     ///     The maximum number of items that can be chosen; default 1, max 25.
     /// </summary>
-    public int? MaxValues { get; init; }
+    int? MaxValues { get; init; }
 
     /// <summary>
     ///     Identifier for a purchasable SKU, only available when using premium-style buttons.
@@ -94,7 +99,7 @@ public interface IDiscordComponent
     string? Content { get; init; }
 
     /// <summary>
-    ///     A thumbnail or a button component, with a future possibility of adding more compatible components.
+    ///     The accessory of a section: a button, a thumbnail or an overflow menu.
     /// </summary>
     IDiscordComponent? Accessory { get; init; }
 
@@ -109,9 +114,22 @@ public interface IDiscordComponent
     bool? Spoiler { get; init; }
 
     /// <summary>
-    ///     The items in the media gallery, such as images or videos.
+    ///     The items in a media gallery, such as images or videos. Only set for
+    ///     <see cref="DiscordComponentType.MediaGallery" /> components.
     /// </summary>
-    IEnumerable<IMediaGalleryItem>? Items { get; init; }
+    IEnumerable<IMediaGalleryItem>? MediaGalleryItems { get; init; }
+
+    /// <summary>
+    ///     The items of a collapsible that the user can expand and collapse, 1 to 10. Only set for
+    ///     <see cref="DiscordComponentType.Collapsible" /> components.
+    /// </summary>
+    IEnumerable<IDiscordCollapsibleItem>? CollapsibleItems { get; init; }
+
+    /// <summary>
+    ///     The groups of menu action items in an overflow menu, 1 to 8 groups with at most 8 items in total. Only set
+    ///     for <see cref="DiscordComponentType.OverflowMenu" /> components.
+    /// </summary>
+    IEnumerable<IDiscordOverflowMenuGroup>? Groups { get; init; }
 
     /// <summary>
     ///     A list of child components.

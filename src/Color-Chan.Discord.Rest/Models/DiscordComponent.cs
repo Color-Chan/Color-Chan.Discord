@@ -26,8 +26,9 @@ public record DiscordComponent : IDiscordComponent
     {
         Id = data.Id;
         Type = data.Type;
-        // Buttons and text inputs share the style field, only expose it as the enum of the component type.
+        // Buttons, text inputs and menu action items share the style field, only expose it as the enum of the component type.
         ButtonStyle = data.Type == DiscordComponentType.Button ? data.ButtonStyle : null;
+        MenuActionItemStyle = data.Type == DiscordComponentType.MenuActionItem ? data.MenuActionItemStyle : null;
         Label = data.Label;
         Emoji = data.Emoji is not null ? new DiscordEmoji(data.Emoji) : null;
         CustomId = data.CustomId;
@@ -45,7 +46,14 @@ public record DiscordComponent : IDiscordComponent
         Accessory = data.Accessory is not null ? new DiscordComponent(data.Accessory) : null;
         SelectOptions = data.SelectOptions?.Select(selectData => new DiscordSelectOption(selectData)).Cast<IDiscordSelectOption>().ToList();
         DefaultValues = data.DefaultValues?.Select(valueData => new DiscordSelectDefaultValue(valueData)).Cast<IDiscordSelectDefaultValue>().ToList();
-        Items = data.Items?.Select(itemData => new MediaGalleryItem(itemData)).Cast<IMediaGalleryItem>().ToList();
+        // Media galleries and collapsibles share the items field, only expose it as the item type of the component type.
+        MediaGalleryItems = data.Type == DiscordComponentType.MediaGallery
+            ? data.Items?.Select(itemData => new MediaGalleryItem(itemData)).Cast<IMediaGalleryItem>().ToList()
+            : null;
+        CollapsibleItems = data.Type == DiscordComponentType.Collapsible
+            ? data.Items?.Select(itemData => new DiscordCollapsibleItem(itemData)).Cast<IDiscordCollapsibleItem>().ToList()
+            : null;
+        Groups = data.Groups?.Select(groupData => new DiscordOverflowMenuGroup(groupData)).Cast<IDiscordOverflowMenuGroup>().ToList();
         AccentColor = data.AccentColor;
         Spacing = data.Spacing;
         Divider = data.Divider;
@@ -73,6 +81,9 @@ public record DiscordComponent : IDiscordComponent
 
     /// <inheritdoc />
     public DiscordButtonStyle? ButtonStyle { get; init; }
+
+    /// <inheritdoc />
+    public DiscordMenuActionItemStyle? MenuActionItemStyle { get; init; }
 
     /// <inheritdoc />
     public string? Label { get; init; }
@@ -114,7 +125,13 @@ public record DiscordComponent : IDiscordComponent
     public bool? Spoiler { get; init; }
 
     /// <inheritdoc />
-    public IEnumerable<IMediaGalleryItem>? Items { get; init; }
+    public IEnumerable<IMediaGalleryItem>? MediaGalleryItems { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<IDiscordCollapsibleItem>? CollapsibleItems { get; init; }
+
+    /// <inheritdoc />
+    public IEnumerable<IDiscordOverflowMenuGroup>? Groups { get; init; }
 
     /// <inheritdoc />
     public IEnumerable<IDiscordComponent>? ChildComponents { get; init; }
@@ -166,7 +183,7 @@ public record DiscordComponent : IDiscordComponent
             Label = Label,
             Type = Type,
             Url = Url,
-            Style = (int?)ButtonStyle ?? (int?)TextInputStyle,
+            Style = (int?)ButtonStyle ?? (int?)TextInputStyle ?? (int?)MenuActionItemStyle,
             Component = Component?.ToDataModel(),
             MinLength = MinLength,
             MaxLength = MaxLength,
@@ -187,7 +204,8 @@ public record DiscordComponent : IDiscordComponent
             Description = Description,
             Spoiler = Spoiler,
             Media = Media?.ToDataModel(),
-            Items = Items?.Select(item => item.ToDataModel()).ToList(),
+            Items = MediaGalleryItems?.Select(item => item.ToDataModel()).ToList() ?? CollapsibleItems?.Select(item => item.ToDataModel()).ToList(),
+            Groups = Groups?.Select(group => group.ToDataModel()).ToList(),
             AccentColor = AccentColor,
             Spacing = Spacing,
             Divider = Divider

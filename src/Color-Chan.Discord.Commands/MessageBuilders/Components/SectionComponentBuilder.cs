@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.ComponentModel;
 using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.Models;
@@ -19,7 +20,7 @@ public class SectionComponentBuilder : BaseLayoutComponentBuilder<SectionCompone
         SubComponentBuilders.Add(subComponentBuilder);
         return this;
     }
-    
+
     /// <summary>
     ///     Adds a component accessory to the section component.
     /// </summary>
@@ -42,18 +43,30 @@ public class SectionComponentBuilder : BaseLayoutComponentBuilder<SectionCompone
     /// <returns>
     ///     The build <see cref="IDiscordComponent"/> <see cref="DiscordComponentType.Section"/> component.
     /// </returns>
+    /// <exception cref="InvalidOperationException">Thrown when the section has no sub-components.</exception>
+    /// <exception cref="InvalidEnumArgumentException">
+    ///     Thrown when the accessory is not a <see cref="DiscordComponentType.Button" />,
+    ///     <see cref="DiscordComponentType.Thumbnail" /> or <see cref="DiscordComponentType.OverflowMenu" />.
+    /// </exception>
     public override IDiscordComponent Build()
     {
         if (SubComponentBuilders.Count == 0)
         {
             throw new InvalidOperationException("Section components must have at least one sub-component.");
         }
-        
+
+        var accessory = _accessory?.Build();
+        if (accessory is not null &&
+            accessory.Type is not (DiscordComponentType.Button or DiscordComponentType.Thumbnail or DiscordComponentType.OverflowMenu))
+        {
+            throw new InvalidEnumArgumentException("Section accessories can only be a Button, Thumbnail, or OverflowMenu component.");
+        }
+
         return new DiscordComponent
         {
             Id = Id,
             Type = DiscordComponentType.Section,
-            Accessory = _accessory?.Build(),
+            Accessory = accessory,
             ChildComponents = SubComponentBuilders.Select(subComponentBuilder => subComponentBuilder.Build()).ToList()
         };
     }

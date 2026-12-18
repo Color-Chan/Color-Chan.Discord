@@ -26,8 +26,9 @@ public record DiscordComponentData
     public bool? Disabled { get; init; }
 
     /// <summary>
-    ///     The raw style of the component. Buttons and text inputs both send their style in this field, use
-    ///     <see cref="ButtonStyle" /> or <see cref="TextInputStyle" /> to read it as the matching enum.
+    ///     The raw style of the component. Buttons, text inputs and menu action items all send their style in this
+    ///     field, use <see cref="ButtonStyle" />, <see cref="TextInputStyle" /> or <see cref="MenuActionItemStyle" /> to
+    ///     read it as the matching enum.
     /// </summary>
     [JsonPropertyName("style")]
     public int? Style { get; init; }
@@ -45,6 +46,14 @@ public record DiscordComponentData
     public DiscordTextInputStyle? TextInputStyle
     {
         get => (DiscordTextInputStyle?)Style;
+        init => Style = (int?)value;
+    }
+
+    /// <inheritdoc cref="IDiscordComponent.MenuActionItemStyle" />
+    [JsonIgnore]
+    public DiscordMenuActionItemStyle? MenuActionItemStyle
+    {
+        get => (DiscordMenuActionItemStyle?)Style;
         init => Style = (int?)value;
     }
 
@@ -96,9 +105,17 @@ public record DiscordComponentData
     [JsonPropertyName("spoiler")]
     public bool? Spoiler { get; init; }
 
-    /// <inheritdoc cref="IDiscordComponent.Items" />
+    /// <summary>
+    ///     The raw items of the component. Media galleries and collapsibles both send their items in this field, use
+    ///     <see cref="IDiscordComponent.MediaGalleryItems" /> or <see cref="IDiscordComponent.CollapsibleItems" /> to
+    ///     read them as the matching item type.
+    /// </summary>
     [JsonPropertyName("items")]
-    public IEnumerable<MediaGalleryItemData>? Items { get; init; }
+    public IEnumerable<DiscordComponentItemData>? Items { get; init; }
+
+    /// <inheritdoc cref="IDiscordComponent.Groups" />
+    [JsonPropertyName("groups")]
+    public IEnumerable<DiscordOverflowMenuGroupData>? Groups { get; init; }
 
     /// <inheritdoc cref="IDiscordComponent.Media" />
     [JsonPropertyName("media")]

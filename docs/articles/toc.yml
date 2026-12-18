@@ -1,5 +1,7 @@
-- name: Modals
+﻿- name: Modals
   href: modals.md
+- name: Collapsibles and overflow menus
+  href: components.md
 - name: Rate limits
   href: rate-limits.md
 - name: Migration

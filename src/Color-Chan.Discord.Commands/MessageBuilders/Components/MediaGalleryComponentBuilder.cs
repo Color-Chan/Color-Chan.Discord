@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.Models;
@@ -55,7 +55,7 @@ public class MediaGalleryComponentBuilder : BaseComponentBuilder<MediaGalleryCom
         {
             Id = Id,
             Type = DiscordComponentType.MediaGallery,
-            Items = Items
+            MediaGalleryItems = Items
         };
     }
 }
