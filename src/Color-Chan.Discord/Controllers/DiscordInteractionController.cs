@@ -1,6 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Color_Chan.Discord.Commands.InteractionHandlers;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
+using Color_Chan.Discord.Filters;
 using Color_Chan.Discord.Parsers.Interfaces;
 using Color_Chan.Discord.Rest.Models.Interaction;
 using Color_Chan.Discord.Services;
@@ -57,6 +58,7 @@ public class DiscordInteractionController : ControllerBase
     /// </returns>
     [AllowAnonymous]
     [HttpPost("interaction")]
+    [TypeFilter(typeof(InteractionBodySizeFilter))]
     public async Task<ActionResult> HandleInteractionRequestAsync()
     {
         if (!await _signatureValidator.IsValidAsync(Request).ConfigureAwait(false))
