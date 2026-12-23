@@ -15,7 +15,8 @@ public interface IInteractionRequirementBuildService
     /// </summary>
     /// <param name="command">
     ///     The command method that will be used to find the <see cref="InteractionRequirementAttribute" />
-    ///     s.
+    ///     s. Retrieve it from the module that is registered, so the attributes on that module are included when the
+    ///     method is inherited.
     /// </param>
     /// <returns>
     ///     A <see cref="IEnumerable{T}" /> of <see cref="InteractionRequirementAttribute" /> for the given

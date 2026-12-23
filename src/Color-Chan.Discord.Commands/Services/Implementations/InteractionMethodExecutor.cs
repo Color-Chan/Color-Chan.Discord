@@ -145,10 +145,11 @@ public class InteractionMethodExecutor : IInteractionMethodExecutor
 
     private static IInteractionModule CreateModule(IServiceProvider serviceProvider, MemberInfo method)
     {
-        var factory = ModuleFactories.GetOrAdd(method.DeclaringType!, CreateModuleFactory);
+        // The reflected type is the module that is registered, the declaring type can be one of its base classes.
+        var factory = ModuleFactories.GetOrAdd(method.ReflectedType!, CreateModuleFactory);
         if (factory(serviceProvider, null) is not IInteractionModule instance)
         {
-            throw new ModuleCastNullReferenceException($"Failed to cast {method.DeclaringType?.Name} to {nameof(IInteractionModule)}");
+            throw new ModuleCastNullReferenceException($"Failed to cast {method.ReflectedType?.Name} to {nameof(IInteractionModule)}");
         }
 
         return instance;

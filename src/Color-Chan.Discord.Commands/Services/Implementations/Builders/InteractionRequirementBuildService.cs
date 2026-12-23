@@ -25,7 +25,8 @@ public class InteractionRequirementBuildService : IInteractionRequirementBuildSe
     {
         var attributes = new List<InteractionRequirementAttribute>();
 
-        var parentAttributes = command.DeclaringType?.GetCustomAttributes<InteractionRequirementAttribute>();
+        // The reflected type is the module that is registered, the declaring type can be one of its base classes.
+        var parentAttributes = command.ReflectedType?.GetCustomAttributes<InteractionRequirementAttribute>();
         if (parentAttributes != null)
         {
             attributes.AddRange(parentAttributes);

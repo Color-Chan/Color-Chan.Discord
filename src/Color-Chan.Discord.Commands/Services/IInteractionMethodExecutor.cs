@@ -16,8 +16,8 @@ namespace Color_Chan.Discord.Commands.Services;
 public interface IInteractionMethodExecutor
 {
     /// <summary>
-    ///     Creates the <see cref="IInteractionModule" /> that declares <paramref name="method" />, sets its context,
-    ///     runs the <paramref name="requirements" /> and then invokes the method.
+    ///     Creates the <see cref="IInteractionModule" /> that <paramref name="method" /> was retrieved from, sets its
+    ///     context, runs the <paramref name="requirements" /> and then invokes the method.
     /// </summary>
     /// <param name="method">The interaction method to execute.</param>
     /// <param name="args">The arguments for <paramref name="method" />, or null when it has no parameters.</param>
