@@ -1,0 +1,15 @@
+﻿{
+  "name": "Guild name",
+  "icon": null,
+  "afk_channel_id": "99999999999",
+  "afk_timeout": 300,
+  "verification_level": 1,
+  "default_message_notifications": null,
+  "features": [
+    "COMMUNITY"
+  ],
+  "system_channel_id": null,
+  "system_channel_flags": 1,
+  "description": null,
+  "preferred_locale": "en-US"
+}

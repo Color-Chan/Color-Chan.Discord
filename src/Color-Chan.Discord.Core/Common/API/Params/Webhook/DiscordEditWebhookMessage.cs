@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Embed;
 using Color_Chan.Discord.Core.Common.API.DataModels.Message;
+using Color_Chan.Discord.Core.Common.Models;
 
 namespace Color_Chan.Discord.Core.Common.API.Params.Webhook;
 
@@ -13,16 +14,18 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Webhook;
 public record DiscordEditWebhookMessage
 {
     /// <summary>
-    ///     Contents of the message.
+    ///     Contents of the message, set to null to clear it.
     /// </summary>
     [JsonPropertyName("content")]
-    public string? Content { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<string?> Content { get; set; }
 
     /// <summary>
-    ///     Any embedded content.
+    ///     Any embedded content, set to null to clear it.
     /// </summary>
     [JsonPropertyName("embeds")]
-    public IEnumerable<DiscordEmbedData>? Embeds { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<IEnumerable<DiscordEmbedData>?> Embeds { get; set; }
 
     /// <summary>
     ///     Allowed mentions object.

@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Embed;
 using Color_Chan.Discord.Core.Common.API.DataModels.Message;
+using Color_Chan.Discord.Core.Common.Models;
 
 namespace Color_Chan.Discord.Core.Common.API.Params.Channel;
 
@@ -14,22 +15,22 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Channel;
 public class DiscordEditChannelMessage
 {
     /// <summary>
-    ///     The message contents (up to 2000 characters).
+    ///     The message contents (up to 2000 characters), set to null to clear it.
     /// </summary>
     [JsonPropertyName("content")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
-    public string? Content { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<string?> Content { get; set; }
 
     // Todo: implemented file content support.
     // [JsonPropertyName("file")]
     // public file file { get; set; }
 
     /// <summary>
-    ///     Embedded rich content (up to 6000 characters).
+    ///     Embedded rich content (up to 6000 characters), set to null to clear it.
     /// </summary>
     [JsonPropertyName("embeds")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]
-    public IEnumerable<DiscordEmbedData>? Embeds { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<IEnumerable<DiscordEmbedData>?> Embeds { get; set; }
 
     /// <summary>
     ///     Embedded rich content.

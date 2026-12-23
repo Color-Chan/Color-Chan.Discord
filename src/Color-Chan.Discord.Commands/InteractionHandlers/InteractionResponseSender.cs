@@ -101,12 +101,21 @@ public class InteractionResponseSender : IInteractionResponseSender
         var responseData = response.Data?.ToDataModel();
         var editResponse = new DiscordEditWebhookMessage
         {
-            Content = responseData?.Content,
-            Embeds = responseData?.Embeds,
             Components = responseData?.Components,
             AllowedMentions = responseData?.AllowedMentions,
             Flags = responseData?.Flags
         };
+
+        // Null would clear the content and embeds of the original response.
+        if (responseData?.Content is not null)
+        {
+            editResponse.Content = responseData.Content;
+        }
+
+        if (responseData?.Embeds is not null)
+        {
+            editResponse.Embeds = new(responseData.Embeds);
+        }
 
         _logger.LogDebug("Interaction {Id} : Editing original interaction response", interaction.Id);
         var editResult = await _restApplication.EditOriginalInteractionResponseAsync(_discordTokens.ApplicationId, interaction.Token, editResponse).ConfigureAwait(false);
