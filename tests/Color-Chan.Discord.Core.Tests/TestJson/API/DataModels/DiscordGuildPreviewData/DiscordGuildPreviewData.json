@@ -4,8 +4,11 @@
   "icon": "aaaaaaaaaaaaa",
   "splash": "aaaaaaaaaaaaa",
   "discovery_splash": "aaaaaaaaaaaaa",
-  "roles": [],
   "emojis": [],
+  "features": [
+    "DISCOVERABLE",
+    "COMMUNITY"
+  ],
   "approximate_member_count": 123,
   "approximate_presence_count": 123,
   "description": "aaaaaaaaaaaaa"

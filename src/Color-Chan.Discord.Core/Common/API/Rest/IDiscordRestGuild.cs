@@ -43,8 +43,7 @@ public interface IDiscordRestGuild
     ///     Get a preview of a guild.
     /// </summary>
     /// <remarks>
-    ///     If the user is not in the guild, then the guild must be lurkable (it must be Discoverable or have a live public
-    ///     stage).
+    ///     If the bot is not in the guild, then the guild must be discoverable.
     /// </remarks>
     /// <param name="guildId">the guild id.</param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>

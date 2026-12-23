@@ -27,13 +27,13 @@ public class DiscordGuildPreviewData
     [JsonPropertyName("discovery_splash")]
     public string? DiscoverySplash { get; init; }
 
-    /// <inheritdoc cref="IDiscordGuildPreview.Roles" />
-    [JsonPropertyName("roles")]
-    public IEnumerable<DiscordGuildRoleData> Roles { get; init; } = new List<DiscordGuildRoleData>();
-
     /// <inheritdoc cref="IDiscordGuildPreview.Emojis" />
     [JsonPropertyName("emojis")]
     public IEnumerable<DiscordEmojiData> Emojis { get; init; } = new List<DiscordEmojiData>();
+
+    /// <inheritdoc cref="IDiscordGuildPreview.Features" />
+    [JsonPropertyName("features")]
+    public IEnumerable<DiscordGuildFeature> Features { get; init; } = new List<DiscordGuildFeature>();
 
     /// <inheritdoc cref="IDiscordGuildPreview.ApproximateMemberCount" />
     [JsonPropertyName("approximate_member_count")]

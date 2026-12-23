@@ -68,7 +68,7 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
     /// <inheritdoc />
     public virtual async Task<Result<IDiscordGuildPreview>> GetGuildPreviewAsync(ulong guildId, CancellationToken ct = default)
     {
-        var endpoint = $"guilds/{guildId.ToString()}";
+        var endpoint = $"guilds/{guildId.ToString()}/preview";
         var result = await HttpClient.GetAsync<DiscordGuildPreviewData>(endpoint, ct: ct).ConfigureAwait(false);
         return ApiResultConverters.ConvertResult(result);
     }

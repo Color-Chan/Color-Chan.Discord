@@ -15,5 +15,10 @@ public enum DiscordApplicationCommandPermissionsType
     /// <summary>
     ///     Requires a specific user.
     /// </summary>
-    User = 2
+    User = 2,
+
+    /// <summary>
+    ///     Requires a specific channel.
+    /// </summary>
+    Channel = 3
 }

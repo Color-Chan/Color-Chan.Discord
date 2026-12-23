@@ -285,10 +285,10 @@ public interface IDiscordRestApplication
     /// <param name="commandId">The id of the command.</param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
-    ///     The <see cref="Result{T}" /> of <see cref="IReadOnlyList{T}" /> of
-    ///     <see cref="IDiscordGuildApplicationCommandPermissions" /> with the request results.
+    ///     The <see cref="Result{T}" /> of <see cref="IDiscordGuildApplicationCommandPermissions" /> with the request
+    ///     results.
     /// </returns>
-    Task<Result<IReadOnlyList<IDiscordGuildApplicationCommandPermissions>>> GetGuildApplicationCommandPermissionsAsync(
+    Task<Result<IDiscordGuildApplicationCommandPermissions>> GetGuildApplicationCommandPermissionsAsync(
         ulong applicationId,
         ulong guildId,
         ulong commandId,
