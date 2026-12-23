@@ -17,17 +17,18 @@ public static class InteractionContextExtensions
     /// <returns>
     ///     A <see cref="bool" /> indicating if the <paramref name="skuId" /> is active.
     /// </returns>
+    /// <remarks>
+    ///     An entitlement without a start or end date is not limited on that side. Deleted and consumed entitlements are
+    ///     never active.
+    /// </remarks>
     public static bool HasActiveEntitlement(this IInteractionContext context, ulong skuId)
     {
         var now = DateTimeOffset.UtcNow;
-        return context.Entitlements.Any(x => (x.SkuId == skuId &&
-                                              x.SubscriptionId is null) ||
-                                             (
-                                                 x.StartsAt is not null &&
-                                                 x.StartsAt <= now &&
-                                                 x.EndsAt is not null &&
-                                                 x.EndsAt >= now
-                                             )
+        return context.Entitlements.Any(x => x.SkuId == skuId &&
+                                             !x.Deleted &&
+                                             !x.Consumed &&
+                                             (x.StartsAt is null || x.StartsAt <= now) &&
+                                             (x.EndsAt is null || x.EndsAt >= now)
         );
     }
 }
