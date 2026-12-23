@@ -23,7 +23,7 @@ public class DiscordConnection : IDiscordConnection
     }
 
     /// <inheritdoc cref="IDiscordConnection.Id" />
-    public ulong Id { get; set; }
+    public string Id { get; set; }
 
     /// <inheritdoc cref="IDiscordConnection.Name" />
     public string Name { get; set; } = null!;

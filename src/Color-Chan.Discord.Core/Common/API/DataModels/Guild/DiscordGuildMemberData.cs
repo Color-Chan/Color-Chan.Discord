@@ -22,7 +22,7 @@ public record DiscordGuildMemberData
 
     /// <inheritdoc cref="IDiscordGuildMember.JoinedAt" />
     [JsonPropertyName("joined_at")]
-    public DateTimeOffset JoinedAt { get; init; }
+    public DateTimeOffset? JoinedAt { get; init; }
 
     /// <inheritdoc cref="IDiscordGuildMember.PremiumSince" />
     [JsonPropertyName("premium_since")]

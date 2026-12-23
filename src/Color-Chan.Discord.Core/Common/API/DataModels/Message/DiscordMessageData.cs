@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Color_Chan.Discord.Core.Common.API.Converters;
 using Color_Chan.Discord.Core.Common.API.DataModels.Embed;
 using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
 using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
@@ -61,7 +62,7 @@ public record DiscordMessageData
 
     /// <inheritdoc cref="IDiscordMessage.MentionsChannel" />
     [JsonPropertyName("mention_channels")]
-    public IEnumerable<ulong>? MentionsChannel { get; init; }
+    public IEnumerable<DiscordChannelMentionData>? MentionsChannel { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Attachments" />
     [JsonPropertyName("attachments")]
@@ -77,6 +78,7 @@ public record DiscordMessageData
 
     /// <inheritdoc cref="IDiscordMessage.Nonce" />
     [JsonPropertyName("nonce")]
+    [JsonConverter(typeof(DiscordNonceConverter))]
     public string? Nonce { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.IsPinned" />
@@ -96,7 +98,7 @@ public record DiscordMessageData
     public DiscordMessageActivityData? Activity { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Application" />
-    [JsonPropertyName("Application")]
+    [JsonPropertyName("application")]
     public DiscordApplicationData? Application { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.ApplicationId" />
@@ -108,7 +110,7 @@ public record DiscordMessageData
     public DiscordMessageReferenceData? ReferenceMessage { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Flags" />
-    [JsonPropertyName("lags")]
+    [JsonPropertyName("flags")]
     public DiscordMessageFlags? Flags { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.ReferencedMessage" />

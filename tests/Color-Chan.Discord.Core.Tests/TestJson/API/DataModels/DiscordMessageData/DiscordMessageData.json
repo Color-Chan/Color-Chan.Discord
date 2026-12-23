@@ -1,0 +1,24 @@
+﻿{
+  "id": "334385199974967042",
+  "channel_id": "290926798999357250",
+  "author": {
+    "id": "53908099506183680",
+    "username": "Mason",
+    "discriminator": "9999",
+    "avatar": "a_bab14f271d565501444b2ca3be944b25"
+  },
+  "content": "Supa Hot",
+  "timestamp": "2017-07-11T17:27:07.299+00:00",
+  "tts": false,
+  "mention_everyone": false,
+  "mentions": [],
+  "mention_roles": [],
+  "attachments": [],
+  "embeds": [],
+  "nonce": "abc-1",
+  "pinned": false,
+  "webhook_id": "223704706495545344",
+  "type": 0,
+  "application_id": "290926798626357999",
+  "flags": 64
+}

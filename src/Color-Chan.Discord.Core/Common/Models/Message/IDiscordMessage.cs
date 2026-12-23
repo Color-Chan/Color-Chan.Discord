@@ -86,7 +86,10 @@ public interface IDiscordMessage
     /// <summary>
     ///     Channels specifically mentioned in this message.
     /// </summary>
-    IEnumerable<ulong>? MentionsChannel { get; set; }
+    /// <remarks>
+    ///     Only set for crossposted messages that mention channels everyone can see.
+    /// </remarks>
+    IEnumerable<IDiscordChannelMention>? MentionsChannel { get; set; }
 
     /// <summary>
     ///     Any attached files.

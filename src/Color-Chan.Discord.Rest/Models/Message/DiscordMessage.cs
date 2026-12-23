@@ -36,7 +36,7 @@ public record DiscordMessage : IDiscordMessage
         MentionEveryone = data.MentionEveryone;
         Mentions = data.Mentions.Select(mentionData => new DiscordUser(mentionData));
         MentionsRoles = data.MentionsRoles;
-        MentionsChannel = data.MentionsChannel;
+        MentionsChannel = data.MentionsChannel?.Select(mentionData => new DiscordChannelMention(mentionData));
         Attachments = data.Attachments.Select(attachmentData => new DiscordAttachment(attachmentData));
         Embeds = data.Embeds.Select(embedData => new DiscordEmbed(embedData));
         Reactions = data.Reactions?.Select(reactionData => new DiscordReaction(reactionData));
@@ -93,7 +93,7 @@ public record DiscordMessage : IDiscordMessage
     public IEnumerable<ulong> MentionsRoles { get; set; } = new List<ulong>();
 
     /// <inheritdoc />
-    public IEnumerable<ulong>? MentionsChannel { get; set; } = new List<ulong>();
+    public IEnumerable<IDiscordChannelMention>? MentionsChannel { get; set; }
 
     /// <inheritdoc />
     public IEnumerable<IDiscordAttachment> Attachments { get; set; }

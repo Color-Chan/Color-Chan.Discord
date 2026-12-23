@@ -20,5 +20,5 @@ public record DiscordMessageReferenceData
 
     /// <inheritdoc cref="IDiscordMessageReference.FailIfNotExists" />
     [JsonPropertyName("fail_if_not_exists")]
-    public ulong? FailIfNotExists { get; init; }
+    public bool? FailIfNotExists { get; init; }
 }

@@ -13,14 +13,17 @@ public record DiscordVoiceState
     /// <summary>
     ///     The guild id this voice state is for.
     /// </summary>
-    [JsonPropertyName("unavailable")]
+    [JsonPropertyName("guild_id")]
     public ulong? GuildId { get; init; }
 
     /// <summary>
     ///     The channel id this user is connected to.
     /// </summary>
+    /// <remarks>
+    ///     Null when the user is not connected to a channel.
+    /// </remarks>
     [JsonPropertyName("channel_id")]
-    public ulong ChannelId { get; init; }
+    public ulong? ChannelId { get; init; }
 
     /// <summary>
     ///     The user id this voice state is for.
@@ -85,6 +88,9 @@ public record DiscordVoiceState
     /// <summary>
     ///     The time at which the user requested to speak.
     /// </summary>
+    /// <remarks>
+    ///     Null when the user has not requested to speak.
+    /// </remarks>
     [JsonPropertyName("request_to_speak_timestamp")]
-    public DateTimeOffset RequestToSpeakTimestamp { get; init; }
+    public DateTimeOffset? RequestToSpeakTimestamp { get; init; }
 }

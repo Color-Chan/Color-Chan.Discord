@@ -6,7 +6,7 @@
   "discovery_splash": "aaaaaaaaaaaaa",
   "owner": true,
   "owner_id": "999999999",
-  "permission": "274877906943",
+  "permissions": "274877906943",
   "region": "en-US",
   "afk_channel_id": "999999999",
   "afk_timeout": 300,

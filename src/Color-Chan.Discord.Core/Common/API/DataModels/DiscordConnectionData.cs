@@ -8,7 +8,7 @@ public class DiscordConnectionData
 {
     /// <inheritdoc cref="IDiscordConnection.Id" />
     [JsonPropertyName("id")]
-    public ulong Id { get; set; }
+    public string Id { get; set; } = null!;
 
     /// <inheritdoc cref="IDiscordConnection.Name" />
     [JsonPropertyName("name")]

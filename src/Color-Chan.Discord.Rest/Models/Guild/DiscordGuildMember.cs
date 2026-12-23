@@ -42,7 +42,7 @@ public record DiscordGuildMember : IDiscordGuildMember
     public IEnumerable<ulong> Roles { get; init; }
 
     /// <inheritdoc />
-    public DateTimeOffset JoinedAt { get; init; }
+    public DateTimeOffset? JoinedAt { get; init; }
 
     /// <inheritdoc />
     public DateTimeOffset? PremiumSince { get; init; }

@@ -24,7 +24,7 @@ public record DiscordEmoji : IDiscordEmoji
     }
 
     /// <inheritdoc />
-    public ulong Id { get; init; }
+    public ulong? Id { get; init; }
 
     /// <inheritdoc />
     public string Name { get; init; } = null!;

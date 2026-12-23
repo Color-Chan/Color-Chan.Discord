@@ -9,7 +9,7 @@ public record DiscordEmojiData
 {
     /// <inheritdoc cref="IDiscordEmoji.Id" />
     [JsonPropertyName("id")]
-    public ulong Id { get; init; }
+    public ulong? Id { get; init; }
 
     /// <inheritdoc cref="IDiscordEmoji.Name" />
     [JsonPropertyName("name")]

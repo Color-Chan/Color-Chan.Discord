@@ -44,7 +44,7 @@ public record DiscordPartialGuildData
     public ulong? OwnerId { get; init; }
 
     /// <inheritdoc cref="IDiscordGuild.CurrentUserPermission" />
-    [JsonPropertyName("permission")]
+    [JsonPropertyName("permissions")]
     public string? CurrentUserPermission { get; init; }
 
     /// <inheritdoc cref="IDiscordGuild.Region" />
