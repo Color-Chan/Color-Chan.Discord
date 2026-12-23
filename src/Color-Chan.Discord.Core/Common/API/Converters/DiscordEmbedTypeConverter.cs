@@ -22,7 +22,10 @@ public class DiscordEmbedTypeConverter : JsonConverter<DiscordEmbedType>
             "gifv" => DiscordEmbedType.Gif,
             "article" => DiscordEmbedType.Article,
             "link" => DiscordEmbedType.Link,
-            _ => throw new ArgumentOutOfRangeException(nameof(value), value, "unknown DiscordEmbedType type")
+            "audio" => DiscordEmbedType.Audio,
+            "poll_result" => DiscordEmbedType.PollResult,
+            "components" => DiscordEmbedType.Components,
+            _ => DiscordEmbedType.Unknown
         };
     }
 
@@ -48,6 +51,18 @@ public class DiscordEmbedTypeConverter : JsonConverter<DiscordEmbedType>
                 break;
             case DiscordEmbedType.Link:
                 writer.WriteStringValue("link");
+                break;
+            case DiscordEmbedType.Audio:
+                writer.WriteStringValue("audio");
+                break;
+            case DiscordEmbedType.PollResult:
+                writer.WriteStringValue("poll_result");
+                break;
+            case DiscordEmbedType.Components:
+                writer.WriteStringValue("components");
+                break;
+            case DiscordEmbedType.Unknown:
+                writer.WriteNullValue();
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(value), value, "unknown DiscordEmbedType type");

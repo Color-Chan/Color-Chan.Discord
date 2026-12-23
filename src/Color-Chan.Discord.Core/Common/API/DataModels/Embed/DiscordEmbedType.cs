@@ -33,5 +33,25 @@ public enum DiscordEmbedType
     /// <summary>
     ///     A link embed.
     /// </summary>
-    Link
+    Link,
+
+    /// <summary>
+    ///     An audio embed.
+    /// </summary>
+    Audio,
+
+    /// <summary>
+    ///     The result of a poll.
+    /// </summary>
+    PollResult,
+
+    /// <summary>
+    ///     A link preview built from discord components.
+    /// </summary>
+    Components,
+
+    /// <summary>
+    ///     An embed type that is not known by the library.
+    /// </summary>
+    Unknown
 }
