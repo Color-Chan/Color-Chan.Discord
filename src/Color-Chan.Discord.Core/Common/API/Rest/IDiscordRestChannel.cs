@@ -258,13 +258,14 @@ public interface IDiscordRestChannel
     /// <param name="channelId">The channel id.</param>
     /// <param name="messageId">The message id of the message where the reaction will be added to.</param>
     /// <param name="emoji">
-    ///     The emoji that will be added to a message, you must encode it in the format name:id with the emoji
-    ///     name and emoji id.
+    ///     The emoji that will be added to a message. Use the emoji itself for a unicode emoji and the format name:id for a
+    ///     custom emoji. Do not URL encode it, the library does that.
     /// </param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
     ///     A <see cref="Result" /> with the request results.
     /// </returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="emoji" /> is empty, "." or "..".</exception>
     Task<Result> CreateReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default);
 
     /// <summary>
@@ -273,13 +274,14 @@ public interface IDiscordRestChannel
     /// <param name="channelId">The channel id.</param>
     /// <param name="messageId">The message id of the message where the reaction will be deleted from.</param>
     /// <param name="emoji">
-    ///     The emoji that will be deleted from the message, you must encode it in the format name:id with the
-    ///     emoji name and emoji id.
+    ///     The emoji that will be deleted from the message. Use the emoji itself for a unicode emoji and the format name:id for a
+    ///     custom emoji. Do not URL encode it, the library does that.
     /// </param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
     ///     A <see cref="Result" /> with the request results.
     /// </returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="emoji" /> is empty, "." or "..".</exception>
     Task<Result> DeleteOwnReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default);
 
     /// <summary>
@@ -288,14 +290,15 @@ public interface IDiscordRestChannel
     /// <param name="channelId">The channel id.</param>
     /// <param name="messageId">The message id of the message where the reaction will be deleted from.</param>
     /// <param name="emoji">
-    ///     The emoji that will be deleted from the message, you must encode it in the format name:id with the
-    ///     emoji name and emoji id.
+    ///     The emoji that will be deleted from the message. Use the emoji itself for a unicode emoji and the format name:id for a
+    ///     custom emoji. Do not URL encode it, the library does that.
     /// </param>
     /// <param name="userId">The user ID of the user that added the reaction.</param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
     ///     A <see cref="Result" /> with the request results.
     /// </returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="emoji" /> is empty, "." or "..".</exception>
     Task<Result> DeleteUserReactionAsync(ulong channelId, ulong messageId, string emoji, ulong userId, CancellationToken ct = default);
 
     /// <summary>
@@ -304,12 +307,13 @@ public interface IDiscordRestChannel
     /// <param name="channelId">The channel id.</param>
     /// <param name="messageId">The message id of the message where the reactions will be deleted from.</param>
     /// <param name="emoji">
-    ///     The emoji that will be deleted from the message, you must encode it in the format name:id with the
-    ///     emoji name and emoji id.
+    ///     The emoji that will be deleted from the message. Use the emoji itself for a unicode emoji and the format name:id for a
+    ///     custom emoji. Do not URL encode it, the library does that.
     /// </param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
     ///     A <see cref="Result" /> with the request results.
     /// </returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="emoji" /> is empty, "." or "..".</exception>
     Task<Result> DeleteAllReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default);
 }

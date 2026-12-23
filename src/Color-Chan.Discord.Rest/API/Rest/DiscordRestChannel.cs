@@ -197,21 +197,21 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
     /// <inheritdoc />
     public virtual async Task<Result> CreateReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default)
     {
-        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{emoji}/@me";
+        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{EncodeEmoji(emoji)}/@me";
         return await HttpClient.PutAsync(endpoint, ct: ct).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
     public virtual async Task<Result> DeleteOwnReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default)
     {
-        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{emoji}/@me";
+        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{EncodeEmoji(emoji)}/@me";
         return await HttpClient.DeleteAsync(endpoint, ct: ct).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
     public virtual async Task<Result> DeleteUserReactionAsync(ulong channelId, ulong messageId, string emoji, ulong userId, CancellationToken ct = default)
     {
-        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{emoji}/{userId.ToString()}";
+        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{EncodeEmoji(emoji)}/{userId.ToString()}";
         return await HttpClient.DeleteAsync(endpoint, ct: ct).ConfigureAwait(false);
     }
 
@@ -220,8 +220,19 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
     /// <inheritdoc />
     public virtual async Task<Result> DeleteAllReactionAsync(ulong channelId, ulong messageId, string emoji, CancellationToken ct = default)
     {
-        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{emoji}";
+        var endpoint = $"channels/{channelId.ToString()}/messages/{messageId.ToString()}/reactions/{EncodeEmoji(emoji)}";
         return await HttpClient.DeleteAsync(endpoint, ct: ct).ConfigureAwait(false);
+    }
+
+    private static string EncodeEmoji(string emoji)
+    {
+        // Encoding doesn't change dots, and an empty or dot segment would change which endpoint is called.
+        if (emoji is "" or "." or "..")
+        {
+            throw new ArgumentException("The emoji is not valid.", nameof(emoji));
+        }
+
+        return Uri.EscapeDataString(emoji);
     }
 
     #endregion
