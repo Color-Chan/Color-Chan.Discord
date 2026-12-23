@@ -1,0 +1,11 @@
+﻿{
+  "content": null,
+  "embeds": [],
+  "components": [
+    {
+      "type": 10,
+      "content": "text"
+    }
+  ],
+  "flags": 32768
+}

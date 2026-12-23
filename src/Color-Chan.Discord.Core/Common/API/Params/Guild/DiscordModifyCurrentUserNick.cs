@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Color_Chan.Discord.Core.Common.Models;
 
 namespace Color_Chan.Discord.Core.Common.API.Params.Guild;
 
@@ -9,11 +10,12 @@ namespace Color_Chan.Discord.Core.Common.API.Params.Guild;
 public class DiscordModifyCurrentUserNick
 {
     /// <summary>
-    ///     Value to set users nickname to.
+    ///     Value to set users nickname to, set to null to remove the nickname.
     /// </summary>
     /// <remarks>
     ///     Requires MANAGE_NICKNAMES permission
     /// </remarks>
     [JsonPropertyName("nick")]
-    public string? Nick { get; set; } = null!;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<string?> Nick { get; set; }
 }

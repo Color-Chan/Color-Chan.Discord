@@ -16,13 +16,13 @@ public record DiscordCreateGuildRole
     ///     The name of the role. Default is "new role"
     /// </summary>
     [JsonPropertyName("name")]
-    public string Name { get; init; } = null!;
+    public string? Name { get; init; }
 
     /// <summary>
     ///     The bitwise value of the enabled/disabled permissions. Default is @everyone permissions in guild.
     /// </summary>
     [JsonPropertyName("permissions")]
-    public DiscordPermission Permissions { get; init; }
+    public DiscordPermission? Permissions { get; init; }
 
     /// <summary>
     ///     The RGB color value.
@@ -32,23 +32,23 @@ public record DiscordCreateGuildRole
     /// </remarks>
     [JsonPropertyName("color")]
     [Obsolete("Use Colors property instead.")]
-    public Color Color { get; set; }
+    public Color? Color { get; set; }
 
     /// <summary>
     ///     The role's colors.
     /// </summary>
     [JsonPropertyName("colors")]
-    public DiscordGuildRoleColorsData Colors { get; set; } = null!;
+    public DiscordGuildRoleColorsData? Colors { get; set; }
 
     /// <summary>
     ///     Whether the role should be displayed separately in the sidebar. Default: false;
     /// </summary>
     [JsonPropertyName("hoist")]
-    public bool IsHoisted { get; set; }
+    public bool? IsHoisted { get; set; }
 
     /// <summary>
     ///     Whether the role should be mentionable. Default: false;
     /// </summary>
     [JsonPropertyName("mentionable")]
-    public bool Mentionable { get; set; }
+    public bool? Mentionable { get; set; }
 }

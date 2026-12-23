@@ -98,6 +98,34 @@ public class InteractionResponseSenderTests
     }
 
     [Test]
+    public async Task Should_not_clear_content_and_embeds_when_response_does_not_have_them()
+    {
+        // Arrange
+        var response = new InternalInteractionResponse(
+            true,
+            new DiscordInteractionResponse
+            {
+                Type = DiscordInteractionCallbackType.ChannelMessageWithSource,
+                Data = new DiscordInteractionCallback()
+            }
+        );
+
+        // Act
+        await _sender.SendAsync(Interaction, response);
+
+        // Assert
+        _restApplicationMock.Verify(
+            x => x.EditOriginalInteractionResponseAsync(
+                42,
+                "token",
+                It.Is<DiscordEditWebhookMessage>(message => !message.Content.HasValue && !message.Embeds.HasValue),
+                It.IsAny<CancellationToken>()
+            ),
+            Times.Once
+        );
+    }
+
+    [Test]
     public async Task Should_send_nothing_when_acknowledged_without_response()
     {
         var result = await _sender.SendAsync(Interaction, new InternalInteractionResponse(true, null));

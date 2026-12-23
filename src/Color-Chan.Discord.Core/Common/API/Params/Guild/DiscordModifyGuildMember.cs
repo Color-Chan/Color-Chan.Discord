@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Color_Chan.Discord.Core.Common.Models;
 
 namespace Color_Chan.Discord.Core.Common.API.Params.Guild;
 
@@ -17,7 +18,8 @@ public class DiscordModifyGuildMember
     ///     Requires MANAGE_NICKNAMES permission
     /// </remarks>
     [JsonPropertyName("nick")]
-    public string Nick { get; set; } = null!;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<string?> Nick { get; set; }
 
     /// <summary>
     ///     List of role ids the member is assigned
@@ -26,7 +28,8 @@ public class DiscordModifyGuildMember
     ///     Requires MANAGE_ROLES permission
     /// </remarks>
     [JsonPropertyName("roles")]
-    public IEnumerable<ulong> RoleIds { get; set; } = null!;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<IEnumerable<ulong>?> RoleIds { get; set; }
 
     /// <summary>
     ///     Whether the user is muted in voice channels.
@@ -35,7 +38,8 @@ public class DiscordModifyGuildMember
     ///     Requires MUTE_MEMBERS permission
     /// </remarks>
     [JsonPropertyName("mute")]
-    public bool IsMuted { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<bool?> IsMuted { get; set; }
 
     /// <summary>
     ///     Whether the user is deafened in voice channels.
@@ -44,7 +48,8 @@ public class DiscordModifyGuildMember
     ///     Requires DEAFEN_MEMBERS permission
     /// </remarks>
     [JsonPropertyName("deaf")]
-    public bool Deaf { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<bool?> Deaf { get; set; }
 
     /// <summary>
     ///     Id of channel to move user to (if they are connected to voice).
@@ -54,7 +59,8 @@ public class DiscordModifyGuildMember
     ///     Requires MOVE_MEMBERS permission
     /// </remarks>
     [JsonPropertyName("channel_id")]
-    public ulong? ChannelId { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<ulong?> ChannelId { get; set; }
 
     /// <summary>
     ///     When the user's timeout will expire and the user will be able to communicate in the guild again (up to 28 days in
@@ -70,5 +76,6 @@ public class DiscordModifyGuildMember
     ///     </para>
     /// </remarks>
     [JsonPropertyName("communication_disabled_until")]
-    public DateTimeOffset? CommunicationDisabledUntil { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public Optional<DateTimeOffset?> CommunicationDisabledUntil { get; set; }
 }
