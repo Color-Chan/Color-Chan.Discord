@@ -46,6 +46,32 @@ public class DiscordRestChannel : DiscordRestBase, IDiscordRestChannel
         return ConvertResult(result);
     }
 
+    /// <inheritdoc />
+    public virtual async Task<Result<DiscordPermission?>> GetChannelMemberPermissionsAsync(ulong channelId, ulong userId, bool isImplicit = true, CancellationToken ct = default)
+    {
+        var queries = new List<KeyValuePair<string, string>>
+        {
+            new(Constants.Headers.ImplicitQueryName, isImplicit.ToString())
+        };
+
+        var endpoint = $"channels/{channelId.ToString()}/permissions/member/{userId.ToString()}";
+        var result = await HttpClient.GetAsync<DiscordPermissionsData>(endpoint, queries, ct).ConfigureAwait(false);
+        return ApiResultConverters.ConvertResult(result);
+    }
+
+    /// <inheritdoc />
+    public virtual async Task<Result<DiscordPermission?>> GetChannelRolePermissionsAsync(ulong channelId, ulong roleId, bool isImplicit = true, CancellationToken ct = default)
+    {
+        var queries = new List<KeyValuePair<string, string>>
+        {
+            new(Constants.Headers.ImplicitQueryName, isImplicit.ToString())
+        };
+
+        var endpoint = $"channels/{channelId.ToString()}/permissions/role/{roleId.ToString()}";
+        var result = await HttpClient.GetAsync<DiscordPermissionsData>(endpoint, queries, ct).ConfigureAwait(false);
+        return ApiResultConverters.ConvertResult(result);
+    }
+
     private Result<IDiscordChannel> ConvertResult(Result<DiscordChannelData> result)
     {
         if (!result.IsSuccessful || result.Entity is null)

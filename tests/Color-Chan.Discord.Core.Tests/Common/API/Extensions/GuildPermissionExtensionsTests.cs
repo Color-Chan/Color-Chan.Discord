@@ -16,7 +16,7 @@ public class GuildPermissionExtensionsTests
         DiscordPermission.KickMembers |
         DiscordPermission.CreateInstantInvite |
         DiscordPermission.ChangeNickname |
-        DiscordPermission.ManageEmojisAndStickers
+        DiscordPermission.ManageGuildExpressions
     )]
     [TestCase(
         "671088820",
@@ -54,8 +54,8 @@ public class GuildPermissionExtensionsTests
         "120259084800",
         DiscordPermission.Stream |
         DiscordPermission.ManageThreads |
-        DiscordPermission.UsePrivateThreads |
-        DiscordPermission.UsePublicThreads
+        DiscordPermission.CreatePrivateThreads |
+        DiscordPermission.CreatePublicThreads
     )]
     [TestCase(
         "22020096",
@@ -86,7 +86,7 @@ public class GuildPermissionExtensionsTests
         DiscordPermission.KickMembers |
         DiscordPermission.CreateInstantInvite |
         DiscordPermission.ChangeNickname |
-        DiscordPermission.ManageEmojisAndStickers
+        DiscordPermission.ManageGuildExpressions
     )]
     [TestCase(
         "671088820",
@@ -124,8 +124,8 @@ public class GuildPermissionExtensionsTests
         "120259084800",
         DiscordPermission.Stream |
         DiscordPermission.ManageThreads |
-        DiscordPermission.UsePrivateThreads |
-        DiscordPermission.UsePublicThreads
+        DiscordPermission.CreatePrivateThreads |
+        DiscordPermission.CreatePublicThreads
     )]
     [TestCase(
         "22020096",

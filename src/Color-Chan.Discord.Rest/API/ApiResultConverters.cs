@@ -23,6 +23,16 @@ namespace Color_Chan.Discord.Rest.API;
 
 internal static class ApiResultConverters
 {
+    internal static Result<DiscordPermission?> ConvertResult(Result<DiscordPermissionsData> result)
+    {
+        if (!result.IsSuccessful || result.Entity is null)
+        {
+            return Result<DiscordPermission?>.FromError(null, result.ErrorResult);
+        }
+
+        return Result<DiscordPermission?>.FromSuccess(result.Entity.Permissions);
+    }
+
     internal static Result<IDiscordApplicationCommand> ConvertResult(Result<DiscordApplicationCommandData> result)
     {
         if (!result.IsSuccessful || result.Entity is null)

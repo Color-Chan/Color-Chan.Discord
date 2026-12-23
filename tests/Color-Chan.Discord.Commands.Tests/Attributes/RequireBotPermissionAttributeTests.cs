@@ -48,7 +48,7 @@ public class RequireBotPermissionAttributeTests
 
     [TestCase(DiscordPermission.Speak, DiscordPermission.None)]
     [TestCase(DiscordPermission.Administrator, DiscordPermission.Connect)]
-    [TestCase(DiscordPermission.MentionEveryone, DiscordPermission.ManageEmojisAndStickers)]
+    [TestCase(DiscordPermission.MentionEveryone, DiscordPermission.ManageGuildExpressions)]
     [TestCase(DiscordPermission.DeafenMembers | DiscordPermission.Stream | DiscordPermission.EmbedLinks, DiscordPermission.DeafenMembers | DiscordPermission.Stream)]
     public async Task Should_not_pass_user_permission_requirement(DiscordPermission required, DiscordPermission actual)
     {

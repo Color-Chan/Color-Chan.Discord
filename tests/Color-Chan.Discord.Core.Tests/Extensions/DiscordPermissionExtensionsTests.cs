@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Extensions;
 using NUnit.Framework;
@@ -9,7 +11,9 @@ namespace Color_Chan.Discord.Core.Tests.Extensions;
 public class DiscordPermissionExtensionsTests
 {
     [TestCase(DiscordPermission.Administrator | DiscordPermission.BanMembers)]
-    [TestCase(DiscordPermission.ManageRoles)]
+    [TestCase(DiscordPermission.ViewCreatorMonetizationAnalytics)]
+    [TestCase(DiscordPermission.CreateGuildExpressions)]
+    [TestCase(DiscordPermission.ModerateMembers)]
     [TestCase(DiscordPermission.ManageNicknames)]
     [TestCase(DiscordPermission.ViewAuditLog)]
     [TestCase(DiscordPermission.KickMembers | DiscordPermission.ManageGuild | DiscordPermission.ViewGuildInsights)]
@@ -23,11 +27,22 @@ public class DiscordPermissionExtensionsTests
     }
 
     [TestCase(DiscordPermission.ManageChannels)]
+    [TestCase(DiscordPermission.ManageRoles)]
+    [TestCase(DiscordPermission.ManageEvents)]
+    [TestCase(DiscordPermission.UseSoundboard)]
+    [TestCase(DiscordPermission.CreateEvents)]
+    [TestCase(DiscordPermission.UseExternalSounds)]
+    [TestCase(DiscordPermission.SendVoiceMessages)]
+    [TestCase(DiscordPermission.SetVoiceChannelStatus)]
+    [TestCase(DiscordPermission.SendPolls)]
+    [TestCase(DiscordPermission.UseExternalApps)]
+    [TestCase(DiscordPermission.PinMessages)]
+    [TestCase(DiscordPermission.BypassSlowmode)]
     [TestCase(DiscordPermission.AddReactions)]
     [TestCase(DiscordPermission.ManageMessages)]
     [TestCase(DiscordPermission.MuteMembers)]
-    [TestCase(DiscordPermission.UsePublicThreads)]
-    [TestCase(DiscordPermission.UsePrivateThreads)]
+    [TestCase(DiscordPermission.CreatePublicThreads)]
+    [TestCase(DiscordPermission.CreatePrivateThreads)]
     [TestCase(DiscordPermission.MoveMembers)]
     [TestCase(DiscordPermission.UseVoiceActivity)]
     [TestCase(DiscordPermission.PrioritySpeaker)]
@@ -47,7 +62,7 @@ public class DiscordPermissionExtensionsTests
         DiscordPermission.BanMembers |
         DiscordPermission.ManageGuild |
         DiscordPermission.ViewAuditLog |
-        DiscordPermission.ManageEmojisAndStickers |
+        DiscordPermission.ManageGuildExpressions |
         DiscordPermission.SendMessages
     )]
     public void HasChannelPermissions_should_detect_channel_perm(DiscordPermission permission)
@@ -57,5 +72,19 @@ public class DiscordPermissionExtensionsTests
 
         // Assert
         result.ShouldBeTrue();
+    }
+
+    [Test]
+    public void ToReadableString_should_return_a_unique_text_for_every_permission()
+    {
+        // Arrange
+        var permissions = Enum.GetValues<DiscordPermission>();
+
+        // Act
+        var texts = permissions.Select(permission => permission.ToReadableString()).ToList();
+
+        // Assert
+        texts.ShouldAllBe(text => !string.IsNullOrWhiteSpace(text));
+        texts.ShouldBeUnique();
     }
 }

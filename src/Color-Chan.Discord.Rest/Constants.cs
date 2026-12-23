@@ -48,6 +48,11 @@ internal static class Constants
         internal static string WithCountsQueryName { get; } = "with_counts";
 
         /// <summary>
+        ///     The query name to apply the implicit permission masking.
+        /// </summary>
+        internal static string ImplicitQueryName { get; } = "implicit";
+
+        /// <summary>
         ///     The query name to get a result around a certain value.
         /// </summary>
         internal static string AroundQueryName { get; } = "around";

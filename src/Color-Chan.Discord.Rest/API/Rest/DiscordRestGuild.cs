@@ -88,6 +88,14 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
     }
 
     /// <inheritdoc />
+    public virtual async Task<Result<DiscordPermission?>> GetGuildRolePermissionsAsync(ulong guildId, ulong roleId, CancellationToken ct = default)
+    {
+        var endpoint = $"guilds/{guildId.ToString()}/permissions/role/{roleId.ToString()}";
+        var result = await HttpClient.GetAsync<DiscordPermissionsData>(endpoint, ct: ct).ConfigureAwait(false);
+        return ApiResultConverters.ConvertResult(result);
+    }
+
+    /// <inheritdoc />
     public virtual async Task<Result<IDiscordGuildRole>> CreateGuildRoleAsync(ulong guildId, DiscordCreateGuildRole role, string? auditLogReason = null, CancellationToken ct = default)
     {
         var endpoint = $"guilds/{guildId.ToString()}/roles";
@@ -141,6 +149,14 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
     {
         var endpoint = $"guilds/{guildId.ToString()}/members/{userId.ToString()}";
         var result = await HttpClient.GetAsync<DiscordGuildMemberData>(endpoint, ct: ct).ConfigureAwait(false);
+        return ApiResultConverters.ConvertResult(result);
+    }
+
+    /// <inheritdoc />
+    public virtual async Task<Result<DiscordPermission?>> GetGuildMemberPermissionsAsync(ulong guildId, ulong userId, CancellationToken ct = default)
+    {
+        var endpoint = $"guilds/{guildId.ToString()}/permissions/member/{userId.ToString()}";
+        var result = await HttpClient.GetAsync<DiscordPermissionsData>(endpoint, ct: ct).ConfigureAwait(false);
         return ApiResultConverters.ConvertResult(result);
     }
 
