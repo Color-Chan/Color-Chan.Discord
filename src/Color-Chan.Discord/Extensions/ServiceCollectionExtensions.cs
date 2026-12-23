@@ -10,6 +10,8 @@ using Color_Chan.Discord.Parsers;
 using Color_Chan.Discord.Parsers.Interfaces;
 using Color_Chan.Discord.Rest.Configurations;
 using Color_Chan.Discord.Rest.Extensions;
+using Color_Chan.Discord.Rest.Services;
+using Color_Chan.Discord.Rest.Services.Implementations;
 using Color_Chan.Discord.Services;
 using Color_Chan.Discord.Services.Implementations;
 using Microsoft.Extensions.Caching.StackExchangeRedis;
@@ -83,6 +85,7 @@ public static class ServiceCollectionExtensions
         services.TryAddTransient<IDiscordInteractionAuthService, DiscordInteractionAuthService>();
         services.TryAddTransient<IInteractionSignatureValidator, InteractionSignatureValidator>();
         services.TryAddTransient<IDiscordInteractionParser, DiscordInteractionParser>();
+        services.TryAddTransient<IDiscordPermissionCalculator, DiscordPermissionCalculator>();
 
         interactionConfigs ??= configuration => { configuration.VerifyInteractions = true; };
 
