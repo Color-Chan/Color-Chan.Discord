@@ -7,11 +7,6 @@
 public enum DiscordStagePrivacyLevel
 {
     /// <summary>
-    ///     The Stage instance is visible publicly, such as on Stage discovery.
-    /// </summary>
-    Public = 1,
-
-    /// <summary>
     ///     The Stage instance is visible to only guild members.
     /// </summary>
     GuildOnly = 2

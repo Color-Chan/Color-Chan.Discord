@@ -68,17 +68,6 @@ public record DiscordGuildData
     public string? CurrentUserPermission { get; init; }
 
     /// <summary>
-    ///     Voice region id for the guild (deprecated).
-    /// </summary>
-    /// <remarks>
-    ///     This field is deprecated and will be removed in v9 and is replaced by rtc_region.
-    /// </remarks>
-    [Obsolete("This field is deprecated and will be removed in v9 and is replaced by rtc_region")]
-    [JsonPropertyName("region")]
-
-    public string? Region { get; init; }
-
-    /// <summary>
     ///     Id of afk channel.
     /// </summary>
     [JsonPropertyName("afk_channel_id")]

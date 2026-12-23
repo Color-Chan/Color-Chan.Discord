@@ -17,7 +17,6 @@ public class DiscordStageInstance : IDiscordStageInstance
         ChannelId = data.ChannelId;
         Topic = data.Topic;
         PrivacyLevel = data.PrivacyLevel;
-        DiscoverableDisabled = data.DiscoverableDisabled;
     }
 
     /// <inheritdoc />
@@ -34,7 +33,4 @@ public class DiscordStageInstance : IDiscordStageInstance
 
     /// <inheritdoc />
     public DiscordStagePrivacyLevel PrivacyLevel { get; init; }
-
-    /// <inheritdoc />
-    public bool DiscoverableDisabled { get; init; }
 }

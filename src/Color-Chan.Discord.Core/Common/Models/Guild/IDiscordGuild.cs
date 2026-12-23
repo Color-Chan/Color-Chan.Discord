@@ -59,15 +59,6 @@ public interface IDiscordGuild
     string? CurrentUserPermission { get; set; }
 
     /// <summary>
-    ///     Voice region id for the guild (deprecated).
-    /// </summary>
-    /// <remarks>
-    ///     This field is deprecated and will be removed in v9 and is replaced by rtc_region.
-    /// </remarks>
-    [Obsolete("This field is deprecated and will be removed in v9 and is replaced by rtc_region")]
-    string? Region { get; set; }
-
-    /// <summary>
     ///     Id of afk channel.
     /// </summary>
     ulong? AfkChannelId { get; set; }

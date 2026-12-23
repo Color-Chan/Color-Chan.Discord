@@ -47,12 +47,6 @@ public record DiscordPartialGuildData
     [JsonPropertyName("permissions")]
     public string? CurrentUserPermission { get; init; }
 
-    /// <inheritdoc cref="IDiscordGuild.Region" />
-    [Obsolete("This field is deprecated and will be removed in v9 and is replaced by rtc_region")]
-    [JsonPropertyName("region")]
-
-    public string? Region { get; init; }
-
     /// <inheritdoc cref="IDiscordGuild.AfkChannelId" />
     [JsonPropertyName("afk_channel_id")]
     public ulong? AfkChannelId { get; init; }

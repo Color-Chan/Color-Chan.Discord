@@ -32,7 +32,7 @@ public class ModifyRequestTests
         // Nothing is set.
         yield return Case(new DiscordModifyGuild(), "{}");
         yield return Case(new DiscordModifyGuildMember(), "{}");
-        yield return Case(new DiscordModifyCurrentUserNick(), "{}");
+        yield return Case(new DiscordModifyCurrentMember(), "{}");
         yield return Case(new DiscordEditChannelMessage(), "{}");
         yield return Case(new DiscordEditWebhookMessage(), "{}");
         yield return Case(new DiscordCreateGuildRole(), "{}");
@@ -43,6 +43,7 @@ public class ModifyRequestTests
         yield return Case(new DiscordModifyGuild { VerificationLevel = DiscordGuildVerificationLevel.None }, """{"verification_level":0}""");
         yield return Case(new DiscordModifyGuildMember { IsMuted = false }, """{"mute":false}""");
         yield return Case(new DiscordModifyGuildMember { RoleIds = new List<ulong> { 1 } }, """{"roles":["1"]}""");
+        yield return Case(new DiscordModifyCurrentMember { Bio = "new" }, """{"bio":"new"}""");
         yield return Case(new DiscordEditChannelMessage { Flags = DiscordMessageFlags.SuppressEmbeds }, """{"flags":4}""");
         yield return Case(new DiscordEditWebhookMessage { Content = "new" }, """{"content":"new"}""");
         yield return Case(new DiscordCreateGuildRole { Permissions = DiscordPermission.None }, """{"permissions":"0"}""");
@@ -51,7 +52,7 @@ public class ModifyRequestTests
         yield return Case(new DiscordModifyGuild { AfkChannelId = null }, """{"afk_channel_id":null}""");
         yield return Case(new DiscordModifyGuildMember { CommunicationDisabledUntil = null }, """{"communication_disabled_until":null}""");
         yield return Case(new DiscordModifyGuildMember { ChannelId = null }, """{"channel_id":null}""");
-        yield return Case(new DiscordModifyCurrentUserNick { Nick = null }, """{"nick":null}""");
+        yield return Case(new DiscordModifyCurrentMember { Nick = null, Avatar = null }, """{"nick":null,"avatar":null}""");
         yield return Case(new DiscordEditChannelMessage { Content = null, Embeds = null }, """{"content":null,"embeds":null}""");
         yield return Case(new DiscordEditWebhookMessage { Content = null, Embeds = null }, """{"content":null,"embeds":null}""");
     }

@@ -16,16 +16,6 @@ namespace Color_Chan.Discord.Core.Common.API.Rest;
 public interface IDiscordRestGuild
 {
     /// <summary>
-    ///     Create a new guild.
-    /// </summary>
-    /// <param name="createGuild">The <see cref="DiscordCreateGuild" /> params that will be used to create the guild.</param>
-    /// <param name="ct">The <see cref="CancellationToken" />.</param>
-    /// <returns>
-    ///     A <see cref="Result{T}" /> of <see cref="IDiscordGuild" /> with the request results.
-    /// </returns>
-    Task<Result<IDiscordGuild>> CreateGuildAsync(DiscordCreateGuild createGuild, CancellationToken ct = default);
-
-    /// <summary>
     ///     Get a guild.
     /// </summary>
     /// <param name="guildId">The ID fo the guild.</param>
@@ -66,16 +56,6 @@ public interface IDiscordRestGuild
     ///     A <see cref="Result{T}" /> of <see cref="IDiscordGuild" /> with the request results.
     /// </returns>
     Task<Result<IDiscordGuild>> ModifyGuildAsync(ulong guildId, DiscordModifyGuild modifyGuild, string? auditLogReason, CancellationToken ct = default);
-
-    /// <summary>
-    ///     Deletes a guild.
-    /// </summary>
-    /// <param name="guildId">The guild id.</param>
-    /// <param name="ct">The <see cref="CancellationToken" />.</param>
-    /// <returns>
-    ///     A <see cref="Result" /> with the request results.
-    /// </returns>
-    Task<Result> DeleteGuildAsync(ulong guildId, CancellationToken ct = default);
 
     /// <summary>
     ///     Get the channels of a guild.
@@ -223,21 +203,20 @@ public interface IDiscordRestGuild
     );
 
     /// <summary>
-    ///     Modify the current users nickname.
+    ///     Modify the profile of the bot in a guild.
     /// </summary>
     /// <param name="guildId">The guild id.</param>
-    /// <param name="modifyGuildMember">
-    ///     The <see cref="DiscordModifyCurrentUserNick" /> data that will be used to modify the
-    ///     user.
+    /// <param name="modifyCurrentMember">
+    ///     The <see cref="DiscordModifyCurrentMember" /> data that will be used to modify the member.
     /// </param>
     /// <param name="auditLogReason">The reason for this action. This will be shown in the audit logs.</param>
     /// <param name="ct">The <see cref="CancellationToken" />.</param>
     /// <returns>
-    ///     A <see cref="Result" /> with the request results.
+    ///     A <see cref="Result{T}" /> of the updated <see cref="IDiscordGuildMember" /> with the request results.
     /// </returns>
-    Task<Result> ModifyCurrentUserNickAsync(
+    Task<Result<IDiscordGuildMember>> ModifyCurrentMemberAsync(
         ulong guildId,
-        DiscordModifyCurrentUserNick modifyGuildMember,
+        DiscordModifyCurrentMember modifyCurrentMember,
         string? auditLogReason = null,
         CancellationToken ct = default
     );

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
+using Color_Chan.Discord.Core.Common.API.Params.Guild;
 using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Results;
 using Color_Chan.Discord.Rest.API.Rest;
@@ -38,5 +39,25 @@ public class DiscordRestGuildTests
         result.Entity.ShouldNotBeNull();
         result.Entity.Id.ShouldBe(1ul);
         result.Entity.Features.ShouldBe(new[] { DiscordGuildFeature.Discoverable });
+    }
+
+    [Test]
+    public async Task ModifyCurrentMemberAsync_should_return_the_updated_member()
+    {
+        // Arrange
+        var modifyCurrentMember = new DiscordModifyCurrentMember { Nick = "new" };
+        var httpClient = new Mock<IDiscordHttpClient>(MockBehavior.Strict);
+        httpClient
+            .Setup(x => x.PatchAsync<DiscordGuildMemberData, DiscordModifyCurrentMember>("guilds/1/members/@me", modifyCurrentMember, "reason", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(Result<DiscordGuildMemberData>.FromSuccess(new DiscordGuildMemberData { NickName = "new" }));
+        var restGuild = new DiscordRestGuild(httpClient.Object);
+
+        // Act
+        var result = await restGuild.ModifyCurrentMemberAsync(1, modifyCurrentMember, "reason");
+
+        // Assert
+        result.IsSuccessful.ShouldBeTrue();
+        result.Entity.ShouldNotBeNull();
+        result.Entity.NickName.ShouldBe("new");
     }
 }

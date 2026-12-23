@@ -4,7 +4,6 @@ using Color_Chan.Discord.Core.Common.API.DataModels.Message;
 using Color_Chan.Discord.Core.Common.Models.Application;
 using Color_Chan.Discord.Core.Common.Models.Embed;
 using Color_Chan.Discord.Core.Common.Models.Guild;
-using Color_Chan.Discord.Core.Common.Models.Interaction;
 
 namespace Color_Chan.Discord.Core.Common.Models.Message;
 
@@ -163,9 +162,9 @@ public interface IDiscordMessage
     IDiscordMessage? ReferencedMessage { get; set; }
 
     /// <summary>
-    ///     Sent if the message is a response to an Interaction.
+    ///     The interaction that created this message, only set for interaction responses and follow-up messages.
     /// </summary>
-    IDiscordInteraction? Interaction { get; set; }
+    IDiscordMessageInteractionMetadata? InteractionMetadata { get; set; }
 
     /// <summary>
     ///     The thread that was started from this message, includes thread member object.

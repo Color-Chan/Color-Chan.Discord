@@ -37,10 +37,6 @@ public interface IDiscordPartialGuild
     /// <inheritdoc cref="IDiscordGuild.CurrentUserPermission" />
     string? CurrentUserPermission { get; set; }
 
-    /// <inheritdoc cref="IDiscordGuild.Region" />
-    [Obsolete("This field is deprecated and will be removed in v9 and is replaced by rtc_region")]
-    string? Region { get; set; }
-
     /// <inheritdoc cref="IDiscordGuild.AfkChannelId" />
     ulong? AfkChannelId { get; set; }
 

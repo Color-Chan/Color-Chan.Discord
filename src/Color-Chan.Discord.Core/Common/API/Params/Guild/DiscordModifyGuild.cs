@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
@@ -46,16 +45,6 @@ public class DiscordModifyGuild
     [JsonPropertyName("owner_id")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public Optional<ulong> OwnerId { get; init; }
-
-    /// <summary>
-    ///     Voice region id for the guild (deprecated).
-    /// </summary>
-    /// <remarks>
-    ///     This field is deprecated and will be removed in v9 and is replaced by rtc_region.
-    /// </remarks>
-    [Obsolete("This field is deprecated and will be removed in v9 and is replaced by rtc_region")]
-    [JsonPropertyName("region")]
-    public string? Region { get; set; }
 
     /// <summary>
     ///     Id of afk channel.

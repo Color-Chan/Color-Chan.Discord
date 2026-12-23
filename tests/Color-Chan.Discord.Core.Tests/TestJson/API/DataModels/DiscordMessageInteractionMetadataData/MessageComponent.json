@@ -1,0 +1,13 @@
+{
+  "id": "111111111",
+  "type": 3,
+  "user": {
+    "id": "222222222",
+    "username": "user",
+    "discriminator": "0"
+  },
+  "authorizing_integration_owners": {
+    "0": "0"
+  },
+  "interacted_message_id": "444444444"
+}
