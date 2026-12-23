@@ -52,7 +52,7 @@ public class DiscordCreateChannelMessage
     ///     Allowed mentions for the message.
     /// </summary>
     [JsonPropertyName("allowed_mentions")]
-    public IEnumerable<DiscordAllowedMentionsData>? AllowedMentions { get; set; }
+    public DiscordAllowedMentionsData? AllowedMentions { get; set; }
 
     /// <summary>
     ///     Include to make your message a reply.
