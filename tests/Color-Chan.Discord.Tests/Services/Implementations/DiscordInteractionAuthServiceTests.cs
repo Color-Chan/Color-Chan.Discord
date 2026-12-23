@@ -63,4 +63,48 @@ public class DiscordInteractionAuthServiceTests
         syncResult.ShouldBe(expected);
         asyncResult.ShouldBe(expected);
     }
+
+    [TestCase("")]
+    [TestCase("abc")]
+    [TestCase("not hex")]
+    [TestCase("abcd")]
+    [TestCase("{signature}00")]
+    [TestCase("{signature},{signature}")]
+    [TestCase("zz{signature}")]
+    public async Task Should_reject_malformed_signatures(string format)
+    {
+        // Arrange
+        const string body = "{}";
+        var key = PublicKeyAuth.GenerateKeyPair();
+        var signature = format.Replace("{signature}", Convert.ToHexString(PublicKeyAuth.SignDetached($"0{body}", key.PrivateKey)));
+        var service = new DiscordInteractionAuthService(new DiscordTokens("TOKEN", Convert.ToHexString(key.PublicKey), 0));
+
+        // Act
+        var syncResult = service.VerifySignature(signature, "0", body);
+        var asyncResult = await service.VerifySignatureAsync(signature, "0", new MemoryStream(Encoding.UTF8.GetBytes(body)));
+
+        // Assert
+        syncResult.ShouldBeFalse();
+        asyncResult.ShouldBeFalse();
+    }
+
+    [Test]
+    public void Should_reject_a_signature_with_128_characters_that_are_not_hex()
+    {
+        // Arrange
+        var key = PublicKeyAuth.GenerateKeyPair();
+        var service = new DiscordInteractionAuthService(new DiscordTokens("TOKEN", Convert.ToHexString(key.PublicKey), 0));
+
+        // Act & Assert
+        service.VerifySignature(new string('z', 128), "0", "{}").ShouldBeFalse();
+    }
+
+    [TestCase("")]
+    [TestCase("PUBLIC_KEY")]
+    [TestCase("abcd")]
+    public void Should_not_accept_an_invalid_public_key(string publicKey)
+    {
+        // Act & Assert
+        Should.Throw<ArgumentException>(() => new DiscordInteractionAuthService(new DiscordTokens("TOKEN", publicKey, 0)));
+    }
 }
