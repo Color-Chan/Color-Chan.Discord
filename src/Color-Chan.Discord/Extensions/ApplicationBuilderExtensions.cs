@@ -1,6 +1,6 @@
 ﻿using System;
-using Color_Chan.Discord.Commands.Services;
 using Color_Chan.Discord.Configurations;
+using Color_Chan.Discord.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
@@ -45,8 +45,9 @@ public static class ApplicationBuilderExtensions
             return;
         }
 
-        // The auth service checks the key when it is created, so a wrong key fails at startup instead of on every request.
+        // Creating the default validator checks the key, so a wrong key fails at startup instead of on every request.
+        // A custom validator might not use the key, so the key is not checked separately.
         using var scope = serviceProvider.CreateScope();
-        scope.ServiceProvider.GetRequiredService<IDiscordInteractionAuthService>();
+        scope.ServiceProvider.GetRequiredService<IInteractionSignatureValidator>();
     }
 }

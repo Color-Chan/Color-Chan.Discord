@@ -1,7 +1,9 @@
 using System;
 using Color_Chan.Discord.Extensions;
+using Color_Chan.Discord.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
+using Moq;
 using NUnit.Framework;
 using Shouldly;
 
@@ -28,6 +30,20 @@ public class ApplicationBuilderExtensionsTests
     {
         // Arrange
         using var serviceProvider = BuildServiceProvider(publicKey, verifyInteractions);
+
+        // Act & Assert
+        Should.NotThrow(() => new ApplicationBuilder(serviceProvider).UseColorChanDiscord());
+    }
+
+    [Test]
+    public void UseColorChanDiscord_should_not_check_the_public_key_when_the_validator_does_not_use_it()
+    {
+        // Arrange
+        using var serviceProvider = new ServiceCollection()
+            .AddLogging()
+            .AddSingleton(new Mock<IInteractionSignatureValidator>().Object)
+            .AddColorChanDiscord("TOKEN", "PUBLIC_KEY", 1)
+            .BuildServiceProvider();
 
         // Act & Assert
         Should.NotThrow(() => new ApplicationBuilder(serviceProvider).UseColorChanDiscord());
