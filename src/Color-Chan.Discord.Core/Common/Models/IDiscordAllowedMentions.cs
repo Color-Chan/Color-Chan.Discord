@@ -17,11 +17,17 @@ public interface IDiscordAllowedMentions
     /// <summary>
     ///     Array of role_ids to mention (Max size of 100).
     /// </summary>
+    /// <remarks>
+    ///     Can't be combined with <see cref="DiscordAllowedMentionsType.RoleMentions" /> in <see cref="Allowed" />.
+    /// </remarks>
     IEnumerable<ulong> AllowedRoles { get; init; }
 
     /// <summary>
-    ///     Array of role_ids to mention (Max size of 100).
+    ///     Array of user_ids to mention (Max size of 100).
     /// </summary>
+    /// <remarks>
+    ///     Can't be combined with <see cref="DiscordAllowedMentionsType.UserMentions" /> in <see cref="Allowed" />.
+    /// </remarks>
     IEnumerable<ulong> AllowedUsers { get; init; }
 
     /// <summary>

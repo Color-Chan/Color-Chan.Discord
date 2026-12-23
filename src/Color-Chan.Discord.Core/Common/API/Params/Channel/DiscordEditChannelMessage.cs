@@ -48,7 +48,7 @@ public class DiscordEditChannelMessage
     ///     Allowed mentions for the message.
     /// </summary>
     [JsonPropertyName("allowed_mentions")]
-    public IEnumerable<DiscordAllowedMentionsData>? AllowedMentions { get; set; }
+    public DiscordAllowedMentionsData? AllowedMentions { get; set; }
 
     /// <summary>
     ///     Attached files to keep.
