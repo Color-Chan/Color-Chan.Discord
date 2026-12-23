@@ -31,16 +31,26 @@ public static class DiscordPermissionExtensions
                                                    DiscordPermission.DeafenMembers |
                                                    DiscordPermission.MoveMembers |
                                                    DiscordPermission.UseVoiceActivity |
+                                                   DiscordPermission.ManageRoles |
                                                    DiscordPermission.ManageWebhooks |
                                                    DiscordPermission.UseApplicationCommands |
                                                    DiscordPermission.RequestToSpeak |
+                                                   DiscordPermission.ManageEvents |
                                                    DiscordPermission.ManageThreads |
-                                                   DiscordPermission.UsePublicThreads |
-                                                   DiscordPermission.UsePrivateThreads |
-                                                   DiscordPermission.UseExternalStickers |
+                                                   DiscordPermission.CreatePublicThreads |
+                                                   DiscordPermission.CreatePrivateThreads |
                                                    DiscordPermission.UseExternalStickers |
                                                    DiscordPermission.SendMessagesInThreads |
-                                                   DiscordPermission.UseEmbeddedActivities;
+                                                   DiscordPermission.UseEmbeddedActivities |
+                                                   DiscordPermission.UseSoundboard |
+                                                   DiscordPermission.CreateEvents |
+                                                   DiscordPermission.UseExternalSounds |
+                                                   DiscordPermission.SendVoiceMessages |
+                                                   DiscordPermission.SetVoiceChannelStatus |
+                                                   DiscordPermission.SendPolls |
+                                                   DiscordPermission.UseExternalApps |
+                                                   DiscordPermission.PinMessages |
+                                                   DiscordPermission.BypassSlowmode;
 
     /// <summary>
     ///     Convert a permission <see cref="ReadOnlySpan{T}" /> of <see cref="char" /> into a
@@ -219,13 +229,28 @@ public static class DiscordPermissionExtensions
             DiscordPermission.ManageNicknames => "Manage nicknames",
             DiscordPermission.ManageRoles => "Manage roles",
             DiscordPermission.ManageWebhooks => "Manage webhooks",
-            DiscordPermission.ManageEmojisAndStickers => "Manage emojis and stickers",
+            DiscordPermission.ManageGuildExpressions => "Manage guild expressions",
             DiscordPermission.UseApplicationCommands => "Use application commands",
             DiscordPermission.RequestToSpeak => "Request to speak",
+            DiscordPermission.ManageEvents => "Manage events",
             DiscordPermission.ManageThreads => "Manage threads",
-            DiscordPermission.UsePublicThreads => "Use public threads",
-            DiscordPermission.UsePrivateThreads => "Use private threads",
+            DiscordPermission.CreatePublicThreads => "Create public threads",
+            DiscordPermission.CreatePrivateThreads => "Create private threads",
             DiscordPermission.UseExternalStickers => "Use external stickers",
+            DiscordPermission.SendMessagesInThreads => "Send messages in threads",
+            DiscordPermission.UseEmbeddedActivities => "Use activities",
+            DiscordPermission.ModerateMembers => "Moderate members",
+            DiscordPermission.ViewCreatorMonetizationAnalytics => "View creator monetization analytics",
+            DiscordPermission.UseSoundboard => "Use soundboard",
+            DiscordPermission.CreateGuildExpressions => "Create guild expressions",
+            DiscordPermission.CreateEvents => "Create events",
+            DiscordPermission.UseExternalSounds => "Use external sounds",
+            DiscordPermission.SendVoiceMessages => "Send voice messages",
+            DiscordPermission.SetVoiceChannelStatus => "Set voice channel status",
+            DiscordPermission.SendPolls => "Send polls",
+            DiscordPermission.UseExternalApps => "Use external apps",
+            DiscordPermission.PinMessages => "Pin messages",
+            DiscordPermission.BypassSlowmode => "Bypass slowmode",
             _ => throw new ArgumentOutOfRangeException(nameof(permission), permission, null)
         };
     }

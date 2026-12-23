@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.Params.Channel;
 using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Message;
@@ -44,6 +45,54 @@ public interface IDiscordRestChannel
     ///     A <see cref="Result{T}" /> of <see cref="IDiscordChannel" /> with the request results.
     /// </returns>
     Task<Result<IDiscordChannel>> DeleteOrCloseAsync(ulong channelId, CancellationToken ct = default);
+
+    /// <summary>
+    ///     Get the permissions of a member in a channel, computed by discord.
+    /// </summary>
+    /// <remarks>
+    ///     <para>
+    ///         Includes the roles and overwrites of the member. Threads use the overwrites of their parent channel.
+    ///     </para>
+    ///     <para>
+    ///         Requires the VIEW_CHANNEL permission, and also CONNECT for voice and stage channels.
+    ///     </para>
+    /// </remarks>
+    /// <param name="channelId">The channel id.</param>
+    /// <param name="userId">The user id of the member.</param>
+    /// <param name="isImplicit">
+    ///     Whether to leave out the permissions that are implicitly denied by a missing VIEW_CHANNEL, or by a missing CONNECT
+    ///     for voice and stage channels. Discord never does this when the member is a bot.
+    /// </param>
+    /// <param name="ct">The <see cref="CancellationToken" />.</param>
+    /// <returns>
+    ///     A <see cref="Result{T}" /> of <see cref="DiscordPermission" /> with the request results. The permissions are null
+    ///     when the request failed.
+    /// </returns>
+    Task<Result<DiscordPermission?>> GetChannelMemberPermissionsAsync(ulong channelId, ulong userId, bool isImplicit = true, CancellationToken ct = default);
+
+    /// <summary>
+    ///     Get the permissions of a role combined with @everyone in a channel, computed by discord.
+    /// </summary>
+    /// <remarks>
+    ///     <para>
+    ///         Other roles and member overwrites are not included. Threads use the overwrites of their parent channel.
+    ///     </para>
+    ///     <para>
+    ///         Requires the VIEW_CHANNEL permission, and also CONNECT for voice and stage channels.
+    ///     </para>
+    /// </remarks>
+    /// <param name="channelId">The channel id.</param>
+    /// <param name="roleId">The role id.</param>
+    /// <param name="isImplicit">
+    ///     Whether to leave out the permissions that are implicitly denied by a missing VIEW_CHANNEL, or by a missing CONNECT
+    ///     for voice and stage channels.
+    /// </param>
+    /// <param name="ct">The <see cref="CancellationToken" />.</param>
+    /// <returns>
+    ///     A <see cref="Result{T}" /> of <see cref="DiscordPermission" /> with the request results. The permissions are null
+    ///     when the request failed.
+    /// </returns>
+    Task<Result<DiscordPermission?>> GetChannelRolePermissionsAsync(ulong channelId, ulong roleId, bool isImplicit = true, CancellationToken ct = default);
 
     /// <summary>
     ///     Get messages from a channel.

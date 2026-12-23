@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.Params.Guild;
 using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Guild;
@@ -143,6 +144,36 @@ public interface IDiscordRestGuild
     ///     A <see cref="Result{T}" /> of <see cref="IDiscordGuildMember" /> with the request results.
     /// </returns>
     Task<Result<IDiscordGuildMember>> GetGuildMemberAsync(ulong guildId, ulong userId, CancellationToken ct = default);
+
+    /// <summary>
+    ///     Get the guild permissions of a member, computed by discord.
+    /// </summary>
+    /// <remarks>
+    ///     Combines the roles of the member with @everyone. Channel overwrites are not included.
+    /// </remarks>
+    /// <param name="guildId">The guild id.</param>
+    /// <param name="userId">The user id of the member.</param>
+    /// <param name="ct">The <see cref="CancellationToken" />.</param>
+    /// <returns>
+    ///     A <see cref="Result{T}" /> of <see cref="DiscordPermission" /> with the request results. The permissions are null
+    ///     when the request failed.
+    /// </returns>
+    Task<Result<DiscordPermission?>> GetGuildMemberPermissionsAsync(ulong guildId, ulong userId, CancellationToken ct = default);
+
+    /// <summary>
+    ///     Get the guild permissions of a role combined with @everyone, computed by discord.
+    /// </summary>
+    /// <remarks>
+    ///     Other roles and channel overwrites are not included.
+    /// </remarks>
+    /// <param name="guildId">The guild id.</param>
+    /// <param name="roleId">The role id.</param>
+    /// <param name="ct">The <see cref="CancellationToken" />.</param>
+    /// <returns>
+    ///     A <see cref="Result{T}" /> of <see cref="DiscordPermission" /> with the request results. The permissions are null
+    ///     when the request failed.
+    /// </returns>
+    Task<Result<DiscordPermission?>> GetGuildRolePermissionsAsync(ulong guildId, ulong roleId, CancellationToken ct = default);
 
     /// <summary>
     ///     Get a list of guild members.

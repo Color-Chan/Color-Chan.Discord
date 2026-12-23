@@ -74,7 +74,7 @@ public enum DiscordPermission : ulong
     ///     Allows for the addition of reactions to messages.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     AddReactions = 1 << 6,
 
@@ -95,7 +95,7 @@ public enum DiscordPermission : ulong
     ///     Allows the user to go live.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Voice.
+    ///     Channels types: Voice, Stage.
     /// </remarks>
     Stream = 1 << 9,
 
@@ -111,7 +111,7 @@ public enum DiscordPermission : ulong
     ///     Allows for sending messages in a channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     SendMessages = 1 << 11,
 
@@ -119,7 +119,7 @@ public enum DiscordPermission : ulong
     ///     Allows for sending of /tts messages.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     SendTtsMessages = 1 << 12,
 
@@ -127,7 +127,7 @@ public enum DiscordPermission : ulong
     ///     Allows for deletion of other users messages.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     /// <remarks>
     ///     Requires the owner of the account to use two-factor authentication when used on a guild that has server-wide 2FA
@@ -139,7 +139,7 @@ public enum DiscordPermission : ulong
     ///     Links sent by users with this permission will be auto-embedded.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     EmbedLinks = 1 << 14,
 
@@ -147,7 +147,7 @@ public enum DiscordPermission : ulong
     ///     Allows for uploading images and files.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     AttachFiles = 1 << 15,
 
@@ -155,7 +155,7 @@ public enum DiscordPermission : ulong
     ///     Allows for reading of message history.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     ReadMessageHistory = 1 << 16,
 
@@ -164,7 +164,7 @@ public enum DiscordPermission : ulong
     ///     in a channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     MentionEveryone = 1 << 17,
 
@@ -172,7 +172,7 @@ public enum DiscordPermission : ulong
     ///     Allows the usage of custom emojis from other servers.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     UseExternalEmojis = 1 << 18,
 
@@ -185,7 +185,7 @@ public enum DiscordPermission : ulong
     ///     Allows for joining of a voice channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text, Voice.
+    ///     Channels types: Voice, Stage.
     /// </remarks>
     Connect = 1 << 20,
 
@@ -209,7 +209,7 @@ public enum DiscordPermission : ulong
     ///     Allows for deafening of members in a voice channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Voice, Stage.
+    ///     Channels types: Voice.
     /// </remarks>
     DeafenMembers = 1 << 23,
 
@@ -255,7 +255,7 @@ public enum DiscordPermission : ulong
     ///     Allows management and editing of webhooks.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     /// <remarks>
     ///     Requires the owner of the account to use two-factor authentication when used on a guild that has server-wide 2FA
@@ -264,30 +264,37 @@ public enum DiscordPermission : ulong
     ManageWebhooks = 1 << 29,
 
     /// <summary>
-    ///     Allows management and editing of emojis.
+    ///     Allows for editing and deleting emojis, stickers and soundboard sounds created by all users.
     /// </summary>
     /// <remarks>
     ///     Requires the owner of the account to use two-factor authentication when used on a guild that has server-wide 2FA
     ///     enabled.
     /// </remarks>
-    ManageEmojisAndStickers = 1 << 30,
+    ManageGuildExpressions = 1 << 30,
 
     /// <summary>
-    ///     Allows members to use slash commands in text channels.
+    ///     Allows members to use application commands, including slash commands and context menu commands.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     UseApplicationCommands = (ulong)1 << 31,
 
     /// <summary>
-    ///     Allows for requesting to speak in stage channels. (This permission is under active development and may be changed
-    ///     or removed.)
+    ///     Allows for requesting to speak in stage channels.
     /// </summary>
     /// <remarks>
     ///     Channels types: Stage.
     /// </remarks>
     RequestToSpeak = (ulong)1 << 32,
+
+    /// <summary>
+    ///     Allows for editing and deleting scheduled events created by all users.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Voice, Stage.
+    /// </remarks>
+    ManageEvents = (ulong)1 << 33,
 
     /// <summary>
     ///     Allows for deleting and archiving threads, and viewing all private threads.
@@ -302,26 +309,26 @@ public enum DiscordPermission : ulong
     ManageThreads = (ulong)1 << 34,
 
     /// <summary>
-    ///     Allows for creating and participating in threads.
+    ///     Allows for creating public and announcement threads.
     /// </summary>
     /// <remarks>
     ///     Channels types: Text.
     /// </remarks>
-    UsePublicThreads = (ulong)1 << 35,
+    CreatePublicThreads = (ulong)1 << 35,
 
     /// <summary>
-    ///     Allows for creating and participating in private threads.
+    ///     Allows for creating private threads.
     /// </summary>
     /// <remarks>
     ///     Channels types: Text.
     /// </remarks>
-    UsePrivateThreads = (ulong)1 << 36,
+    CreatePrivateThreads = (ulong)1 << 36,
 
     /// <summary>
     ///     Allows the usage of custom stickers from other servers.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     UseExternalStickers = (ulong)1 << 37,
 
@@ -334,10 +341,10 @@ public enum DiscordPermission : ulong
     SendMessagesInThreads = (ulong)1 << 38,
 
     /// <summary>
-    ///     Allows for using Activities (applications with the EMBEDDED flag) in a voice channel.
+    ///     Allows for using Activities (applications with the EMBEDDED flag).
     /// </summary>
     /// <remarks>
-    ///     Channels types: Voice.
+    ///     Channels types: Text, Voice.
     /// </remarks>
     UseEmbeddedActivities = (ulong)1 << 39,
 
@@ -349,5 +356,93 @@ public enum DiscordPermission : ulong
     ///     See Permissions for Timed Out Members to understand how permissions are temporarily modified for timed out users.
     ///     https://docs.discord.com/developers/topics/permissions#permissions-for-timed-out-members
     /// </remarks>
-    ModerateMembers = (ulong)1 << 40
+    ModerateMembers = (ulong)1 << 40,
+
+    /// <summary>
+    ///     Allows for viewing role subscription insights.
+    /// </summary>
+    /// <remarks>
+    ///     Requires the owner of the account to use two-factor authentication when used on a guild that has server-wide 2FA
+    ///     enabled.
+    /// </remarks>
+    ViewCreatorMonetizationAnalytics = (ulong)1 << 41,
+
+    /// <summary>
+    ///     Allows for using the soundboard in a voice channel.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Voice.
+    /// </remarks>
+    UseSoundboard = (ulong)1 << 42,
+
+    /// <summary>
+    ///     Allows for creating emojis, stickers and soundboard sounds, and for editing and deleting those created by the
+    ///     current user.
+    /// </summary>
+    CreateGuildExpressions = (ulong)1 << 43,
+
+    /// <summary>
+    ///     Allows for creating scheduled events, and for editing and deleting those created by the current user.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Voice, Stage.
+    /// </remarks>
+    CreateEvents = (ulong)1 << 44,
+
+    /// <summary>
+    ///     Allows the usage of custom soundboard sounds from other servers.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Voice.
+    /// </remarks>
+    UseExternalSounds = (ulong)1 << 45,
+
+    /// <summary>
+    ///     Allows for sending voice messages.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Text, Voice, Stage.
+    /// </remarks>
+    SendVoiceMessages = (ulong)1 << 46,
+
+    /// <summary>
+    ///     Allows for setting the status of a voice channel.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Voice.
+    /// </remarks>
+    SetVoiceChannelStatus = (ulong)1 << 48,
+
+    /// <summary>
+    ///     Allows for sending polls.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Text, Voice, Stage.
+    /// </remarks>
+    SendPolls = (ulong)1 << 49,
+
+    /// <summary>
+    ///     Allows user-installed apps to send public responses. Without it, users can still use their apps, but the responses
+    ///     will be ephemeral. This only applies to apps that are not also installed to the server.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Text, Voice, Stage.
+    /// </remarks>
+    UseExternalApps = (ulong)1 << 50,
+
+    /// <summary>
+    ///     Allows for pinning and unpinning messages.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Text.
+    /// </remarks>
+    PinMessages = (ulong)1 << 51,
+
+    /// <summary>
+    ///     Allows for bypassing slowmode restrictions.
+    /// </summary>
+    /// <remarks>
+    ///     Channels types: Text, Voice, Stage.
+    /// </remarks>
+    BypassSlowmode = (ulong)1 << 52
 }
