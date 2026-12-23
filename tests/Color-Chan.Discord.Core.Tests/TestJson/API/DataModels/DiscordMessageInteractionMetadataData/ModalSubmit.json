@@ -1,0 +1,25 @@
+{
+  "id": "111111111",
+  "type": 5,
+  "user": {
+    "id": "222222222",
+    "username": "user",
+    "discriminator": "0"
+  },
+  "authorizing_integration_owners": {
+    "1": "222222222"
+  },
+  "triggering_interaction_metadata": {
+    "id": "666666666",
+    "type": 3,
+    "user": {
+      "id": "222222222",
+      "username": "user",
+      "discriminator": "0"
+    },
+    "authorizing_integration_owners": {
+      "1": "222222222"
+    },
+    "interacted_message_id": "444444444"
+  }
+}

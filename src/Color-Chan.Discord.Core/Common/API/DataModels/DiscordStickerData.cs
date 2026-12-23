@@ -1,5 +1,4 @@
-﻿using System;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Color_Chan.Discord.Core.Common.API.DataModels;
 
@@ -39,13 +38,6 @@ public record DiscordStickerData
     /// </summary>
     [JsonPropertyName("tags")]
     public string Tags { get; init; } = null!;
-
-    /// <summary>
-    ///     The sticker asset hash.
-    /// </summary>
-    [Obsolete("Deprecated previously the sticker asset hash, now an empty string")]
-    [JsonPropertyName("asset")]
-    public string? Asset { get; init; }
 
     /// <summary>
     ///     Type of sticker.

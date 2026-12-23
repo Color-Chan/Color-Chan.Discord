@@ -37,11 +37,6 @@ public enum DiscordChannelType : byte
     GuildNews = 5,
 
     /// <summary>
-    ///     A channel in which game developers can sell their game on Discord.
-    /// </summary>
-    GuildStore = 6,
-
-    /// <summary>
     ///     A temporary sub-channel within a GUILD_NEWS channel.
     /// </summary>
     GuildNewsThread = 10,

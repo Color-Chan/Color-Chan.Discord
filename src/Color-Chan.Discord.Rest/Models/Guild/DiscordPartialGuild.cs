@@ -26,7 +26,6 @@ public class DiscordPartialGuild : IDiscordPartialGuild
         IsOwner = data.IsOwner;
         OwnerId = data.OwnerId;
         CurrentUserPermission = data.CurrentUserPermission;
-        //Region = data.Region;
         AfkChannelId = data.AfkChannelId;
         AfkTimeout = data.AfkTimeout;
         WidgetEnabled = data.WidgetEnabled;
@@ -94,9 +93,6 @@ public class DiscordPartialGuild : IDiscordPartialGuild
 
     /// <inheritdoc />
     public string? CurrentUserPermission { get; set; }
-
-    /// <inheritdoc />
-    public string? Region { get; set; }
 
     /// <inheritdoc />
     public ulong? AfkChannelId { get; set; }

@@ -45,14 +45,6 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
     #region Guild
 
     /// <inheritdoc />
-    public virtual async Task<Result<IDiscordGuild>> CreateGuildAsync(DiscordCreateGuild createGuild, CancellationToken ct = default)
-    {
-        const string endpoint = "guilds";
-        var result = await HttpClient.PostAsync<DiscordGuildData, DiscordCreateGuild>(endpoint, createGuild, ct: ct).ConfigureAwait(false);
-        return ApiResultConverters.ConvertResult(result);
-    }
-
-    /// <inheritdoc />
     public virtual async Task<Result<IDiscordGuild>> GetGuildAsync(ulong guildId, bool withCounts = false, CancellationToken ct = default)
     {
         var queries = new List<KeyValuePair<string, string>>
@@ -79,13 +71,6 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
         var endpoint = $"guilds/{guildId.ToString()}";
         var result = await HttpClient.PatchAsync<DiscordGuildData, DiscordModifyGuild>(endpoint, modifyGuild, auditLogReason, ct).ConfigureAwait(false);
         return ApiResultConverters.ConvertResult(result);
-    }
-
-    /// <inheritdoc />
-    public virtual async Task<Result> DeleteGuildAsync(ulong guildId, CancellationToken ct = default)
-    {
-        var endpoint = $"guilds/{guildId.ToString()}";
-        return await HttpClient.DeleteAsync(endpoint, ct: ct).ConfigureAwait(false);
     }
 
     #endregion
@@ -217,15 +202,16 @@ public class DiscordRestGuild : DiscordRestBase, IDiscordRestGuild
     }
 
     /// <inheritdoc />
-    public virtual async Task<Result> ModifyCurrentUserNickAsync(
+    public virtual async Task<Result<IDiscordGuildMember>> ModifyCurrentMemberAsync(
         ulong guildId,
-        DiscordModifyCurrentUserNick modifyGuildMember,
+        DiscordModifyCurrentMember modifyCurrentMember,
         string? auditLogReason = null,
         CancellationToken ct = default
     )
     {
-        var endpoint = $"guilds/{guildId.ToString()}/members/@me/nick";
-        return await HttpClient.PatchAsync(endpoint, modifyGuildMember, auditLogReason, ct).ConfigureAwait(false);
+        var endpoint = $"guilds/{guildId.ToString()}/members/@me";
+        var result = await HttpClient.PatchAsync<DiscordGuildMemberData, DiscordModifyCurrentMember>(endpoint, modifyCurrentMember, auditLogReason, ct).ConfigureAwait(false);
+        return ApiResultConverters.ConvertResult(result);
     }
 
     /// <inheritdoc />

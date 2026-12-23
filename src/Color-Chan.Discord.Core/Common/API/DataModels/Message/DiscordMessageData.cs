@@ -4,7 +4,6 @@ using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.Converters;
 using Color_Chan.Discord.Core.Common.API.DataModels.Embed;
 using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
-using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Message;
 
 namespace Color_Chan.Discord.Core.Common.API.DataModels.Message;
@@ -117,9 +116,9 @@ public record DiscordMessageData
     [JsonPropertyName("referenced_message")]
     public DiscordMessageData? ReferencedMessage { get; init; }
 
-    /// <inheritdoc cref="IDiscordMessage.Interaction" />
-    [JsonPropertyName("interaction")]
-    public DiscordInteractionData? Interaction { get; init; }
+    /// <inheritdoc cref="IDiscordMessage.InteractionMetadata" />
+    [JsonPropertyName("interaction_metadata")]
+    public DiscordMessageInteractionMetadataData? InteractionMetadata { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Thread" />
     [JsonPropertyName("thread")]
@@ -132,11 +131,4 @@ public record DiscordMessageData
     /// <inheritdoc cref="IDiscordMessage.StickerItems" />
     [JsonPropertyName("sticker_items")]
     public IEnumerable<DiscordMessageStickerItemData>? StickerItems { get; init; }
-
-    /// <summary>
-    ///     the stickers sent with the message
-    /// </summary>
-    [Obsolete("Replaced with sticker_items")]
-    [JsonPropertyName("stickers")]
-    public IEnumerable<DiscordStickerData>? Stickers { get; init; }
 }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -40,13 +39,6 @@ public class DiscordCreateChannelMessage
     /// </remarks>
     [JsonPropertyName("embeds")]
     public IEnumerable<DiscordEmbedData>? Embeds { get; set; }
-
-    /// <summary>
-    ///     Embedded rich content.
-    /// </summary>
-    [JsonPropertyName("embed ")]
-    [Obsolete("deprecated in favor of embeds")]
-    public IEnumerable<DiscordEmbedData>? Embed { get; set; }
 
     /// <summary>
     ///     Allowed mentions for the message.

@@ -46,10 +46,5 @@ public enum DiscordInteractionCallbackType
     /// <summary>
     ///     Respond to an interaction with a popup modal.
     /// </summary>
-    Modal = 9,
-
-    /// <summary>
-    ///     Used for the premium apps beta!
-    /// </summary>
-    Premium = 10
+    Modal = 9
 }

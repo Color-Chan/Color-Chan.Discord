@@ -32,9 +32,4 @@ public interface IDiscordStageInstance
     ///     The privacy level of the Stage instance.
     /// </summary>
     DiscordStagePrivacyLevel PrivacyLevel { get; init; }
-
-    /// <summary>
-    ///     Whether or not Stage discovery is disabled.
-    /// </summary>
-    bool DiscoverableDisabled { get; init; }
 }

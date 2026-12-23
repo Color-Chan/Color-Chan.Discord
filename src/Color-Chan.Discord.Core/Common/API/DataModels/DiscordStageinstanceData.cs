@@ -25,8 +25,4 @@ public record DiscordStageinstanceData
     /// <inheritdoc cref="IDiscordStageInstance.PrivacyLevel" />
     [JsonPropertyName("privacy_level")]
     public DiscordStagePrivacyLevel PrivacyLevel { get; init; }
-
-    /// <inheritdoc cref="IDiscordStageInstance.DiscoverableDisabled" />
-    [JsonPropertyName("discoverable_disabled")]
-    public bool DiscoverableDisabled { get; init; }
 }

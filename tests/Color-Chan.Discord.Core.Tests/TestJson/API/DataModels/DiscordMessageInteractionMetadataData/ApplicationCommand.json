@@ -1,0 +1,20 @@
+{
+  "id": "111111111",
+  "type": 2,
+  "user": {
+    "id": "222222222",
+    "username": "user",
+    "discriminator": "0"
+  },
+  "authorizing_integration_owners": {
+    "0": "333333333",
+    "1": "222222222"
+  },
+  "original_response_message_id": "444444444",
+  "target_user": {
+    "id": "222222222",
+    "username": "user",
+    "discriminator": "0"
+  },
+  "target_message_id": "555555555"
+}

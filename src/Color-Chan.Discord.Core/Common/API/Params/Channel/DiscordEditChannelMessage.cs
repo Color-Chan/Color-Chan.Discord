@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Color_Chan.Discord.Core.Common.API.DataModels;
@@ -31,13 +30,6 @@ public class DiscordEditChannelMessage
     [JsonPropertyName("embeds")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public Optional<IEnumerable<DiscordEmbedData>?> Embeds { get; set; }
-
-    /// <summary>
-    ///     Embedded rich content.
-    /// </summary>
-    [JsonPropertyName("embed")]
-    [Obsolete("deprecated in favor of Embeds")]
-    public IEnumerable<DiscordEmbedData>? Embed { get; set; }
 
     /// <summary>
     ///     Edit the flags of a message (SUPPRESS_EMBEDS and IS_COMPONENTS_V2 only)

@@ -6,12 +6,10 @@ using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Application;
 using Color_Chan.Discord.Core.Common.Models.Embed;
 using Color_Chan.Discord.Core.Common.Models.Guild;
-using Color_Chan.Discord.Core.Common.Models.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Message;
 using Color_Chan.Discord.Rest.Models.Application;
 using Color_Chan.Discord.Rest.Models.Embed;
 using Color_Chan.Discord.Rest.Models.Guild;
-using Color_Chan.Discord.Rest.Models.Interaction;
 
 namespace Color_Chan.Discord.Rest.Models.Message;
 
@@ -50,7 +48,7 @@ public record DiscordMessage : IDiscordMessage
         ReferenceMessage = data.ReferenceMessage is not null ? new DiscordMessageReference(data.ReferenceMessage) : null;
         Flags = data.Flags;
         ReferencedMessage = data.ReferencedMessage is not null ? new DiscordMessage(data.ReferencedMessage) : null;
-        Interaction = data.Interaction is not null ? new DiscordInteraction(data.Interaction) : null;
+        InteractionMetadata = data.InteractionMetadata is not null ? new DiscordMessageInteractionMetadata(data.InteractionMetadata) : null;
         Thread = data.Thread is not null ? new DiscordChannel(data.Thread) : null;
         Components = data.Components?.Select(componentData => new DiscordComponent(componentData));
         StickerItems = data.StickerItems?.Select(componentData => new DiscordMessageStickerItem(componentData));
@@ -135,7 +133,7 @@ public record DiscordMessage : IDiscordMessage
     public IDiscordMessage? ReferencedMessage { get; set; }
 
     /// <inheritdoc />
-    public IDiscordInteraction? Interaction { get; set; }
+    public IDiscordMessageInteractionMetadata? InteractionMetadata { get; set; }
 
     /// <inheritdoc />
     public IDiscordChannel? Thread { get; set; }
