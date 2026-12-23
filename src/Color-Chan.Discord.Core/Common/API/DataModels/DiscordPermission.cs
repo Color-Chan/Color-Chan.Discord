@@ -74,7 +74,7 @@ public enum DiscordPermission : ulong
     ///     Allows for the addition of reactions to messages.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     AddReactions = 1 << 6,
 
@@ -95,7 +95,7 @@ public enum DiscordPermission : ulong
     ///     Allows the user to go live.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Voice.
+    ///     Channels types: Voice, Stage.
     /// </remarks>
     Stream = 1 << 9,
 
@@ -111,7 +111,7 @@ public enum DiscordPermission : ulong
     ///     Allows for sending messages in a channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     SendMessages = 1 << 11,
 
@@ -119,7 +119,7 @@ public enum DiscordPermission : ulong
     ///     Allows for sending of /tts messages.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     SendTtsMessages = 1 << 12,
 
@@ -127,7 +127,7 @@ public enum DiscordPermission : ulong
     ///     Allows for deletion of other users messages.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     /// <remarks>
     ///     Requires the owner of the account to use two-factor authentication when used on a guild that has server-wide 2FA
@@ -139,7 +139,7 @@ public enum DiscordPermission : ulong
     ///     Links sent by users with this permission will be auto-embedded.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     EmbedLinks = 1 << 14,
 
@@ -147,7 +147,7 @@ public enum DiscordPermission : ulong
     ///     Allows for uploading images and files.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     AttachFiles = 1 << 15,
 
@@ -155,7 +155,7 @@ public enum DiscordPermission : ulong
     ///     Allows for reading of message history.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     ReadMessageHistory = 1 << 16,
 
@@ -164,7 +164,7 @@ public enum DiscordPermission : ulong
     ///     in a channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     MentionEveryone = 1 << 17,
 
@@ -172,7 +172,7 @@ public enum DiscordPermission : ulong
     ///     Allows the usage of custom emojis from other servers.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     UseExternalEmojis = 1 << 18,
 
@@ -185,7 +185,7 @@ public enum DiscordPermission : ulong
     ///     Allows for joining of a voice channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text, Voice.
+    ///     Channels types: Voice, Stage.
     /// </remarks>
     Connect = 1 << 20,
 
@@ -209,7 +209,7 @@ public enum DiscordPermission : ulong
     ///     Allows for deafening of members in a voice channel.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Voice, Stage.
+    ///     Channels types: Voice.
     /// </remarks>
     DeafenMembers = 1 << 23,
 
@@ -255,7 +255,7 @@ public enum DiscordPermission : ulong
     ///     Allows management and editing of webhooks.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     /// <remarks>
     ///     Requires the owner of the account to use two-factor authentication when used on a guild that has server-wide 2FA
@@ -273,16 +273,15 @@ public enum DiscordPermission : ulong
     ManageGuildExpressions = 1 << 30,
 
     /// <summary>
-    ///     Allows members to use slash commands in text channels.
+    ///     Allows members to use application commands, including slash commands and context menu commands.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     UseApplicationCommands = (ulong)1 << 31,
 
     /// <summary>
-    ///     Allows for requesting to speak in stage channels. (This permission is under active development and may be changed
-    ///     or removed.)
+    ///     Allows for requesting to speak in stage channels.
     /// </summary>
     /// <remarks>
     ///     Channels types: Stage.
@@ -329,7 +328,7 @@ public enum DiscordPermission : ulong
     ///     Allows the usage of custom stickers from other servers.
     /// </summary>
     /// <remarks>
-    ///     Channels types: Text.
+    ///     Channels types: Text, Voice, Stage.
     /// </remarks>
     UseExternalStickers = (ulong)1 << 37,
 
@@ -342,10 +341,10 @@ public enum DiscordPermission : ulong
     SendMessagesInThreads = (ulong)1 << 38,
 
     /// <summary>
-    ///     Allows for using Activities (applications with the EMBEDDED flag) in a voice channel.
+    ///     Allows for using Activities (applications with the EMBEDDED flag).
     /// </summary>
     /// <remarks>
-    ///     Channels types: Voice.
+    ///     Channels types: Text, Voice.
     /// </remarks>
     UseEmbeddedActivities = (ulong)1 << 39,
 
