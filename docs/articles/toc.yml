@@ -6,5 +6,7 @@
   href: rate-limits.md
 - name: Migration
   items:
+    - name: Migrating to v7
+      href: migration/v7.md
     - name: Migrating to v6
       href: migration/v6.md
