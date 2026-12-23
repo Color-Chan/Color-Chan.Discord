@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Application;
 
 namespace Color_Chan.Discord.Core.Common.API.DataModels.Application;
@@ -31,7 +32,19 @@ public record DiscordApplicationCommandData
     [JsonPropertyName("options")]
     public IEnumerable<DiscordApplicationCommandOptionData>? Options { get; init; }
 
-    /// <inheritdoc cref="IDiscordApplicationCommand.DefaultPermission" />
-    [JsonPropertyName("default_permission")]
-    public bool? DefaultPermission { get; init; }
+    /// <inheritdoc cref="IDiscordApplicationCommand.DefaultMemberPermissions" />
+    [JsonPropertyName("default_member_permissions")]
+    public DiscordPermission? DefaultMemberPermissions { get; init; }
+
+    /// <inheritdoc cref="IDiscordApplicationCommand.Contexts" />
+    [JsonPropertyName("contexts")]
+    public IReadOnlyList<DiscordInteractionContextType>? Contexts { get; init; }
+
+    /// <inheritdoc cref="IDiscordApplicationCommand.IntegrationTypes" />
+    [JsonPropertyName("integration_types")]
+    public IReadOnlyList<DiscordApplicationIntegrationType>? IntegrationTypes { get; init; }
+
+    /// <inheritdoc cref="IDiscordApplicationCommand.IsNsfw" />
+    [JsonPropertyName("nsfw")]
+    public bool? IsNsfw { get; init; }
 }

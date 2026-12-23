@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Entitlement;
 using Color_Chan.Discord.Core.Common.Models.Guild;
@@ -38,6 +39,10 @@ public class InteractionContext : IInteractionContext
         Channel = context.Channel;
         Permissions = context.Permissions;
         Entitlements = context.Entitlements;
+        ContextType = context.ContextType;
+        AuthorizingIntegrationOwners = context.AuthorizingIntegrationOwners;
+        Locale = context.Locale;
+        GuildLocale = context.GuildLocale;
     }
 
     /// <inheritdoc />
@@ -81,4 +86,16 @@ public class InteractionContext : IInteractionContext
 
     /// <inheritdoc />
     public IEnumerable<IDiscordEntitlement> Entitlements { get; init; } = new List<IDiscordEntitlement>();
+
+    /// <inheritdoc />
+    public DiscordInteractionContextType? ContextType { get; init; }
+
+    /// <inheritdoc />
+    public IDiscordAuthorizingIntegrationOwners? AuthorizingIntegrationOwners { get; init; }
+
+    /// <inheritdoc />
+    public string? Locale { get; init; }
+
+    /// <inheritdoc />
+    public string? GuildLocale { get; init; }
 }

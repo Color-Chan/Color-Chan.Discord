@@ -33,7 +33,7 @@ public class InteractionRequirementServiceTests
         var module = typeof(ValidMockCommandModule1).GetTypeInfo();
         var method = module.GetMethods()[methodIndex];
         var requirementsAttributes = method.GetCustomAttributes<BoolRequirement>();
-        var commandInfo = new SlashCommandInfo("test", "desc", false, method, module)
+        var commandInfo = new SlashCommandInfo("test", "desc", method, module)
         {
             Requirements = requirementsAttributes
         };

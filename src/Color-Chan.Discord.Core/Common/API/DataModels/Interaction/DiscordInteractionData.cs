@@ -65,4 +65,20 @@ public record DiscordInteractionData
     /// <inheritdoc cref="IDiscordInteraction.Entitlements" />
     [JsonPropertyName("entitlements")]
     public IEnumerable<DiscordEntitlementData> Entitlements { get; init; } = new List<DiscordEntitlementData>();
+
+    /// <inheritdoc cref="IDiscordInteraction.ContextType" />
+    [JsonPropertyName("context")]
+    public DiscordInteractionContextType? ContextType { get; init; }
+
+    /// <inheritdoc cref="IDiscordInteraction.AuthorizingIntegrationOwners" />
+    [JsonPropertyName("authorizing_integration_owners")]
+    public DiscordAuthorizingIntegrationOwnersData? AuthorizingIntegrationOwners { get; init; }
+
+    /// <inheritdoc cref="IDiscordInteraction.Locale" />
+    [JsonPropertyName("locale")]
+    public string? Locale { get; init; }
+
+    /// <inheritdoc cref="IDiscordInteraction.GuildLocale" />
+    [JsonPropertyName("guild_locale")]
+    public string? GuildLocale { get; init; }
 }

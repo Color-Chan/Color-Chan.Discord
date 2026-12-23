@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Reflection;
 using Color_Chan.Discord.Commands.Attributes;
+using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 
 namespace Color_Chan.Discord.Commands.Models.Info;
 
@@ -20,9 +23,26 @@ public interface ISlashCommandInfo
     string Description { get; set; }
 
     /// <summary>
-    ///     Whether the command is enabled by default when the app is added to a guild.
+    ///     The permissions a member needs to use the command, unless a guild configured something else.
+    ///     Null when everyone can use it, <see cref="DiscordPermission.None" /> when only administrators can.
     /// </summary>
-    bool DefaultPermission { get; set; }
+    DiscordPermission? DefaultMemberPermissions { get; set; }
+
+    /// <summary>
+    ///     Where the command can be used, or null to let discord decide. Ignored for guild commands.
+    /// </summary>
+    IReadOnlyList<DiscordInteractionContextType>? Contexts { get; set; }
+
+    /// <summary>
+    ///     The installation types the command is available for, or null to use the ones of the application.
+    ///     Ignored for guild commands.
+    /// </summary>
+    IReadOnlyList<DiscordApplicationIntegrationType>? IntegrationTypes { get; set; }
+
+    /// <summary>
+    ///     Whether the command is age-restricted.
+    /// </summary>
+    bool IsNsfw { get; set; }
 
     /// <summary>
     ///     The <see cref="MethodInfo" /> containing the method of the command.

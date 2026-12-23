@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models.Application;
 
 namespace Color_Chan.Discord.Rest.Models.Application;
@@ -20,7 +22,10 @@ public class DiscordApplicationCommand : IDiscordApplicationCommand
         Name = data.Name;
         Description = data.Description;
         Options = data.Options?.Select(option => new DiscordApplicationCommandOption(option));
-        DefaultPermission = data.DefaultPermission;
+        DefaultMemberPermissions = data.DefaultMemberPermissions;
+        Contexts = data.Contexts;
+        IntegrationTypes = data.IntegrationTypes;
+        IsNsfw = data.IsNsfw;
     }
 
     /// <inheritdoc />
@@ -42,5 +47,14 @@ public class DiscordApplicationCommand : IDiscordApplicationCommand
     public IEnumerable<IDiscordApplicationCommandOption>? Options { get; init; }
 
     /// <inheritdoc />
-    public bool? DefaultPermission { get; init; }
+    public DiscordPermission? DefaultMemberPermissions { get; init; }
+
+    /// <inheritdoc />
+    public IReadOnlyList<DiscordInteractionContextType>? Contexts { get; init; }
+
+    /// <inheritdoc />
+    public IReadOnlyList<DiscordApplicationIntegrationType>? IntegrationTypes { get; init; }
+
+    /// <inheritdoc />
+    public bool? IsNsfw { get; init; }
 }

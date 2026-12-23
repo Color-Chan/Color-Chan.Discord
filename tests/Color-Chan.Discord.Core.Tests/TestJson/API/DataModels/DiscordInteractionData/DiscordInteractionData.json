@@ -59,5 +59,12 @@
   "token": "token",
   "version": 1,
   "entitlement_sku_ids": [],
-  "entitlements": []
+  "entitlements": [],
+  "context": 0,
+  "authorizing_integration_owners": {
+    "0": "9999999999999999",
+    "1": "8888888888888888"
+  },
+  "locale": "nl",
+  "guild_locale": "en-US"
 }

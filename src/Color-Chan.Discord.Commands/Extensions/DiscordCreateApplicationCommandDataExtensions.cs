@@ -46,9 +46,9 @@ internal static class DiscordCreateApplicationCommandDataExtensions
                 continue;
             }
 
-            if (!newCommand.DefaultPermission == existingCommand.DefaultPermission)
+            if (newCommand.HasUpdatedSettings(existingCommand))
             {
-                // DefaultPermission has been updated.
+                // The permissions, contexts, integration types or age restriction have been updated.
                 updatedCommands.Add(CreateTuple(newCommand, false, existingCommand.Id));
                 continue;
             }
@@ -77,6 +77,33 @@ internal static class DiscordCreateApplicationCommandDataExtensions
         }
 
         return updatedCommands;
+    }
+
+    private static bool HasUpdatedSettings(this DiscordCreateApplicationCommand newCommand, IDiscordApplicationCommand existingCommand)
+    {
+        // Values that are not set are not sent to discord either, so they can't be compared.
+        if (newCommand.DefaultMemberPermissions.HasValue && newCommand.DefaultMemberPermissions.Value != existingCommand.DefaultMemberPermissions)
+        {
+            return true;
+        }
+
+        if (newCommand.Contexts.HasValue && !HasSameValues(newCommand.Contexts.Value, existingCommand.Contexts))
+        {
+            return true;
+        }
+
+        // Discord fills in the defaults of the application when the integration types are not set.
+        if (newCommand.IntegrationTypes is not null && !HasSameValues(newCommand.IntegrationTypes, existingCommand.IntegrationTypes))
+        {
+            return true;
+        }
+
+        return (newCommand.IsNsfw ?? false) != (existingCommand.IsNsfw ?? false);
+    }
+
+    private static bool HasSameValues<T>(IEnumerable<T>? newValues, IEnumerable<T>? existingValues)
+    {
+        return (newValues ?? []).ToHashSet().SetEquals(existingValues ?? []);
     }
 
     private static Tuple<DiscordCreateApplicationCommand, bool, ulong?> CreateTuple(DiscordCreateApplicationCommand command, bool isNew, ulong? commandId = null)

@@ -7,6 +7,7 @@ using Color_Chan.Discord.Commands.MessageBuilders;
 using Color_Chan.Discord.Commands.Modules;
 using Color_Chan.Discord.Core.Common.API.DataModels;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.API.Params.Guild;
 using Color_Chan.Discord.Core.Common.API.Rest;
 using Color_Chan.Discord.Core.Common.Models.Interaction;
@@ -18,7 +19,12 @@ namespace RoleManager.Commands;
 ///     The command module for all role related commands.
 /// </summary>
 [RequireBotPermission(DiscordPermission.ManageRoles)]
-[SlashCommandGroup("role", "Gets, creates or updates roles.")]
+[SlashCommandGroup(
+    "role",
+    "Gets, creates or updates roles.",
+    DefaultMemberPermissions = DiscordPermission.ManageRoles, // Hides the command for members without this permission.
+    Contexts = [DiscordInteractionContextType.Guild] // Hides the command in DMs.
+)]
 [UserRateLimit(10, 30)] // Sets the rate limit for this command module to 10 requests per 30 seconds per user.
 [RequireGuild] // Required all commands in this command module to be executed in a guild.
 public class RoleCommands : SlashCommandModule
