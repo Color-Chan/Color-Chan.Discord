@@ -1,0 +1,22 @@
+{
+  "id": "111111111",
+  "application_id": "222222222",
+  "guild_id": "333333333",
+  "permissions": [
+    {
+      "id": "444444444",
+      "type": 1,
+      "permission": true
+    },
+    {
+      "id": "555555555",
+      "type": 2,
+      "permission": false
+    },
+    {
+      "id": "666666666",
+      "type": 3,
+      "permission": true
+    }
+  ]
+}

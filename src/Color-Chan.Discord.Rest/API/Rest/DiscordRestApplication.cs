@@ -242,7 +242,7 @@ public class DiscordRestApplication : DiscordRestBase, IDiscordRestApplication
     }
 
     /// <inheritdoc />
-    public virtual async Task<Result<IReadOnlyList<IDiscordGuildApplicationCommandPermissions>>> GetGuildApplicationCommandPermissionsAsync(
+    public virtual async Task<Result<IDiscordGuildApplicationCommandPermissions>> GetGuildApplicationCommandPermissionsAsync(
         ulong applicationId,
         ulong guildId,
         ulong commandId,
@@ -250,7 +250,7 @@ public class DiscordRestApplication : DiscordRestBase, IDiscordRestApplication
     )
     {
         var endpoint = $"applications/{applicationId.ToString()}/guilds/{guildId.ToString()}/commands/{commandId.ToString()}/permissions";
-        var result = await HttpClient.GetAsync<IReadOnlyList<DiscordGuildApplicationCommandPermissionsData>>(endpoint, ct: ct).ConfigureAwait(false);
+        var result = await HttpClient.GetAsync<DiscordGuildApplicationCommandPermissionsData>(endpoint, ct: ct).ConfigureAwait(false);
         return ApiResultConverters.ConvertResult(result);
     }
 

@@ -10,7 +10,7 @@ namespace Color_Chan.Discord.Core.Common.Models.Application;
 public interface IDiscordApplicationCommandPermissions
 {
     /// <summary>
-    ///     The id of the role or user.
+    ///     The id of the role, user or channel.
     /// </summary>
     ulong Id { get; set; }
 

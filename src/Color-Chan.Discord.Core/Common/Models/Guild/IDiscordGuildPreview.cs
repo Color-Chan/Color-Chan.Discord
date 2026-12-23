@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Color_Chan.Discord.Core.Common.API.DataModels.Guild;
 
 namespace Color_Chan.Discord.Core.Common.Models.Guild;
 
@@ -34,23 +35,22 @@ public interface IDiscordGuildPreview
     string? DiscoverySplash { get; init; }
 
     /// <summary>
-    ///     Roles in the guild.
-    /// </summary>
-    IEnumerable<IDiscordGuildRole> Roles { get; set; }
-
-    /// <summary>
     ///     Custom guild emojis.
     /// </summary>
     IEnumerable<IDiscordEmoji> Emojis { get; set; }
 
     /// <summary>
-    ///     Approximate number of members in this guild, returned from the GET /guilds/{id} endpoint when with_counts is true.
+    ///     Enabled guild features.
+    /// </summary>
+    IEnumerable<DiscordGuildFeature> Features { get; set; }
+
+    /// <summary>
+    ///     Approximate number of members in this guild.
     /// </summary>
     int? ApproximateMemberCount { get; set; }
 
     /// <summary>
-    ///     Approximate number of non-offline members in this guild, returned from the GET /guilds/{id} endpoint when
-    ///     with_counts is true.
+    ///     Approximate number of online members in this guild.
     /// </summary>
     int? ApproximatePresenceCount { get; set; }
 

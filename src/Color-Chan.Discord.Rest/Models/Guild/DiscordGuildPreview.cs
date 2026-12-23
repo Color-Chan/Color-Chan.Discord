@@ -20,8 +20,8 @@ public class DiscordGuildPreview : IDiscordGuildPreview
         Icon = data.Icon;
         Splash = data.Splash;
         DiscoverySplash = data.DiscoverySplash;
-        Roles = data.Roles.Select(roleData => new DiscordGuildRole(roleData));
         Emojis = data.Emojis.Select(emojiData => new DiscordEmoji(emojiData));
+        Features = data.Features;
         ApproximateMemberCount = data.ApproximateMemberCount;
         ApproximatePresenceCount = data.ApproximatePresenceCount;
         Description = data.Description;
@@ -43,10 +43,10 @@ public class DiscordGuildPreview : IDiscordGuildPreview
     public string? DiscoverySplash { get; init; }
 
     /// <inheritdoc />
-    public IEnumerable<IDiscordGuildRole> Roles { get; set; }
+    public IEnumerable<IDiscordEmoji> Emojis { get; set; }
 
     /// <inheritdoc />
-    public IEnumerable<IDiscordEmoji> Emojis { get; set; }
+    public IEnumerable<DiscordGuildFeature> Features { get; set; }
 
     /// <inheritdoc />
     public int? ApproximateMemberCount { get; set; }
