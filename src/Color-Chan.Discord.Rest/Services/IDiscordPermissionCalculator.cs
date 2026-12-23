@@ -15,6 +15,10 @@ public interface IDiscordPermissionCalculator
     /// <summary>
     ///     Calculates the <see cref="DiscordPermission" /> that the bot has in a <see cref="IDiscordChannel" />.
     /// </summary>
+    /// <remarks>
+    ///     Administrators and the owner of the guild get every <see cref="DiscordPermission" />, because the overwrites of the
+    ///     channel don't apply to them.
+    /// </remarks>
     /// <param name="guildId">
     ///     The ID of the <see cref="IDiscordGuild" /> containing the base role
     ///     <see cref="DiscordPermission" />.
