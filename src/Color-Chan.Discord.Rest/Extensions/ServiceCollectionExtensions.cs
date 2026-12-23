@@ -73,6 +73,7 @@ public static class ServiceCollectionExtensions
         services.Configure(restOptions);
 
         services.AddSingleton<DiscordRateLimitPolicy>();
+        services.TryAddSingleton<DiscordHttpClientLogger>();
         services.AddHttpClient(
                 "Discord",
                 client =>
@@ -81,6 +82,8 @@ public static class ServiceCollectionExtensions
                     client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bot", botToken);
                 }
             )
+            .RemoveAllLoggers()
+            .AddLogger<DiscordHttpClientLogger>()
             .AddPolicyHandler((provider, _) =>
                 {
                     using var scope = provider.CreateScope();

@@ -49,13 +49,14 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
         }
 
         var endpoint = $"{context.GetMethod()}:{context.GetEndpoint()}";
+        var redactedEndpoint = $"{context.GetMethod()}:{context.GetEndpoint().RedactInteractionToken()}";
 
         // Check if the endpoint already has a bucket assigned to it.
         var bucketResult = await _cacheService.GetValueAsync<DiscordRateLimitBucket>(endpoint).ConfigureAwait(false);
         if (!bucketResult.IsSuccessful)
         {
             // Assume the endpoint belongs to the global rate limit.
-            _logger.LogDebug("No existing bucket found for endpoint {Endpoint}, using global bucket", endpoint);
+            _logger.LogDebug("No existing bucket found for endpoint {Endpoint}, using global bucket", redactedEndpoint);
             bucketResult = await _cacheService.GetValueAsync<DiscordRateLimitBucket>(DiscordRateLimitBucket.GlobalBucketId).ConfigureAwait(false);
             if (!bucketResult.IsSuccessful)
             {
@@ -66,7 +67,7 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
         }
         else
         {
-            _logger.LogDebug("Existing bucket {Bucket}, found for endpoint {Endpoint}", bucketResult.Entity?.Id, endpoint);
+            _logger.LogDebug("Existing bucket {Bucket}, found for endpoint {Endpoint}", bucketResult.Entity?.Id, redactedEndpoint);
         }
 
         var rateLimitBucket = bucketResult.Entity ?? throw new NullReferenceException($"{nameof(bucketResult)} can not be null.");
@@ -76,7 +77,7 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
         if (!await rateLimitBucket.IsAvailableAsync().ConfigureAwait(false))
         {
             // Rate limit request prevented!
-            LogRateLimit(rateLimitBucket, endpoint, true);
+            LogRateLimit(rateLimitBucket, redactedEndpoint, true);
             var rateLimitedResponse = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
             var delay = rateLimitBucket.ResetsAt.Subtract(currentTimeOffset);
             rateLimitedResponse.Headers.RetryAfter = new RetryConditionHeaderValue(delay);
@@ -95,7 +96,7 @@ internal class DiscordRateLimitPolicy : AsyncPolicy<HttpResponseMessage>
         if (response.StatusCode is HttpStatusCode.TooManyRequests)
         {
             // Rate limit reached!
-            LogRateLimit(updatedBucket, endpoint, false);
+            LogRateLimit(updatedBucket, redactedEndpoint, false);
             if (updatedBucket.IsGlobal)
             {
                 // Prevent rate limit buckets that have been reset from being added.
