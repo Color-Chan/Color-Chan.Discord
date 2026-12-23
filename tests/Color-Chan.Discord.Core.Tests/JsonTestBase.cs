@@ -11,7 +11,10 @@ namespace Color_Chan.Discord.Core.Tests;
 
 public class JsonTestBase<TEntity> where TEntity : new()
 {
-    private readonly JsonSerializerOptions _jsonOptions = new JsonSerializerOptions
+    /// <summary>
+    ///     The JSON options the library uses to talk to discord.
+    /// </summary>
+    protected readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
     {
         WriteIndented = true
     }.RegisterJsonOptions();
@@ -24,7 +27,7 @@ public class JsonTestBase<TEntity> where TEntity : new()
         await using var stream = new MemoryStream();
 
         // Act & Assert
-        await JsonSerializer.SerializeAsync(stream, entity, _jsonOptions);
+        await JsonSerializer.SerializeAsync(stream, entity, JsonOptions);
     }
 
     [TestCaseSource(nameof(GetFiles))]
@@ -34,7 +37,7 @@ public class JsonTestBase<TEntity> where TEntity : new()
         await using var testJson = File.OpenRead(filepath);
 
         // Act
-        var entity = await JsonSerializer.DeserializeAsync<TEntity>(testJson, _jsonOptions);
+        var entity = await JsonSerializer.DeserializeAsync<TEntity>(testJson, JsonOptions);
 
         // Assert
         Assert.That(entity, Is.Not.Null);
@@ -48,8 +51,8 @@ public class JsonTestBase<TEntity> where TEntity : new()
         await using var stream = new MemoryStream();
 
         // Act
-        var entity = await JsonSerializer.DeserializeAsync<TEntity>(testJson, _jsonOptions);
-        await JsonSerializer.SerializeAsync(stream, entity, _jsonOptions);
+        var entity = await JsonSerializer.DeserializeAsync<TEntity>(testJson, JsonOptions);
+        await JsonSerializer.SerializeAsync(stream, entity, JsonOptions);
 
         await stream.FlushAsync();
         stream.Seek(0, SeekOrigin.Begin);

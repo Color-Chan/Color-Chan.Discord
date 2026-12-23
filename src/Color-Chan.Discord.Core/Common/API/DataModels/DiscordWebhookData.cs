@@ -72,7 +72,7 @@ public record DiscordWebhookData
     /// <summary>
     ///     The channel that this webhook is following (returned for Channel Follower Webhooks).
     /// </summary>
-    [JsonPropertyName("source_guild")]
+    [JsonPropertyName("source_channel")]
     public DiscordChannelData? PartialChannel { get; init; }
 
     /// <summary>

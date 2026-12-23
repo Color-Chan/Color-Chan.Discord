@@ -96,7 +96,7 @@ public record DiscordMessageData
     public DiscordMessageActivityData? Activity { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Application" />
-    [JsonPropertyName("Application")]
+    [JsonPropertyName("application")]
     public DiscordApplicationData? Application { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.ApplicationId" />
@@ -108,7 +108,7 @@ public record DiscordMessageData
     public DiscordMessageReferenceData? ReferenceMessage { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Flags" />
-    [JsonPropertyName("lags")]
+    [JsonPropertyName("flags")]
     public DiscordMessageFlags? Flags { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.ReferencedMessage" />

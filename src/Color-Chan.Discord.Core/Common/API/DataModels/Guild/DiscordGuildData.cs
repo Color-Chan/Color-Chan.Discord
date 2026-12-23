@@ -64,7 +64,7 @@ public record DiscordGuildData
     /// <summary>
     ///     Total permissions for the user in the guild (excludes overwrites).
     /// </summary>
-    [JsonPropertyName("permission")]
+    [JsonPropertyName("permissions")]
     public string? CurrentUserPermission { get; init; }
 
     /// <summary>

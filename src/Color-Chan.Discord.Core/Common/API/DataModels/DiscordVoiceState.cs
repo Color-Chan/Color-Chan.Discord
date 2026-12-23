@@ -13,7 +13,7 @@ public record DiscordVoiceState
     /// <summary>
     ///     The guild id this voice state is for.
     /// </summary>
-    [JsonPropertyName("unavailable")]
+    [JsonPropertyName("guild_id")]
     public ulong? GuildId { get; init; }
 
     /// <summary>
