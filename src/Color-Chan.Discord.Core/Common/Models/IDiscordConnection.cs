@@ -9,7 +9,10 @@ public interface IDiscordConnection
     /// <summary>
     ///     Id of the connection account.
     /// </summary>
-    ulong Id { get; set; }
+    /// <remarks>
+    ///     The format depends on the service, so it is not always a number.
+    /// </remarks>
+    string Id { get; set; }
 
     /// <summary>
     ///     The username of the connection account.

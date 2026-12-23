@@ -29,5 +29,5 @@ public interface IDiscordMessageReference
     ///     When sending, whether to error if the referenced message doesn't exist instead of sending as a normal (non-reply)
     ///     message, default true.
     /// </summary>
-    ulong? FailIfNotExists { get; set; }
+    bool? FailIfNotExists { get; set; }
 }

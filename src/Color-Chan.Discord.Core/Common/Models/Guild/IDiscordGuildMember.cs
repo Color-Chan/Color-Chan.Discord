@@ -28,7 +28,10 @@ public interface IDiscordGuildMember
     /// <summary>
     ///     When the user joined the guild.
     /// </summary>
-    DateTimeOffset JoinedAt { get; init; }
+    /// <remarks>
+    ///     Null when the member was invited as a guest.
+    /// </remarks>
+    DateTimeOffset? JoinedAt { get; init; }
 
     /// <summary>
     ///     When the user started boosting the guild.

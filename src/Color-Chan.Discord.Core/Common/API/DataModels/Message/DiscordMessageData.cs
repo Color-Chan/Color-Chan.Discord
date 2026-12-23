@@ -61,7 +61,7 @@ public record DiscordMessageData
 
     /// <inheritdoc cref="IDiscordMessage.MentionsChannel" />
     [JsonPropertyName("mention_channels")]
-    public IEnumerable<ulong>? MentionsChannel { get; init; }
+    public IEnumerable<DiscordChannelMentionData>? MentionsChannel { get; init; }
 
     /// <inheritdoc cref="IDiscordMessage.Attachments" />
     [JsonPropertyName("attachments")]

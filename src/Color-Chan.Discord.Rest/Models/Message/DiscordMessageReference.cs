@@ -28,5 +28,5 @@ public class DiscordMessageReference : IDiscordMessageReference
     public ulong? GuildId { get; set; }
 
     /// <inheritdoc />
-    public ulong? FailIfNotExists { get; set; }
+    public bool? FailIfNotExists { get; set; }
 }

@@ -12,7 +12,10 @@ public interface IDiscordEmoji
     /// <summary>
     ///     Emoji id.
     /// </summary>
-    ulong Id { get; init; }
+    /// <remarks>
+    ///     Null for standard unicode emoji.
+    /// </remarks>
+    ulong? Id { get; init; }
 
     /// <summary>
     ///     Emoji name

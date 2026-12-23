@@ -1,0 +1,10 @@
+﻿{
+  "id": "nelly-tw_01",
+  "name": "nelly",
+  "type": "twitch",
+  "revoked": false,
+  "verified": true,
+  "friend_sync": false,
+  "show_activity": true,
+  "visibility": 1
+}
