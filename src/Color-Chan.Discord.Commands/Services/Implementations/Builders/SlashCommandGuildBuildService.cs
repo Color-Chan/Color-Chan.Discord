@@ -26,9 +26,10 @@ public class SlashCommandGuildBuildService : ISlashCommandGuildBuildService
     {
         var attributes = new List<SlashCommandGuildAttribute>();
 
-        if (includeParentAttributes && command.DeclaringType is not null)
+        // The reflected type is the module that is registered, the declaring type can be one of its base classes.
+        if (includeParentAttributes && command.ReflectedType is not null)
         {
-            attributes.AddRange(GetCommandGuilds(command.DeclaringType));
+            attributes.AddRange(GetCommandGuilds(command.ReflectedType));
         }
 
         var methodAttributes = command.GetCustomAttributes<SlashCommandGuildAttribute>();

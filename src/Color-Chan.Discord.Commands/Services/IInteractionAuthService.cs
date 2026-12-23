@@ -15,7 +15,7 @@ public interface IDiscordInteractionAuthService
     /// <param name="timestamp">The signature time stamp send with the request.</param>
     /// <param name="rawBody">The body of the request.</param>
     /// <returns>
-    ///     Whether or not the request has been successfully verified.
+    ///     Whether or not the request has been successfully verified. False when the signature is malformed.
     /// </returns>
     bool VerifySignature(string signature, string timestamp, string rawBody);
 
@@ -26,7 +26,7 @@ public interface IDiscordInteractionAuthService
     /// <param name="timestamp">The signature time stamp send with the request.</param>
     /// <param name="rawBody">The body <see cref="Stream" /> of the request.</param>
     /// <returns>
-    ///     Whether or not the request has been successfully verified.
+    ///     Whether or not the request has been successfully verified. False when the signature is malformed.
     /// </returns>
     Task<bool> VerifySignatureAsync(string signature, string timestamp, Stream rawBody);
 }

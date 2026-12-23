@@ -34,4 +34,19 @@ public class StringExtensionsTests
         // Assert
         result.ShouldBeNull();
     }
+
+    [TestCase("webhooks/1/token", "webhooks/1/REDACTED")]
+    [TestCase("webhooks/1/token/messages/2", "webhooks/1/REDACTED/messages/2")]
+    [TestCase("/api/v10/interactions/1/token/callback", "/api/v10/interactions/1/REDACTED/callback")]
+    [TestCase("webhooks/1", "webhooks/1")]
+    [TestCase("channels/1/webhooks", "channels/1/webhooks")]
+    [TestCase("guilds/1/members/2", "guilds/1/members/2")]
+    public void RedactInteractionToken_should_only_replace_tokens(string endpoint, string expected)
+    {
+        // Act
+        var result = endpoint.RedactInteractionToken();
+
+        // Assert
+        result.ShouldBe(expected);
+    }
 }

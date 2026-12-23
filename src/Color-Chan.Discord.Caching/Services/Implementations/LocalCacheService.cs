@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Concurrent;
-using System.Threading;
 using System.Threading.Tasks;
 using Color_Chan.Discord.Caching.Results;
 using Color_Chan.Discord.Core.Results;
@@ -12,7 +10,7 @@ namespace Color_Chan.Discord.Caching.Services.Implementations;
 public class LocalCacheService : ICacheService
 {
     private readonly ITypeCacheConfigurationService _configurationService;
-    private readonly ConcurrentDictionary<object, SemaphoreSlim> _locks = new();
+    private readonly KeyedLock _keyedLock = new();
     private readonly IMemoryCache _memoryCache;
 
     /// <summary>
@@ -34,9 +32,7 @@ public class LocalCacheService : ICacheService
     {
         var cacheConfig = _configurationService.GetCacheConfig<TValue>();
 
-        var cacheLock = _locks.GetOrAdd(key, _ => new SemaphoreSlim(1, 1));
-
-        await cacheLock.WaitAsync().ConfigureAwait(false);
+        using var keyLock = await _keyedLock.LockAsync(key).ConfigureAwait(false);
         var data = await _memoryCache.GetOrCreateAsync(
                 key,
                 test =>
@@ -47,7 +43,6 @@ public class LocalCacheService : ICacheService
                 }
             )
             .ConfigureAwait(false);
-        cacheLock.Release();
 
         return data is null
             ? Result<TValue>.FromError(default, new CacheErrorResult(key))
@@ -68,21 +63,16 @@ public class LocalCacheService : ICacheService
     /// <inheritdoc />
     public async Task RemoveValueAsync(string key)
     {
-        var cacheLock = _locks.GetOrAdd(key, _ => new SemaphoreSlim(1, 1));
-
-        await cacheLock.WaitAsync().ConfigureAwait(false);
+        using var keyLock = await _keyedLock.LockAsync(key).ConfigureAwait(false);
         _memoryCache.Remove(key);
-        cacheLock.Release();
     }
 
     /// <inheritdoc />
     public async Task CacheValueAsync<TValue>(string key, TValue cachedValue) where TValue : notnull
     {
         // Set the cached value.
-        var cacheLock = _locks.GetOrAdd(key, _ => new SemaphoreSlim(1, 1));
-        await cacheLock.WaitAsync().ConfigureAwait(false);
+        using var keyLock = await _keyedLock.LockAsync(key).ConfigureAwait(false);
         _memoryCache.Set(key, cachedValue, GetCacheConfig<TValue>());
-        cacheLock.Release();
     }
 
     /// <inheritdoc />
@@ -95,10 +85,8 @@ public class LocalCacheService : ICacheService
         };
 
         // Set the cached value.
-        var cacheLock = _locks.GetOrAdd(key, _ => new SemaphoreSlim(1, 1));
-        await cacheLock.WaitAsync().ConfigureAwait(false);
+        using var keyLock = await _keyedLock.LockAsync(key).ConfigureAwait(false);
         _memoryCache.Set(key, cachedValue, cacheConfig);
-        cacheLock.Release();
     }
 
     /// <inheritdoc />
@@ -111,10 +99,8 @@ public class LocalCacheService : ICacheService
         };
 
         // Set the cached value.
-        var cacheLock = _locks.GetOrAdd(key, _ => new SemaphoreSlim(1, 1));
-        await cacheLock.WaitAsync().ConfigureAwait(false);
+        using var keyLock = await _keyedLock.LockAsync(key).ConfigureAwait(false);
         _memoryCache.Set(key, cachedValue, cacheConfig);
-        cacheLock.Release();
     }
 
     /// <inheritdoc />
