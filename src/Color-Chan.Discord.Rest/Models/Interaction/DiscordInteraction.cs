@@ -56,6 +56,14 @@ public record DiscordInteraction : IDiscordInteraction
 
         EntitlementSkuIds = data.EntitlementSkuIds;
         Entitlements = data.Entitlements.Select(x => new DiscordEntitlement(x));
+        ContextType = data.ContextType;
+        if (data.AuthorizingIntegrationOwners is not null)
+        {
+            AuthorizingIntegrationOwners = new DiscordAuthorizingIntegrationOwners(data.AuthorizingIntegrationOwners);
+        }
+
+        Locale = data.Locale;
+        GuildLocale = data.GuildLocale;
     }
 
     /// <inheritdoc />
@@ -99,6 +107,18 @@ public record DiscordInteraction : IDiscordInteraction
 
     /// <inheritdoc />
     public IEnumerable<IDiscordEntitlement> Entitlements { get; init; }
+
+    /// <inheritdoc />
+    public DiscordInteractionContextType? ContextType { get; init; }
+
+    /// <inheritdoc />
+    public IDiscordAuthorizingIntegrationOwners? AuthorizingIntegrationOwners { get; init; }
+
+    /// <inheritdoc />
+    public string? Locale { get; init; }
+
+    /// <inheritdoc />
+    public string? GuildLocale { get; init; }
 
     /// <inheritdoc />
     public bool IsPingInteraction()

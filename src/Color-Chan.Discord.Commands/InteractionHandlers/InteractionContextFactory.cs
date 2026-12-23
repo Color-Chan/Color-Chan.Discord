@@ -53,7 +53,11 @@ public class InteractionContextFactory : IInteractionContextFactory
             Channel = channel,
             Guild = guild,
             Permissions = interaction.Permissions,
-            Entitlements = interaction.Entitlements
+            Entitlements = interaction.Entitlements,
+            ContextType = interaction.ContextType,
+            AuthorizingIntegrationOwners = interaction.AuthorizingIntegrationOwners,
+            Locale = interaction.Locale,
+            GuildLocale = interaction.GuildLocale
         };
     }
 

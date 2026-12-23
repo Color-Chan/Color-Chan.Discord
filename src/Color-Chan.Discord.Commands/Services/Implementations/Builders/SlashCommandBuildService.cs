@@ -8,7 +8,9 @@ using Color_Chan.Discord.Commands.Models.Info;
 using Color_Chan.Discord.Commands.Modules;
 using Color_Chan.Discord.Commands.Services.Builders;
 using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.API.Params.Application;
+using Color_Chan.Discord.Core.Common.Models;
 using Microsoft.Extensions.Logging;
 
 namespace Color_Chan.Discord.Commands.Services.Implementations.Builders;
@@ -126,17 +128,31 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         foreach (var commandInfo in commandInfos)
         {
             var options = _optionBuildService.BuildSlashCommandsOptions(commandInfo.CommandOptions);
-            applicationCommandParams.Add(
-                new DiscordCreateApplicationCommand
-                {
-                    Name = commandInfo.CommandName,
-                    Description = commandInfo.Description,
-                    Options = options,
-                    DefaultPermission = commandInfo.DefaultPermission
-                }
-            );
-        }
+            var command = new DiscordCreateApplicationCommand
+            {
+                Name = commandInfo.CommandName,
+                Description = commandInfo.Description,
+                Options = options,
+                DefaultMemberPermissions = commandInfo.DefaultMemberPermissions,
+                IsNsfw = commandInfo.IsNsfw
+            };
 
+            if (commandInfo.Guilds is null || !commandInfo.Guilds.Any())
+            {
+                // Null has to be sent for the contexts, or discord keeps the old value when they are removed from the attribute.
+                command = command with
+                {
+                    Contexts = new Optional<IReadOnlyList<DiscordInteractionContextType>?>(commandInfo.Contexts),
+                    IntegrationTypes = commandInfo.IntegrationTypes
+                };
+            }
+            else if (commandInfo.Contexts is not null || commandInfo.IntegrationTypes is not null)
+            {
+                _logger.LogWarning("Ignoring the contexts and integration types of command {CommandName}, discord only supports them for global commands", commandInfo.CommandName);
+            }
+
+            applicationCommandParams.Add(command);
+        }
 
         return applicationCommandParams;
     }
@@ -156,15 +172,25 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         var commandAttribute = validMethod.GetCustomAttribute<SlashCommandAttribute>();
         if (commandAttribute is not null)
         {
+            if (validMethod.GetCustomAttribute<SlashCommandGroupAttribute>() is { HasTopLevelSettings: true })
+            {
+                throw new InvalidSlashCommandSettingsException(
+                    $"The {nameof(SlashCommandGroupAttribute)} on {parentModule.Name}.{validMethod.Name} is not used, because the command module is not a command group. Set its settings on the {nameof(SlashCommandAttribute)} instead."
+                );
+            }
+
             var commandInfo = new SlashCommandInfo(
                 commandAttribute.Name,
                 commandAttribute.Description,
-                commandAttribute.DefaultPermission,
                 validMethod,
                 parentModule,
                 InteractionDeferSettingsFactory.ForSlashCommand(commandAttribute, validMethod)
             )
             {
+                DefaultMemberPermissions = commandAttribute.ConfiguredDefaultMemberPermissions,
+                Contexts = commandAttribute.Contexts,
+                IntegrationTypes = commandAttribute.IntegrationTypes,
+                IsNsfw = commandAttribute.IsNsfw,
                 Guilds = _guildBuildService.GetCommandGuilds(validMethod),
                 CommandOptions = _optionBuildService.GetCommandOptions(validMethod).ToList(),
                 Requirements = _requirementBuildService.GetCommandRequirements(validMethod)
@@ -179,8 +205,12 @@ public class SlashCommandBuildService : ISlashCommandBuildService
     private KeyValuePair<string, ISlashCommandInfo> BuildCommandGroupInfoKeyValuePair(SlashCommandGroupAttribute groupAttribute, TypeInfo parentModule)
     {
         // Build the command group.
-        var commandGroup = new SlashCommandInfo(groupAttribute.Name, groupAttribute.Description, groupAttribute.DefaultPermission, parentModule)
+        var commandGroup = new SlashCommandInfo(groupAttribute.Name, groupAttribute.Description, parentModule)
         {
+            DefaultMemberPermissions = groupAttribute.ConfiguredDefaultMemberPermissions,
+            Contexts = groupAttribute.Contexts,
+            IntegrationTypes = groupAttribute.IntegrationTypes,
+            IsNsfw = groupAttribute.IsNsfw,
             CommandOptions = new List<ISlashCommandOptionInfo>(),
             Guilds = _guildBuildService.GetCommandGuilds(parentModule)
         };
@@ -201,6 +231,13 @@ public class SlashCommandBuildService : ISlashCommandBuildService
             if (_guildBuildService.GetCommandGuilds(rawValidCommand, false).Any())
             {
                 throw new InvalidGuildSlashCommandException("A sub command can not be set to a specific guild. Add the attribute to the command module instead.");
+            }
+
+            if (subCommandAttribute.HasTopLevelSettings || subCommandGroupAttribute is { HasTopLevelSettings: true })
+            {
+                throw new InvalidSlashCommandSettingsException(
+                    $"Sub command {parentModule.Name}.{rawValidCommand.Name} can not have its own default member permissions, contexts, integration types or age restriction. Set them on the command module instead."
+                );
             }
 
             // Build the sub command.

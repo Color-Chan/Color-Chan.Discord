@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Reflection;
 using Color_Chan.Discord.Commands.Attributes;
+using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 
 namespace Color_Chan.Discord.Commands.Models.Info;
 
@@ -12,15 +15,13 @@ public class SlashCommandInfo : ISlashCommandInfo
     /// </summary>
     /// <param name="name">The name of the command.</param>
     /// <param name="description">The description of the command.</param>
-    /// <param name="defaultPermission">Whether the command is enabled by default when the app is added to a guild.</param>
     /// <param name="command">The <see cref="MethodInfo" /> containing the method of the command.</param>
     /// <param name="module">The command module containing the <see cref="CommandMethod" />.</param>
     /// <param name="defer">How the command is deferred before it is executed.</param>
-    public SlashCommandInfo(string name, string description, bool defaultPermission, MethodInfo command, TypeInfo module, InteractionDeferSettings defer = default)
+    public SlashCommandInfo(string name, string description, MethodInfo command, TypeInfo module, InteractionDeferSettings defer = default)
     {
         CommandName = name;
         Description = description;
-        DefaultPermission = defaultPermission;
         CommandMethod = command;
         ParentModule = module;
         Defer = defer;
@@ -31,13 +32,11 @@ public class SlashCommandInfo : ISlashCommandInfo
     /// </summary>
     /// <param name="name">The name of the command.</param>
     /// <param name="description">The description of the command.</param>
-    /// <param name="defaultPermission">Whether the command is enabled by default when the app is added to a guild.</param>
     /// <param name="module">The command module containing the <see cref="CommandMethod" />.</param>
-    public SlashCommandInfo(string name, string description, bool defaultPermission, TypeInfo module)
+    public SlashCommandInfo(string name, string description, TypeInfo module)
     {
         CommandName = name;
         Description = description;
-        DefaultPermission = defaultPermission;
         ParentModule = module;
     }
 
@@ -48,7 +47,16 @@ public class SlashCommandInfo : ISlashCommandInfo
     public string Description { get; set; }
 
     /// <inheritdoc />
-    public bool DefaultPermission { get; set; }
+    public DiscordPermission? DefaultMemberPermissions { get; set; }
+
+    /// <inheritdoc />
+    public IReadOnlyList<DiscordInteractionContextType>? Contexts { get; set; }
+
+    /// <inheritdoc />
+    public IReadOnlyList<DiscordApplicationIntegrationType>? IntegrationTypes { get; set; }
+
+    /// <inheritdoc />
+    public bool IsNsfw { get; set; }
 
     /// <inheritdoc />
     public MethodInfo? CommandMethod { get; set; }

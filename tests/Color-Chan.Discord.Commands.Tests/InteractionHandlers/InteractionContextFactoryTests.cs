@@ -78,4 +78,53 @@ public class InteractionContextFactoryTests
             }
         }
     }
+
+    [Test]
+    public async Task Should_pass_on_where_the_interaction_came_from()
+    {
+        // Arrange
+        var interaction = CreateInteraction(
+            new DiscordInteractionData
+            {
+                ContextType = DiscordInteractionContextType.BotDm,
+                AuthorizingIntegrationOwners = new DiscordAuthorizingIntegrationOwnersData { GuildId = 0, UserId = 2 },
+                Locale = "nl",
+                GuildLocale = "en-US"
+            }
+        );
+        var factory = new InteractionContextFactory(new Mock<IDiscordRestGuild>().Object, new Mock<IDiscordRestChannel>().Object);
+
+        // Act
+        var context = await factory.CreateAsync(interaction, new SlashCommandConfiguration());
+
+        // Assert
+        context.ContextType.ShouldBe(DiscordInteractionContextType.BotDm);
+        context.AuthorizingIntegrationOwners.ShouldNotBeNull();
+        context.AuthorizingIntegrationOwners.GuildId.ShouldBe(0ul);
+        context.AuthorizingIntegrationOwners.UserId.ShouldBe(2ul);
+        context.Locale.ShouldBe("nl");
+        context.GuildLocale.ShouldBe("en-US");
+    }
+
+    [Test]
+    public async Task Should_keep_missing_values_null()
+    {
+        // Arrange
+        var interaction = CreateInteraction(new DiscordInteractionData());
+        var factory = new InteractionContextFactory(new Mock<IDiscordRestGuild>().Object, new Mock<IDiscordRestChannel>().Object);
+
+        // Act
+        var context = await factory.CreateAsync(interaction, new SlashCommandConfiguration());
+
+        // Assert
+        context.ContextType.ShouldBeNull();
+        context.AuthorizingIntegrationOwners.ShouldBeNull();
+        context.Locale.ShouldBeNull();
+        context.GuildLocale.ShouldBeNull();
+    }
+
+    private static DiscordInteraction CreateInteraction(DiscordInteractionData data)
+    {
+        return new DiscordInteraction(data with { Data = new DiscordInteractionRequestData(), User = new DiscordUserData { Id = 1 }, Token = "token" });
+    }
 }

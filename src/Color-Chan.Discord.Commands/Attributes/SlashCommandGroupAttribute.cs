@@ -1,5 +1,9 @@
 using System;
 using System.Text.RegularExpressions;
+using Color_Chan.Discord.Commands.Attributes.ProvidedRequirements;
+using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 
 namespace Color_Chan.Discord.Commands.Attributes;
 
@@ -16,10 +20,6 @@ public class SlashCommandGroupAttribute : Attribute
     /// </summary>
     /// <param name="name">The name of the command group.</param>
     /// <param name="description">The description of what the command group does.</param>
-    /// <param name="defaultPermission">
-    ///     Whether the command is enabled by default when the app is added to a guild. Default:
-    ///     true.
-    /// </param>
     /// <exception cref="ArgumentException">
     ///     Thrown when <paramref name="name" /> or <paramref name="description" /> doesn't
     ///     match the command group name requirements.
@@ -28,7 +28,7 @@ public class SlashCommandGroupAttribute : Attribute
     ///     Thrown when <paramref name="name" /> or <paramref name="description" /> is
     ///     null.
     /// </exception>
-    public SlashCommandGroupAttribute(string name, string description, bool defaultPermission = true)
+    public SlashCommandGroupAttribute(string name, string description)
     {
         if (name.Length is < 1 or > 32)
         {
@@ -48,7 +48,6 @@ public class SlashCommandGroupAttribute : Attribute
 
         Name = name ?? throw new ArgumentNullException(nameof(name), "Command group name can not be null");
         Description = description ?? throw new ArgumentNullException(nameof(description), "Command group description can not be null");
-        DefaultPermission = defaultPermission;
     }
 
     /// <summary>
@@ -62,7 +61,52 @@ public class SlashCommandGroupAttribute : Attribute
     public string Description { get; }
 
     /// <summary>
-    ///     Whether the command is enabled by default when the app is added to a guild.
+    ///     The permissions a member needs to use the command. Everyone can use it when this is not set, and only
+    ///     administrators can when it is set to <see cref="DiscordPermission.None" />.
     /// </summary>
-    public bool DefaultPermission { get; }
+    /// <remarks>
+    ///     Discord doesn't check this in DMs, set <see cref="Contexts" /> to only allow the command in guilds.
+    ///     Guilds can change who can use the command, add a <see cref="RequireUserPermissionAttribute" /> when the
+    ///     permissions always have to be checked. Can only be used on a class, not on a sub command group.
+    /// </remarks>
+    public DiscordPermission DefaultMemberPermissions
+    {
+        get => ConfiguredDefaultMemberPermissions ?? DiscordPermission.None;
+        init => ConfiguredDefaultMemberPermissions = value;
+    }
+
+    /// <summary>
+    ///     Where the command can be used. Discord decides when this is not set.
+    /// </summary>
+    /// <remarks>
+    ///     Ignored for guild commands. Can only be used on a class, not on a sub command group.
+    /// </remarks>
+    public DiscordInteractionContextType[]? Contexts { get; init; }
+
+    /// <summary>
+    ///     The installation types the command is available for. Discord uses the installation types of the application when
+    ///     this is not set.
+    /// </summary>
+    /// <remarks>
+    ///     Ignored for guild commands. Can only be used on a class, not on a sub command group.
+    /// </remarks>
+    public DiscordApplicationIntegrationType[]? IntegrationTypes { get; init; }
+
+    /// <summary>
+    ///     Whether the command is age-restricted. Default: false.
+    /// </summary>
+    /// <remarks>
+    ///     Can only be used on a class, not on a sub command group.
+    /// </remarks>
+    public bool IsNsfw { get; init; }
+
+    /// <summary>
+    ///     The <see cref="DefaultMemberPermissions" />, or null when they are not set. Attribute arguments can't be null.
+    /// </summary>
+    internal DiscordPermission? ConfiguredDefaultMemberPermissions { get; private init; }
+
+    /// <summary>
+    ///     Whether a setting is used that discord only supports on top-level commands.
+    /// </summary>
+    internal bool HasTopLevelSettings => ConfiguredDefaultMemberPermissions is not null || Contexts is not null || IntegrationTypes is not null || IsNsfw;
 }

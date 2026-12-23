@@ -1,4 +1,6 @@
-﻿- name: Modals
+﻿- name: Command settings
+  href: command-settings.md
+- name: Modals
   href: modals.md
 - name: Collapsibles and overflow menus
   href: components.md

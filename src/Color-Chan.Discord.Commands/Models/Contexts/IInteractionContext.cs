@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Color_Chan.Discord.Commands.Configurations;
 using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 using Color_Chan.Discord.Core.Common.Models;
 using Color_Chan.Discord.Core.Common.Models.Entitlement;
 using Color_Chan.Discord.Core.Common.Models.Guild;
@@ -101,4 +102,25 @@ public interface IInteractionContext
     ///     The entitlements attached to the interaction.
     /// </summary>
     IEnumerable<IDiscordEntitlement> Entitlements { get; init; }
+
+    /// <summary>
+    ///     Where the interaction was triggered from. Null when discord didn't send it.
+    /// </summary>
+    DiscordInteractionContextType? ContextType { get; init; }
+
+    /// <summary>
+    ///     The guild and/or user that installed the application for this interaction. Null when discord didn't send it.
+    /// </summary>
+    IDiscordAuthorizingIntegrationOwners? AuthorizingIntegrationOwners { get; init; }
+
+    /// <summary>
+    ///     The language of the user that triggered the interaction, for example "en-US".
+    ///     Docs: https://docs.discord.com/developers/reference#locales
+    /// </summary>
+    string? Locale { get; init; }
+
+    /// <summary>
+    ///     The preferred language of the guild the interaction was used in. Null when the interaction was used in DMs.
+    /// </summary>
+    string? GuildLocale { get; init; }
 }

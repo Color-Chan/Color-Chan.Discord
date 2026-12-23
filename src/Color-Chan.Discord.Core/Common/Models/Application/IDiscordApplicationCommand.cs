@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using Color_Chan.Discord.Core.Common.API.DataModels;
+using Color_Chan.Discord.Core.Common.API.DataModels.Application;
+using Color_Chan.Discord.Core.Common.API.DataModels.Interaction;
 
 namespace Color_Chan.Discord.Core.Common.Models.Application;
 
@@ -40,7 +43,26 @@ public interface IDiscordApplicationCommand
     IEnumerable<IDiscordApplicationCommandOption>? Options { get; init; }
 
     /// <summary>
-    ///     Whether the command is enabled by default when the app is added to a guild.
+    ///     The permissions a member needs to use the command, unless a guild configured something else.
+    ///     Null when everyone can use it, <see cref="DiscordPermission.None" /> when only administrators can.
     /// </summary>
-    bool? DefaultPermission { get; init; }
+    /// <remarks>
+    ///     Discord doesn't check this in DMs, set the <see cref="Contexts" /> to only allow the command in guilds.
+    /// </remarks>
+    DiscordPermission? DefaultMemberPermissions { get; init; }
+
+    /// <summary>
+    ///     Where the command can be used. Only for global commands.
+    /// </summary>
+    IReadOnlyList<DiscordInteractionContextType>? Contexts { get; init; }
+
+    /// <summary>
+    ///     The installation types the command is available for. Only for global commands.
+    /// </summary>
+    IReadOnlyList<DiscordApplicationIntegrationType>? IntegrationTypes { get; init; }
+
+    /// <summary>
+    ///     Whether the command is age-restricted.
+    /// </summary>
+    bool? IsNsfw { get; init; }
 }
