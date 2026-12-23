@@ -133,6 +133,7 @@ public class SlashCommandAttribute : Attribute
     ///     administrators can when it is set to <see cref="DiscordPermission.None" />.
     /// </summary>
     /// <remarks>
+    ///     Discord doesn't check this in DMs, set <see cref="Contexts" /> to only allow the command in guilds.
     ///     Guilds can change who can use the command, add a <see cref="RequireUserPermissionAttribute" /> when the
     ///     permissions always have to be checked. Can not be used on sub commands, set it on the class with the
     ///     <see cref="SlashCommandGroupAttribute" /> instead.

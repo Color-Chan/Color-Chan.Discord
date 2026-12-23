@@ -82,6 +82,13 @@ public class SlashCommandSettingsTests
     }
 
     [Test]
+    public void Should_not_allow_settings_on_a_group_attribute_that_is_not_used()
+    {
+        // Act & Assert
+        Should.Throw<InvalidSlashCommandSettingsException>(() => BuildCommand(typeof(UnusedGroupSettingsModule), "purge"));
+    }
+
+    [Test]
     public void Should_send_all_settings_of_global_commands()
     {
         // Arrange

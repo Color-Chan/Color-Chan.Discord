@@ -25,6 +25,9 @@ The enums live in `Color_Chan.Discord.Core.Common.API.DataModels` and its `Inter
 
 Set `DefaultMemberPermissions` to `DiscordPermission.None` to only let administrators use the command.
 
+Discord only checks these permissions in guilds. In a DM with your bot, everyone can use the command. Set `Contexts` to
+`[DiscordInteractionContextType.Guild]` to prevent that.
+
 Guilds can change who can use a command in their server settings. Add `[RequireUserPermission]` as well when your bot
 always has to check the permission.
 
@@ -32,6 +35,7 @@ always has to check the permission.
 
 Discord only supports these settings on the whole command. Set them on the class with `[SlashCommandGroup]`. Loading the
 commands fails with an `InvalidSlashCommandSettingsException` when a sub command or a sub command group has its own.
+The same happens for a method with `[SlashCommandGroup]` settings in a class that isn't a command group.
 
 ## Guild commands
 

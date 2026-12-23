@@ -172,6 +172,13 @@ public class SlashCommandBuildService : ISlashCommandBuildService
         var commandAttribute = validMethod.GetCustomAttribute<SlashCommandAttribute>();
         if (commandAttribute is not null)
         {
+            if (validMethod.GetCustomAttribute<SlashCommandGroupAttribute>() is { HasTopLevelSettings: true })
+            {
+                throw new InvalidSlashCommandSettingsException(
+                    $"The {nameof(SlashCommandGroupAttribute)} on {parentModule.Name}.{validMethod.Name} is not used, because the command module is not a command group. Set its settings on the {nameof(SlashCommandAttribute)} instead."
+                );
+            }
+
             var commandInfo = new SlashCommandInfo(
                 commandAttribute.Name,
                 commandAttribute.Description,

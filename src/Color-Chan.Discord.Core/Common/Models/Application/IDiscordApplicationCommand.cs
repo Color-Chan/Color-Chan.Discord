@@ -46,6 +46,9 @@ public interface IDiscordApplicationCommand
     ///     The permissions a member needs to use the command, unless a guild configured something else.
     ///     Null when everyone can use it, <see cref="DiscordPermission.None" /> when only administrators can.
     /// </summary>
+    /// <remarks>
+    ///     Discord doesn't check this in DMs, set the <see cref="Contexts" /> to only allow the command in guilds.
+    /// </remarks>
     DiscordPermission? DefaultMemberPermissions { get; init; }
 
     /// <summary>

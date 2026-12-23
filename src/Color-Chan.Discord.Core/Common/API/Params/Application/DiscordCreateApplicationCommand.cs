@@ -35,6 +35,9 @@ public record DiscordCreateApplicationCommand
     ///     The permissions a member needs to use the command, unless a guild configured something else.
     ///     Set to null to let everyone use it, or to <see cref="DiscordPermission.None" /> to only let administrators use it.
     /// </summary>
+    /// <remarks>
+    ///     Discord doesn't check this in DMs, set the <see cref="Contexts" /> to only allow the command in guilds.
+    /// </remarks>
     [JsonPropertyName("default_member_permissions")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public Optional<DiscordPermission?> DefaultMemberPermissions { get; init; }
